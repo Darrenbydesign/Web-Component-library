@@ -48,7 +48,9 @@ export class LwButton extends LitElement {
         ?disabled=${this.disabled}
         @click=${this.handleClick}
       >
+        <slot name="leading-icon"></slot>
         <slot></slot>
+        <slot name="trailing-icon"></slot>
       </button>
     `;
   }

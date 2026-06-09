@@ -31,6 +31,15 @@ slot[name="media"]::slotted(*) {
   align-self: start;
 }
 
+slot {
+  display: contents;
+}
+
+slot[name="header"]::slotted(lw-list-header),
+slot[name="footer"]::slotted(lw-list-footer) {
+  min-inline-size: 0;
+}
+
 @media (max-width: 560px) {
   .item {
     align-items: start;

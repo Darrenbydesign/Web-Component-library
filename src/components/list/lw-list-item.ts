@@ -8,9 +8,17 @@ import cssText from './lw-list-item.css?raw';
 export class LwListItem extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
+  connectedCallback() {
+    super.connectedCallback();
+
+    if (!this.hasAttribute('role')) {
+      this.setAttribute('role', 'listitem');
+    }
+  }
+
   render() {
     return html`
-      <div class="item" role="listitem">
+      <div class="item">
         <slot name="media"></slot>
         <div class="content">
           <slot name="header"></slot>

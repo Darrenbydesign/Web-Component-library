@@ -5,17 +5,26 @@
 }
 
 label {
-  color: var(--lw-color-text);
+  color: var(--lw-sys-text-color-default);
   display: grid;
   gap: var(--lw-sys-spacing-gap-control);
   font-weight: 600;
 }
 
 input {
-  background: var(--lw-color-surface);
-  color: var(--lw-color-text);
+  background: var(--lw-sys-surface-color-default);
+  color: var(--lw-sys-text-color-default);
   padding: 0 var(--lw-sys-spacing-gap-component);
   width: 100%;
+  transition:
+    background-color var(--lw-sys-motion-duration-feedback) ease,
+    border-color var(--lw-sys-motion-duration-feedback) ease,
+    box-shadow var(--lw-sys-motion-duration-feedback) ease;
+
+  &:active:not(:disabled) {
+    background: var(--lw-comp-input-container-background-active);
+    box-shadow: var(--lw-comp-control-container-shadow-active);
+  }
 
   &:user-valid {
     border-color: var(--lw-comp-input-container-border-color-valid);
@@ -31,14 +40,14 @@ input {
 }
 
 input::placeholder {
-  color: var(--lw-color-text-muted);
+  color: var(--lw-sys-text-color-muted);
 }
 
 .message {
-  color: var(--lw-color-text-muted);
-  font-size: var(--lw-font-size-sm);
+  color: var(--lw-sys-text-color-muted);
+  font-size: var(--lw-sys-typography-font-size-supporting);
 }
 
 :host([invalid]) .message {
-  color: var(--lw-color-danger);
+  color: var(--lw-sys-feedback-color-danger);
 }

@@ -13,6 +13,24 @@ button {
   &:hover:not(:disabled) {
     background: var(--lw-comp-button-container-background-hover);
   }
+
+  &:active:not(:disabled) {
+    background: var(--lw-comp-button-container-background-active);
+    box-shadow: var(--lw-comp-control-container-shadow-active);
+  }
+}
+
+slot[name="leading-icon"],
+slot[name="trailing-icon"] {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+::slotted([slot="leading-icon"]),
+::slotted([slot="trailing-icon"]) {
+  block-size: 1em;
+  inline-size: 1em;
 }
 
 :host([variant="primary"]) button {
@@ -23,9 +41,18 @@ button {
   &:hover:not(:disabled) {
     background: var(--lw-comp-button-primary-container-background-hover);
   }
+
+  &:active:not(:disabled) {
+    background: var(--lw-comp-button-primary-container-background-active);
+    box-shadow: var(--lw-comp-control-container-shadow-active);
+  }
 }
 
 :host([variant="ghost"]) button {
   background: transparent;
   border-color: transparent;
+
+  &:active:not(:disabled) {
+    background: var(--lw-comp-button-ghost-container-background-active);
+  }
 }

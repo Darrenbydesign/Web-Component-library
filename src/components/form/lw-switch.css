@@ -4,15 +4,18 @@
 
 label {
   align-items: center;
-  color: var(--lw-color-text);
+  border-radius: var(--lw-sys-shape-radius-control);
+  color: var(--lw-sys-text-color-default);
   cursor: pointer;
   display: inline-flex;
   gap: var(--lw-sys-spacing-gap-control);
+  padding: var(--lw-sys-spacing-gap-compact);
+  transition: background-color var(--lw-sys-motion-duration-feedback) ease;
 }
 
 input {
   &:focus-visible {
-    outline: 3px solid var(--lw-color-focus);
+    outline: var(--lw-comp-control-focus-ring);
     outline-offset: 2px;
   }
 }
@@ -22,34 +25,58 @@ input {
   opacity: 0.55;
 }
 
+:host(:not([disabled])) label:active {
+  background: var(--lw-comp-selection-control-container-background-active);
+}
+
 .switch {
   appearance: none;
-  background: var(--lw-color-border);
-  border: 1px solid var(--lw-color-border);
-  border-radius: var(--lw-radius-pill);
+  background: var(--lw-sys-border-color-subtle);
+  border: 1px solid var(--lw-sys-border-color-subtle);
+  border-radius: var(--lw-sys-shape-radius-pill);
   cursor: pointer;
   height: 1.5rem;
   position: relative;
-  transition: background-color 160ms ease;
+  transition:
+    background-color var(--lw-sys-motion-duration-feedback) ease,
+    border-color var(--lw-sys-motion-duration-feedback) ease,
+    box-shadow var(--lw-sys-motion-duration-feedback) ease;
   width: 2.75rem;
 }
 
 .switch::before {
   background: white;
   border-radius: 50%;
-  box-shadow: var(--lw-shadow-sm);
+  box-shadow: var(--lw-sys-elevation-shadow-raised);
   content: "";
   height: 1.125rem;
   left: 0.125rem;
   position: absolute;
   top: 0.125rem;
-  transition: transform 160ms ease;
+  transition:
+    box-shadow var(--lw-sys-motion-duration-feedback) ease,
+    transform var(--lw-sys-motion-duration-feedback) ease;
   width: 1.125rem;
 }
 
 .switch:checked {
-  background: var(--lw-color-primary);
-  border-color: var(--lw-color-primary);
+  background: var(--lw-sys-action-color-primary-default);
+  border-color: var(--lw-sys-action-color-primary-default);
+}
+
+.switch:active {
+  background: var(--lw-comp-switch-track-background-active);
+  border-color: var(--lw-comp-switch-track-background-active);
+  box-shadow: var(--lw-comp-control-container-shadow-active);
+}
+
+.switch:active::before {
+  box-shadow: var(--lw-comp-control-container-shadow-active);
+}
+
+.switch:checked:active {
+  background: var(--lw-comp-switch-track-background-checked-active);
+  border-color: var(--lw-comp-switch-track-background-checked-active);
 }
 
 .switch:checked::before {

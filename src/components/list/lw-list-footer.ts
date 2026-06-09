@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement } from 'lit/decorators.js';
 
 import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
 import cssText from './lw-list-footer.css?raw';
@@ -8,15 +8,22 @@ import cssText from './lw-list-footer.css?raw';
 export class LwListFooter extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
-  @property({ reflect: true }) text = '';
-  @property({ reflect: true }) meta = '';
+  connectedCallback() {
+    super.connectedCallback();
+
+    if (!this.hasAttribute('slot')) {
+      this.setAttribute('slot', 'footer');
+    }
+  }
 
   render() {
     return html`
-      <div class="footer">
-        <slot>${this.text}</slot>
-        ${this.meta ? html`<span>${this.meta}</span>` : null}
-      </div>
+      <footer>
+        <slot></slot>
+        <div class="actions">
+          <slot name="actions"></slot>
+        </div>
+      </footer>
     `;
   }
 }

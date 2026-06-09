@@ -22,9 +22,18 @@
       <section>
         <h2>Action components</h2>
         <div class="demo-grid demo-grid-compact">
-          <lw-button>Default button</lw-button>
-          <lw-button variant="primary">Primary button</lw-button>
-          <lw-button variant="ghost">Ghost button</lw-button>
+          <lw-button>
+            <span slot="leading-icon" aria-hidden="true">+</span>
+            Default button
+          </lw-button>
+          <lw-button variant="primary">
+            Primary button
+            <span slot="trailing-icon" aria-hidden="true">&gt;</span>
+          </lw-button>
+          <lw-button variant="ghost">
+            <span slot="leading-icon" aria-hidden="true">*</span>
+            Ghost button
+          </lw-button>
           <lw-button disabled>Disabled button</lw-button>
           <lw-link href="https://lit.dev" target="_blank"
             >Lit documentation</lw-link
@@ -138,43 +147,49 @@
         <h2>Application list</h2>
         <lw-list>
           <lw-list-item>
-            <lw-list-media slot="media" initials="JS"></lw-list-media>
-            <lw-list-header
-              overline="Project"
-              heading="JavaScript patterns"
-              subtitle="Updated today"
-            ></lw-list-header>
+            <lw-list-media>
+              <span aria-hidden="true">JS</span>
+            </lw-list-media>
+            <lw-list-header>
+              <span slot="overline">Project</span>
+              <h3>JavaScript patterns</h3>
+              <p slot="subtitle">Updated today</p>
+            </lw-list-header>
             <p>
               Componentized list anatomy keeps layout control inside the
               library.
             </p>
-            <lw-list-footer text="3 tasks remaining"></lw-list-footer>
+            <lw-list-footer>
+              <p>3 tasks remaining</p>
+            </lw-list-footer>
             <lw-switch slot="actions" label="Pinned"></lw-switch>
           </lw-list-item>
           <lw-list-item>
-            <lw-list-media slot="media" icon="✓"></lw-list-media>
-            <lw-list-header
-              overline="Design"
-              heading="Token cleanup"
-              subtitle="Ready for review"
-            ></lw-list-header>
-            <lw-list-footer text="Owner: Light"></lw-list-footer>
+            <lw-list-media>
+              <span aria-hidden="true">✓</span>
+            </lw-list-media>
+            <lw-list-header>
+              <span slot="overline">Design</span>
+              <h3>Token cleanup</h3>
+              <p slot="subtitle">Ready for review</p>
+            </lw-list-header>
+            <lw-list-footer>
+              <p>Owner: Light</p>
+            </lw-list-footer>
             <lw-button slot="actions" variant="primary">Open</lw-button>
           </lw-list-item>
           <lw-list-item>
-            <lw-list-media
-              slot="media"
-              shape="circle"
-              initials="A11Y"
-            ></lw-list-media>
-            <lw-list-header
-              overline="Principle"
-              heading="Accessibility first"
-              subtitle="Labels, focus, and form semantics"
-            ></lw-list-header>
-            <lw-list-footer
-              text="Uses grouped controls and native-backed inputs"
-            ></lw-list-footer>
+            <lw-list-media shape="circle">
+              <span aria-hidden="true">A11Y</span>
+            </lw-list-media>
+            <lw-list-header>
+              <span slot="overline">Principle</span>
+              <h3>Accessibility first</h3>
+              <p slot="subtitle">Labels, focus, and form semantics</p>
+            </lw-list-header>
+            <lw-list-footer>
+              <p>Uses grouped controls and native-backed inputs</p>
+            </lw-list-footer>
             <lw-checkbox slot="actions" label="Done" checked></lw-checkbox>
           </lw-list-item>
         </lw-list>
@@ -190,10 +205,10 @@
           <lw-tab-panel name="details">
             <lw-list>
               <lw-list-item>
-                <lw-list-header
-                  heading="Tabs can contain components"
-                  subtitle="Panels are normal composition space"
-                ></lw-list-header>
+                <lw-list-header>
+                  <h3>Tabs can contain components</h3>
+                  <p slot="subtitle">Panels are normal composition space</p>
+                </lw-list-header>
                 <lw-button slot="actions">Action</lw-button>
               </lw-list-item>
             </lw-list>

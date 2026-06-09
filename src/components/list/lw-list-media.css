@@ -1,31 +1,46 @@
 :host {
-  --lw-list-media-size: 2.5rem;
+  --lw-list-media-size: var(--lw-comp-list-media-size-medium);
   align-items: center;
-  background: var(--lw-color-surface-muted);
-  border-radius: var(--lw-radius-md);
-  color: var(--lw-color-text);
+  background: var(--lw-comp-list-media-container-background);
+  border-radius: var(--lw-comp-list-media-container-border-radius);
+  color: var(--lw-sys-text-color-default);
   display: inline-flex;
   font-weight: 700;
-  height: var(--lw-list-media-size);
+  block-size: var(--lw-list-media-size);
   justify-content: center;
   overflow: hidden;
-  width: var(--lw-list-media-size);
+  inline-size: var(--lw-list-media-size);
 }
 
 :host([shape="circle"]) {
-  border-radius: var(--lw-radius-pill);
+  border-radius: var(--lw-sys-shape-radius-pill);
 }
 
-:host([size="sm"]) {
-  --lw-list-media-size: 2rem;
+:host([size="small"]) {
+  --lw-list-media-size: var(--lw-comp-list-media-size-small);
 }
 
-:host([size="lg"]) {
-  --lw-list-media-size: 3.5rem;
+:host([size="large"]) {
+  --lw-list-media-size: var(--lw-comp-list-media-size-large);
 }
 
-img {
-  height: 100%;
+::slotted(*) {
+  max-width: 100%;
+}
+
+::slotted(img),
+::slotted(video),
+::slotted(iframe) {
+  block-size: 100%;
+  display: block;
+  inline-size: 100%;
+}
+
+::slotted(img),
+::slotted(video) {
   object-fit: cover;
-  width: 100%;
+}
+
+::slotted(iframe) {
+  border: 0;
 }

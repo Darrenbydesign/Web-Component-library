@@ -48,7 +48,13 @@ describe('core components', () => {
   });
 
   it('forwards button attributes to the native button', async () => {
-    const button = await fixture<LwButton>('<lw-button type="submit" name="save" value="draft" disabled>Save</lw-button>');
+    const button = await fixture<LwButton>(`
+      <lw-button type="submit" name="save" value="draft" disabled>
+        <span slot="leading-icon" aria-hidden="true">+</span>
+        Save
+        <span slot="trailing-icon" aria-hidden="true">&gt;</span>
+      </lw-button>
+    `);
     await button.updateComplete;
 
     const nativeButton = button.shadowRoot?.querySelector('button');
@@ -57,6 +63,8 @@ describe('core components', () => {
     expect(nativeButton?.name).toBe('save');
     expect(nativeButton?.value).toBe('draft');
     expect(nativeButton?.disabled).toBe(true);
+    expect(button.shadowRoot?.querySelector('slot[name="leading-icon"]')).toBeTruthy();
+    expect(button.shadowRoot?.querySelector('slot[name="trailing-icon"]')).toBeTruthy();
   });
 
   it('renders card media slots and reflects orientation controls', async () => {
@@ -81,7 +89,7 @@ describe('core components', () => {
 
     expect(card.orientation).toBe('horizontal');
     expect(card.mediaPosition).toBe('end');
-    expect(card.shadowRoot?.querySelector('article')).toBeTruthy();
+    expect(card.shadowRoot?.querySelector('.card-body')).toBeTruthy();
     expect(card.shadowRoot?.querySelector('header')).toBeFalsy();
     expect(card.shadowRoot?.querySelector('footer')).toBeFalsy();
     expect(card.querySelector('lw-card-header')).toBeTruthy();
@@ -111,7 +119,7 @@ describe('core components', () => {
     const header = group.querySelector<LwCardHeader>('lw-card-header');
     const footer = group.querySelector('lw-card-footer');
 
-    expect(group.shadowRoot?.querySelector('section')?.getAttribute('aria-label')).toBe('Cards');
+    expect(group.getAttribute('role')).toBe('group');
     expect(header?.shadowRoot?.querySelector('header')).toBeTruthy();
     expect(header?.querySelector('h3')?.textContent).toBe('Semantic card');
     expect(header?.querySelector('[slot="overline"]')?.textContent).toBe('Type');
@@ -132,7 +140,8 @@ describe('core components', () => {
 
     expect(media.size).toBe('small');
     expect(media.shape).toBe('circle');
-    expect(media.shadowRoot?.querySelector('figure')).toBeTruthy();
+    expect(media.getAttribute('role')).toBe('figure');
+    expect(media.getAttribute('aria-label')).toBe('Card media');
     expect(media.shadowRoot?.querySelector('slot')).toBeTruthy();
     expect(media.shadowRoot?.querySelector('img')).toBeFalsy();
     expect(slottedImage?.getAttribute('src')).toBe('https://picsum.photos/id/1025/80/80');
@@ -164,12 +173,20 @@ describe('core components', () => {
 
   it('renders list subcomponent props and anatomy', async () => {
     const list = await fixture<HTMLElement>(`
-      <lw-list>
+      <lw-list label="Application rows">
         <lw-list-item>
-          <lw-list-media slot="media" initials="LW"></lw-list-media>
-          <lw-list-header overline="Type" heading="Application row" subtitle="With props"></lw-list-header>
+          <lw-list-media>
+            <span aria-hidden="true">LW</span>
+          </lw-list-media>
+          <lw-list-header>
+            <span slot="overline">Type</span>
+            <h3>Application row</h3>
+            <p slot="subtitle">With slotted content</p>
+          </lw-list-header>
           <p>Body content</p>
-          <lw-list-footer text="Footer note"></lw-list-footer>
+          <lw-list-footer>
+            <p>Footer note</p>
+          </lw-list-footer>
           <lw-button slot="actions">Open</lw-button>
         </lw-list-item>
       </lw-list>
@@ -181,10 +198,17 @@ describe('core components', () => {
     const header = list.querySelector('lw-list-header');
     const footer = list.querySelector('lw-list-footer');
 
-    expect(item?.shadowRoot?.querySelector('[role="listitem"]')).toBeTruthy();
-    expect(media?.shadowRoot?.textContent).toContain('LW');
-    expect(header?.shadowRoot?.textContent).toContain('Application row');
-    expect(footer?.shadowRoot?.textContent).toContain('Footer note');
+    expect(list.getAttribute('role')).toBe('list');
+    expect(list.getAttribute('aria-label')).toBe('Application rows');
+    expect(item?.getAttribute('role')).toBe('listitem');
+    expect(media?.getAttribute('slot')).toBe('media');
+    expect(media?.textContent).toContain('LW');
+    expect(header?.getAttribute('slot')).toBe('header');
+    expect(header?.querySelector('h3')?.textContent).toBe('Application row');
+    expect(header?.querySelector('[slot="overline"]')?.textContent).toBe('Type');
+    expect(header?.querySelector('[slot="subtitle"]')?.textContent).toBe('With slotted content');
+    expect(footer?.getAttribute('slot')).toBe('footer');
+    expect(footer?.textContent).toContain('Footer note');
   });
 });
 

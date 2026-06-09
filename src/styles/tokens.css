@@ -11,8 +11,10 @@
   --lw-ref-color-neutral-700: #334155;
   --lw-ref-color-neutral-900: #0f172a;
   --lw-ref-color-blue-50: #eff6ff;
+  --lw-ref-color-blue-100: #dbeafe;
   --lw-ref-color-blue-500: #2563eb;
   --lw-ref-color-blue-700: #1d4ed8;
+  --lw-ref-color-blue-800: #1e40af;
   --lw-ref-color-green-600: #16a34a;
   --lw-ref-color-red-600: #dc2626;
   --lw-ref-color-amber-600: #d97706;
@@ -32,6 +34,7 @@
   --lw-ref-font-size-1125: 1.125rem;
   --lw-ref-line-height-150: 1.5;
   --lw-ref-shadow-100: 0 1px 2px rgb(15 23 42 / 0.08);
+  --lw-ref-shadow-pressed: inset 0 2px 4px rgb(15 23 42 / 0.16);
   --lw-ref-duration-160: 160ms;
 
   /* System layer: semantic intent. */
@@ -43,7 +46,9 @@
   --lw-sys-border-color-subtle: var(--lw-ref-color-neutral-300);
   --lw-sys-action-color-primary-default: var(--lw-ref-color-blue-500);
   --lw-sys-action-color-primary-hover: var(--lw-ref-color-blue-700);
+  --lw-sys-action-color-primary-active: var(--lw-ref-color-blue-800);
   --lw-sys-action-color-on-primary: var(--lw-ref-color-neutral-0);
+  --lw-sys-action-color-neutral-active: var(--lw-ref-color-neutral-200);
   --lw-sys-feedback-color-success: var(--lw-ref-color-green-600);
   --lw-sys-feedback-color-warning: var(--lw-ref-color-amber-600);
   --lw-sys-feedback-color-danger: var(--lw-ref-color-red-600);
@@ -65,6 +70,7 @@
   --lw-sys-typography-font-size-heading: var(--lw-ref-font-size-1125);
   --lw-sys-typography-line-height-body: var(--lw-ref-line-height-150);
   --lw-sys-elevation-shadow-raised: var(--lw-ref-shadow-100);
+  --lw-sys-elevation-shadow-pressed: var(--lw-ref-shadow-pressed);
   --lw-sys-motion-duration-feedback: var(--lw-ref-duration-160);
 
   /* Component layer: render-role-specific theme hooks. */
@@ -72,19 +78,25 @@
   --lw-comp-control-container-border-width: var(--lw-sys-border-width-subtle);
   --lw-comp-control-container-border-color: var(--lw-sys-border-color-subtle);
   --lw-comp-control-container-border-radius: var(--lw-sys-shape-radius-control);
+  --lw-comp-control-container-background-active: var(--lw-sys-action-color-neutral-active);
+  --lw-comp-control-container-shadow-active: var(--lw-sys-elevation-shadow-pressed);
   --lw-comp-control-focus-ring: 3px solid var(--lw-sys-focus-ring-color);
   --lw-comp-control-content-gap: var(--lw-sys-spacing-gap-control);
   --lw-comp-control-content-padding-inline: var(--lw-sys-spacing-inline-control);
   --lw-comp-button-container-background-default: var(--lw-sys-surface-color-default);
   --lw-comp-button-container-background-hover: var(--lw-sys-surface-color-muted);
+  --lw-comp-button-container-background-active: var(--lw-comp-control-container-background-active);
   --lw-comp-button-container-border-color-default: var(--lw-sys-border-color-subtle);
   --lw-comp-button-label-color-default: var(--lw-sys-text-color-default);
   --lw-comp-button-primary-container-background-default: var(--lw-sys-action-color-primary-default);
   --lw-comp-button-primary-container-background-hover: var(--lw-sys-action-color-primary-hover);
+  --lw-comp-button-primary-container-background-active: var(--lw-sys-action-color-primary-active);
   --lw-comp-button-primary-container-border-color-default: var(--lw-sys-action-color-primary-default);
   --lw-comp-button-primary-label-color-default: var(--lw-sys-action-color-on-primary);
+  --lw-comp-button-ghost-container-background-active: var(--lw-sys-action-color-neutral-active);
   --lw-comp-button-content-gap: var(--lw-comp-control-content-gap);
   --lw-comp-button-content-padding-inline: var(--lw-comp-control-content-padding-inline);
+  --lw-comp-link-label-color-active: var(--lw-sys-action-color-primary-active);
   --lw-comp-card-container-background: var(--lw-sys-surface-color-default);
   --lw-comp-card-container-border-color: var(--lw-sys-border-color-subtle);
   --lw-comp-card-container-border-width: var(--lw-sys-border-width-subtle);
@@ -107,11 +119,22 @@
   --lw-comp-list-item-container-padding: var(--lw-sys-spacing-inset-component);
   --lw-comp-list-item-content-gap: var(--lw-sys-spacing-gap-component);
   --lw-comp-list-item-divider-color: var(--lw-sys-border-color-subtle);
+  --lw-comp-list-media-container-background: var(--lw-sys-surface-color-muted);
+  --lw-comp-list-media-container-border-radius: var(--lw-sys-shape-radius-container);
+  --lw-comp-list-media-size-small: 2rem;
+  --lw-comp-list-media-size-medium: 2.5rem;
+  --lw-comp-list-media-size-large: 3.5rem;
   --lw-comp-tab-trigger-content-padding-inline: var(--lw-sys-spacing-inline-control);
+  --lw-comp-tab-trigger-container-background-active: var(--lw-sys-action-color-neutral-active);
   --lw-comp-tab-trigger-selected-indicator-color: var(--lw-sys-action-color-primary-default);
   --lw-comp-tab-trigger-selected-label-color: var(--lw-sys-action-color-primary-default);
+  --lw-comp-tab-trigger-selected-label-color-active: var(--lw-sys-action-color-primary-active);
+  --lw-comp-selection-control-container-background-active: var(--lw-sys-action-color-neutral-active);
+  --lw-comp-switch-track-background-active: var(--lw-ref-color-neutral-500);
+  --lw-comp-switch-track-background-checked-active: var(--lw-sys-action-color-primary-active);
   --lw-comp-input-container-border-color-valid: var(--lw-sys-feedback-color-success);
   --lw-comp-input-container-border-color-invalid: var(--lw-sys-feedback-color-danger);
+  --lw-comp-input-container-background-active: var(--lw-sys-action-color-neutral-active);
   --lw-comp-form-group-container-border-color: var(--lw-sys-border-color-subtle);
   --lw-comp-form-group-container-border-radius: var(--lw-sys-shape-radius-container);
   --lw-comp-form-group-content-gap: var(--lw-sys-spacing-gap-component);
@@ -159,7 +182,9 @@
   --lw-sys-border-color-subtle: var(--lw-ref-color-neutral-700);
   --lw-sys-action-color-primary-default: #93c5fd;
   --lw-sys-action-color-primary-hover: #bfdbfe;
+  --lw-sys-action-color-primary-active: #60a5fa;
   --lw-sys-action-color-on-primary: var(--lw-ref-color-neutral-900);
+  --lw-sys-action-color-neutral-active: #475569;
   --lw-sys-focus-ring-color: #bfdbfe;
   --lw-sys-elevation-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.45);
 }
@@ -178,5 +203,7 @@
     --lw-sys-action-color-on-primary: var(--lw-ref-color-neutral-900);
     --lw-sys-focus-ring-color: #bfdbfe;
     --lw-sys-elevation-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.45);
+    --lw-sys-action-color-primary-active: #60a5fa;
+    --lw-sys-action-color-neutral-active: #475569;
   }
 }

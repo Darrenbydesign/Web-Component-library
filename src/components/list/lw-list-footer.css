@@ -1,12 +1,19 @@
 :host {
-  color: var(--lw-color-text-muted);
+  color: var(--lw-sys-text-color-muted);
   display: block;
-  font-size: var(--lw-font-size-sm);
+  font-size: var(--lw-sys-typography-font-size-supporting);
 }
 
-.footer {
+footer {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lw-space-2);
+  gap: var(--lw-sys-spacing-gap-control);
+}
+
+.actions {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--lw-sys-spacing-gap-control);
+  margin-inline-start: auto;
 }

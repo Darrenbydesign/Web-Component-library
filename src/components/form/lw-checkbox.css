@@ -4,21 +4,35 @@
 
 label {
   align-items: center;
-  color: var(--lw-color-text);
+  border-radius: var(--lw-sys-shape-radius-control);
+  color: var(--lw-sys-text-color-default);
   cursor: pointer;
   display: inline-flex;
   gap: var(--lw-sys-spacing-gap-control);
+  padding: var(--lw-sys-spacing-gap-compact);
+  transition:
+    background-color var(--lw-sys-motion-duration-feedback) ease,
+    box-shadow var(--lw-sys-motion-duration-feedback) ease;
 }
 
 input {
-  accent-color: var(--lw-color-primary);
+  accent-color: var(--lw-sys-action-color-primary-default);
   height: 1rem;
   width: 1rem;
 
   &:focus-visible {
-    outline: 3px solid var(--lw-color-focus);
+    outline: var(--lw-comp-control-focus-ring);
     outline-offset: 2px;
   }
+}
+
+input:active {
+  accent-color: var(--lw-sys-action-color-primary-active);
+}
+
+:host(:not([disabled])) label:active {
+  background: var(--lw-comp-selection-control-container-background-active);
+  box-shadow: var(--lw-comp-control-container-shadow-active);
 }
 
 :host([disabled]) label {

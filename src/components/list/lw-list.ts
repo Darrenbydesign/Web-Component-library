@@ -1,6 +1,5 @@
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
 import cssText from './lw-list.css?raw';
@@ -11,12 +10,26 @@ export class LwList extends LitElement {
 
   @property({ reflect: true }) label = '';
 
+  connectedCallback() {
+    super.connectedCallback();
+
+    if (!this.hasAttribute('role')) {
+      this.setAttribute('role', 'list');
+    }
+
+    if (this.label && !this.hasAttribute('aria-label')) {
+      this.setAttribute('aria-label', this.label);
+    }
+  }
+
+  updated(changedProperties: Map<string, unknown>) {
+    if (changedProperties.has('label') && this.label && !this.hasAttribute('aria-label')) {
+      this.setAttribute('aria-label', this.label);
+    }
+  }
+
   render() {
-    return html`
-      <div role="list" aria-label=${ifDefined(this.label || undefined)}>
-        <slot></slot>
-      </div>
-    `;
+    return html`<slot></slot>`;
   }
 }
 

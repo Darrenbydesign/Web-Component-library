@@ -1,18 +1,10 @@
 :host {
   container-name: lw-card-group;
   container-type: inline-size;
-  display: block;
-}
-
-.group {
   display: grid;
   gap: var(--lw-comp-card-group-layout-gap);
   grid-template-columns: repeat(
     auto-fit,
     minmax(min(100%, var(--lw-comp-card-group-item-min-inline-size)), 1fr)
   );
-}
-
-slot {
-  display: contents;
 }

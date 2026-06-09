@@ -21,9 +21,23 @@ export class LwCard extends LitElement {
 
   render() {
     return html`
-      <article class="card">
-        <slot></slot>
-      </article>
+      ${this.orientation === "horizontal" ?
+        html`
+          <slot name="media"></slot>
+          <div class="card-body">
+            <slot name="header"></slot>
+            <slot></slot>
+            <slot name="footer"></slot>
+          </div>
+        `
+      : html`
+          <slot name="media"></slot>
+          <slot name="header"></slot>
+          <div class="card-body">
+            <slot></slot>
+          </div>
+          <slot name="footer"></slot>
+        `}
     `;
   }
 }

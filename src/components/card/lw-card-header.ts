@@ -1,5 +1,5 @@
 import { LitElement, html } from "lit";
-import { customElement, queryAssignedNodes } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 
 import {
   makeStyles,
@@ -12,15 +12,12 @@ import cssText from "./lw-card-header.css?raw";
 export class LwCardHeader extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
-  @queryAssignedNodes({ slot: "overline", flatten: true })
-  private overlineSlotNodes!: Array<Node>;
-
-  @queryAssignedNodes({ slot: "heading", flatten: true })
-  private headingSlotNodes!: Array<Node>;
-
-  @queryAssignedNodes({ slot: "subtitle", flatten: true })
-  private subtitleSlotNodes!: Array<Node>;
-
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.hasAttribute("slot")) {
+      this.setAttribute("slot", "header");
+    }
+  }
   render() {
     return html`
       <header>

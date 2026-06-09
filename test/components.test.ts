@@ -62,12 +62,18 @@ describe('core components', () => {
   it('renders card media slots and reflects orientation controls', async () => {
     const card = await fixture<LwCard>(`
       <lw-card orientation="horizontal" media-position="end">
-        <lw-card-header heading="Card title"></lw-card-header>
+        <lw-card-header>
+          <span slot="overline">Test</span>
+          <h3>Card title</h3>
+          <p slot="subtitle">Card subtitle</p>
+        </lw-card-header>
         <lw-card-media size="large" shape="circle">
           <img src="https://picsum.photos/id/1040/160/160" alt="Placeholder test media" />
         </lw-card-media>
         <p>Card body</p>
-        <lw-card-footer text="Card footer"></lw-card-footer>
+        <lw-card-footer>
+          <p>Card footer</p>
+        </lw-card-footer>
       </lw-card>
     `);
     await card.updateComplete;
@@ -87,9 +93,15 @@ describe('core components', () => {
     const group = await fixture<LwCardGroup>(`
       <lw-card-group label="Cards">
         <lw-card>
-          <lw-card-header overline="Type" heading="Semantic card" subtitle="Header subcomponent"></lw-card-header>
+          <lw-card-header>
+            <span slot="overline">Type</span>
+            <h3>Semantic card</h3>
+            <p slot="subtitle">Header subcomponent</p>
+          </lw-card-header>
           <p>Card body</p>
-          <lw-card-footer text="Footer subcomponent"></lw-card-footer>
+          <lw-card-footer>
+            <p>Footer subcomponent</p>
+          </lw-card-footer>
         </lw-card>
       </lw-card-group>
     `);
@@ -101,9 +113,11 @@ describe('core components', () => {
 
     expect(group.shadowRoot?.querySelector('section')?.getAttribute('aria-label')).toBe('Cards');
     expect(header?.shadowRoot?.querySelector('header')).toBeTruthy();
-    expect(header?.shadowRoot?.textContent).toContain('Semantic card');
+    expect(header?.querySelector('h3')?.textContent).toBe('Semantic card');
+    expect(header?.querySelector('[slot="overline"]')?.textContent).toBe('Type');
+    expect(header?.querySelector('[slot="subtitle"]')?.textContent).toBe('Header subcomponent');
     expect(footer?.shadowRoot?.querySelector('footer')).toBeTruthy();
-    expect(footer?.shadowRoot?.textContent).toContain('Footer subcomponent');
+    expect(footer?.textContent).toContain('Footer subcomponent');
   });
 
   it('provides a controlled card media subcomponent', async () => {

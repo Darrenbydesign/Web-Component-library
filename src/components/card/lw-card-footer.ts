@@ -12,12 +12,20 @@ import cssText from "./lw-card-footer.css?raw";
 export class LwCardFooter extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
-  @property({ reflect: true }) text = "";
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.hasAttribute("slot")) {
+      this.setAttribute("slot", "footer");
+    }
+  }
 
   render() {
     return html`
       <footer>
-        <slot>${this.text || nothing}</slot>
+        <slot></slot>
+        <div class="action-container">
+          <slot name="actions"></slot>
+        </div>
       </footer>
     `;
   }

@@ -1,6 +1,5 @@
 import { LitElement, html } from "lit";
-import { customElement, property } from "lit/decorators.js";
-import { ifDefined } from "lit/directives/if-defined.js";
+import { customElement } from "lit/decorators.js";
 
 import {
   makeStyles,
@@ -13,14 +12,14 @@ import cssText from "./lw-card-group.css?raw";
 export class LwCardGroup extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
-  @property({ reflect: true }) label = "";
-
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.hasAttribute("role")) {
+      this.setAttribute("role", "group");
+    }
+  }
   render() {
-    return html`
-      <section class="group" aria-label=${ifDefined(this.label || undefined)}>
-        <slot></slot>
-      </section>
-    `;
+    return html` <slot></slot> `;
   }
 }
 

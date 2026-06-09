@@ -1,60 +1,47 @@
 :host {
   background: var(--lw-comp-card-container-background);
-  border: var(--lw-comp-card-container-border-width) solid var(--lw-comp-card-container-border-color);
+  border: var(--lw-comp-card-container-border-width) solid
+    var(--lw-comp-card-container-border-color);
   border-radius: var(--lw-comp-card-container-border-radius);
   box-shadow: var(--lw-comp-card-container-shadow);
   container-name: lw-card;
   container-type: inline-size;
-  display: block;
   overflow: hidden;
-}
-
-.card {
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
 }
 
-slot {
-  display: contents;
-}
-
-::slotted(*) {
-  min-inline-size: 0;
-}
-
-::slotted(:not(lw-card-header):not(lw-card-media):not(lw-card-footer)) {
-  display: block;
-  flex: 1 1 auto;
-  order: 1;
+.card-body {
   padding: var(--lw-comp-card-content-padding);
-}
-
-::slotted(lw-card-header) {
-  order: 0;
+  flex-direction: column;
+  display: flex;
+  flex: 1;
 }
 
 ::slotted(lw-card-media) {
   --lw-card-media-block-size: var(--lw-card-media-size);
   --lw-card-media-inline-size: 100%;
+}
+
+:host([media-position="start"]) ::slotted(lw-card-media) {
+  order: -1;
+}
+:host([media-position="center"]) ::slotted(lw-card-header) {
+  order: -1;
+}
+:host([media-position="center"]) ::slotted(lw-card-media) {
   order: 0;
 }
 
-:host([media-position="center"]) ::slotted(lw-card-media) {
+:host([media-position="end"]) ::slotted(lw-card-media) {
   order: 1;
 }
 
-:host([media-position="end"]) ::slotted(lw-card-media) {
-  order: 2;
-}
-
-::slotted(lw-card-footer) {
-  order: 2;
-}
-
-:host([orientation="horizontal"]) .card {
+:host([orientation="horizontal"]) {
   align-items: stretch;
   flex-flow: row wrap;
+  grid-column: 1 / span 2;
 }
 
 :host([orientation="horizontal"]) ::slotted(lw-card-header),
@@ -69,18 +56,15 @@ slot {
   flex: 0 0 var(--lw-card-media-size);
 }
 
-:host([orientation="horizontal"]) ::slotted(:not(lw-card-header):not(lw-card-media):not(lw-card-footer)) {
-  flex: 1 1 16rem;
-}
-
 @container lw-card (max-width: 34rem) {
-  :host([orientation="horizontal"]) .card {
+  :host([orientation="horizontal"]) {
     flex-direction: column;
   }
 
   :host([orientation="horizontal"]) ::slotted(lw-card-header),
   :host([orientation="horizontal"]) ::slotted(lw-card-footer),
-  :host([orientation="horizontal"]) ::slotted(:not(lw-card-header):not(lw-card-media):not(lw-card-footer)) {
+  :host([orientation="horizontal"])
+    ::slotted(:not(lw-card-header):not(lw-card-media):not(lw-card-footer)) {
     flex-basis: auto;
   }
 
@@ -92,13 +76,14 @@ slot {
 }
 
 @container lw-card-group (max-width: 34rem) {
-  :host([orientation="horizontal"]) .card {
+  :host([orientation="horizontal"]) {
     flex-direction: column;
   }
 
   :host([orientation="horizontal"]) ::slotted(lw-card-header),
   :host([orientation="horizontal"]) ::slotted(lw-card-footer),
-  :host([orientation="horizontal"]) ::slotted(:not(lw-card-header):not(lw-card-media):not(lw-card-footer)) {
+  :host([orientation="horizontal"])
+    ::slotted(:not(lw-card-header):not(lw-card-media):not(lw-card-footer)) {
     flex-basis: auto;
   }
 

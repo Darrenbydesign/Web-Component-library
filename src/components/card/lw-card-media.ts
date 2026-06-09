@@ -18,12 +18,20 @@ export class LwCardMedia extends LitElement {
   @property({ reflect: true }) size: LwCardMediaSize = "full";
   @property({ reflect: true }) shape: LwCardMediaShape = "rounded";
 
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.hasAttribute("role")) {
+      this.setAttribute("role", "figure");
+    }
+    if (!this.hasAttribute("slot")) {
+      this.setAttribute("slot", "media");
+    }
+    if (!this.hasAttribute("aria-label")) {
+      this.setAttribute("aria-label", "Card media");
+    }
+  }
   render() {
-    return html`
-      <figure aria-label="Card media">
-        <slot></slot>
-      </figure>
-    `;
+    return html`<slot></slot> `;
   }
 }
 

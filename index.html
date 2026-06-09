@@ -45,7 +45,11 @@
         <h2>Card composition</h2>
         <lw-card-group label="Card composition examples">
           <lw-card>
-            <lw-card-header>heading="Basic card"</lw-card-header>
+            <lw-card-header>
+              <span slot="overline">composition</span>
+              <h3>Basic card</h3>
+              <p slot="subtitle">Title and body content.</p>
+            </lw-card-header>
             <p>Cards start with a clear title, body, and optional footer.</p>
           </lw-card>
           <lw-card media-position="start">
@@ -56,29 +60,48 @@
                 loading="lazy"
               />
             </lw-card-media>
-            <lw-card-header
-              >heading="Media card"subtitle="Native image slotted into card
-              media"</lw-card-header
-            >
+            <lw-card-header>
+              <span slot="overline">media</span>
+              <h3>Media card</h3>
+              <p slot="subtitle">Native image slotted into card media.</p>
+            </lw-card-header>
             <p>
               Media remains slotted so the consuming page owns the visual
               content.
             </p>
-            <lw-card-footer text="Footer content"></lw-card-footer>
+            <lw-card-footer>
+              <p>Footer content</p>
+            </lw-card-footer>
           </lw-card>
           <lw-card media-position="center">
-            <lw-card-header>heading="Centered media"</lw-card-header>
-            <lw-card-media size="small" shape="circle">
-              <span aria-hidden="true">A</span>
+            <lw-card-header>
+              <span slot="overline">ordering</span>
+              <h3>Centered media</h3>
+              <p slot="subtitle">
+                Media can move visually without changing DOM order.
+              </p>
+            </lw-card-header>
+            <lw-card-media size="small" shape="square">
+              <img
+                src="https://picsum.photos/id/1025/320/180"
+                alt="Placeholder card media"
+                loading="lazy"
+              />
             </lw-card-media>
             <p>
               The media renders visually between the header and body while
               preserving DOM order.
             </p>
-            <lw-card-footer text="Media position: center"></lw-card-footer>
+            <lw-card-footer>
+              <p>Media position: center</p>
+            </lw-card-footer>
           </lw-card>
           <lw-card orientation="horizontal" media-position="end">
-            <lw-card-header>heading="Horizontal card"</lw-card-header>
+            <lw-card-header>
+              <span slot="overline">layout</span>
+              <h3>Horizontal card</h3>
+              <p slot="subtitle">Flexbox layout with container-aware reflow.</p>
+            </lw-card-header>
             <lw-card-media size="large" shape="square">
               <img
                 src="https://picsum.photos/id/1040/160/160"
@@ -90,10 +113,16 @@
               Horizontal orientation uses flexbox and lets media move visually
               with order.
             </p>
-            <lw-card-footer text="Media position: end"></lw-card-footer>
+            <lw-card-footer>
+              <p>Media position: end</p>
+            </lw-card-footer>
           </lw-card>
           <lw-card class="themed-card">
-            <lw-card-header>heading="Themed card"</lw-card-header>
+            <lw-card-header>
+              <span slot="overline">theme</span>
+              <h3>Themed card</h3>
+              <p slot="subtitle">Component tokens can be overridden locally.</p>
+            </lw-card-header>
             <p>
               This card overrides component tokens without fragmenting system
               intent.

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import type { LwCard } from '../src/components/card/lw-card';
+import type { LwCardGroup } from '../src/components/card/lw-card-group';
+import type { LwCardHeader } from '../src/components/card/lw-card-header';
 import type { LwCardMedia } from '../src/components/card/lw-card-media';
 import type { LwButton } from '../src/components/button/lw-button';
 import type { LwFormControl } from '../src/components/form/lw-form-control';
@@ -25,6 +27,9 @@ describe('core components', () => {
       'lw-button',
       'lw-link',
       'lw-card',
+      'lw-card-footer',
+      'lw-card-group',
+      'lw-card-header',
       'lw-card-media',
       'lw-list',
       'lw-list-item',
@@ -57,31 +62,53 @@ describe('core components', () => {
   it('renders card media slots and reflects orientation controls', async () => {
     const card = await fixture<LwCard>(`
       <lw-card orientation="horizontal" media-position="end">
-        <h3 slot="header">Card title</h3>
-        <lw-card-media slot="media" size="large" shape="circle">
+        <lw-card-header heading="Card title"></lw-card-header>
+        <lw-card-media size="large" shape="circle">
           <img src="https://picsum.photos/id/1040/160/160" alt="Placeholder test media" />
         </lw-card-media>
         <p>Card body</p>
-        <p slot="footer">Card footer</p>
+        <lw-card-footer text="Card footer"></lw-card-footer>
       </lw-card>
     `);
     await card.updateComplete;
     await nextFrame();
 
-    const header = card.shadowRoot?.querySelector('.header');
-    const media = card.shadowRoot?.querySelector('.media');
-    const footer = card.shadowRoot?.querySelector('.footer');
-
     expect(card.orientation).toBe('horizontal');
     expect(card.mediaPosition).toBe('end');
-    expect(header?.hasAttribute('hidden')).toBe(false);
-    expect(media?.hasAttribute('hidden')).toBe(false);
-    expect(footer?.hasAttribute('hidden')).toBe(false);
+    expect(card.shadowRoot?.querySelector('article')).toBeTruthy();
+    expect(card.shadowRoot?.querySelector('header')).toBeFalsy();
+    expect(card.shadowRoot?.querySelector('footer')).toBeFalsy();
+    expect(card.querySelector('lw-card-header')).toBeTruthy();
+    expect(card.querySelector('lw-card-media')).toBeTruthy();
+    expect(card.querySelector('lw-card-footer')).toBeTruthy();
+  });
+
+  it('renders semantic card header and card group subcomponents', async () => {
+    const group = await fixture<LwCardGroup>(`
+      <lw-card-group label="Cards">
+        <lw-card>
+          <lw-card-header overline="Type" heading="Semantic card" subtitle="Header subcomponent"></lw-card-header>
+          <p>Card body</p>
+          <lw-card-footer text="Footer subcomponent"></lw-card-footer>
+        </lw-card>
+      </lw-card-group>
+    `);
+    await group.updateComplete;
+    await nextFrame();
+
+    const header = group.querySelector<LwCardHeader>('lw-card-header');
+    const footer = group.querySelector('lw-card-footer');
+
+    expect(group.shadowRoot?.querySelector('section')?.getAttribute('aria-label')).toBe('Cards');
+    expect(header?.shadowRoot?.querySelector('header')).toBeTruthy();
+    expect(header?.shadowRoot?.textContent).toContain('Semantic card');
+    expect(footer?.shadowRoot?.querySelector('footer')).toBeTruthy();
+    expect(footer?.shadowRoot?.textContent).toContain('Footer subcomponent');
   });
 
   it('provides a controlled card media subcomponent', async () => {
     const media = await fixture<LwCardMedia>(`
-      <lw-card-media size="small" shape="circle" caption="Preview image">
+      <lw-card-media size="small" shape="circle">
         <img src="https://picsum.photos/id/1025/80/80" alt="Placeholder test media" loading="lazy" />
       </lw-card-media>
     `);
@@ -94,7 +121,6 @@ describe('core components', () => {
     expect(media.shadowRoot?.querySelector('figure')).toBeTruthy();
     expect(media.shadowRoot?.querySelector('slot')).toBeTruthy();
     expect(media.shadowRoot?.querySelector('img')).toBeFalsy();
-    expect(media.shadowRoot?.querySelector('figcaption')?.textContent).toContain('Preview image');
     expect(slottedImage?.getAttribute('src')).toBe('https://picsum.photos/id/1025/80/80');
     expect(slottedImage?.getAttribute('alt')).toBe('Placeholder test media');
     expect(slottedImage?.getAttribute('loading')).toBe('lazy');

@@ -93,6 +93,8 @@
   --lw-comp-card-content-gap: var(--lw-sys-spacing-gap-component);
   --lw-comp-card-content-padding: var(--lw-sys-spacing-inset-component);
   --lw-comp-card-footer-border-color: var(--lw-sys-border-color-subtle);
+  --lw-comp-card-group-layout-gap: var(--lw-sys-spacing-gap-component);
+  --lw-comp-card-group-item-min-inline-size: 16rem;
   --lw-comp-card-media-container-background: var(--lw-sys-surface-color-muted);
   --lw-comp-card-media-container-border-radius: var(--lw-sys-shape-radius-container);
   --lw-comp-card-media-frame-aspect-ratio: 16 / 9;

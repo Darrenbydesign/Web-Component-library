@@ -1,10 +1,5 @@
 import { LitElement, html } from "lit";
-import {
-  customElement,
-  property,
-  queryAssignedNodes,
-  state,
-} from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 
 import {
   makeStyles,
@@ -24,46 +19,10 @@ export class LwCard extends LitElement {
   @property({ attribute: "media-position", reflect: true })
   mediaPosition: LwCardMediaPosition = "start";
 
-  @state() private hasHeader = false;
-  @state() private hasFooter = false;
-
-  @queryAssignedNodes({ slot: "header", flatten: true })
-  private headerSlotNodes!: Array<Node>;
-
-  @queryAssignedNodes({ slot: "media", flatten: true })
-  private mediaSlotNodes!: Array<Node>;
-
-  @queryAssignedNodes({ slot: "footer", flatten: true })
-  private footerSlotNodes!: Array<Node>;
-
-  private hasSlotContent(nodes: Array<Node>) {
-    return nodes.some(
-      (node) =>
-        node.nodeType !== Node.TEXT_NODE || Boolean(node.textContent?.trim()),
-    );
-  }
-
-  private handleSlotChange = () => {
-    this.hasHeader = this.hasSlotContent(this.headerSlotNodes);
-    this.hasMedia = this.hasSlotContent(this.mediaSlotNodes);
-    this.hasFooter = this.hasSlotContent(this.footerSlotNodes);
-  };
-
   render() {
     return html`
       <article class="card">
-        <header class="header" ?hidden=${!this.hasHeader}>
-          <slot name="header" @slotchange=${this.handleSlotChange}></slot>
-        </header>
-
-        <slot name="media" @slotchange=${this.handleSlotChange}></slot>
-
-        <section class="content" aria-label="Card content">
-          <slot></slot>
-        </section>
-        <footer class="footer" ?hidden=${!this.hasFooter}>
-          <slot name="footer" @slotchange=${this.handleSlotChange}></slot>
-        </footer>
+        <slot></slot>
       </article>
     `;
   }

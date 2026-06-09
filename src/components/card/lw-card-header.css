@@ -1,0 +1,43 @@
+:host {
+  color: var(--lw-sys-text-color-default);
+  display: block;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-comp-card-content-gap);
+  padding: var(--lw-comp-card-content-padding);
+}
+
+p,
+::slotted(h1),
+::slotted(h2),
+::slotted(h3),
+::slotted(h4),
+::slotted(h5),
+::slotted(h6) {
+  margin: 0;
+}
+
+::slotted(h1),
+::slotted(h2),
+::slotted(h3),
+::slotted(h4),
+::slotted(h5),
+::slotted(h6) {
+  font-size: var(--lw-sys-typography-font-size-heading);
+  line-height: var(--lw-sys-typography-line-height-body);
+}
+
+::slotted([slot="overline"]) {
+  color: var(--lw-sys-text-color-muted);
+  font-size: var(--lw-sys-typography-font-size-supporting);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+::slotted([slot="subtitle"]) {
+  color: var(--lw-sys-text-color-muted);
+  font-size: var(--lw-sys-typography-font-size-supporting);
+}

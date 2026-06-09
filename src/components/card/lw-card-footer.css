@@ -1,0 +1,12 @@
+:host {
+  color: var(--lw-sys-text-color-default);
+  display: block;
+}
+
+footer {
+  border-top: var(--lw-sys-border-width-subtle) solid var(--lw-comp-card-footer-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-comp-card-content-gap);
+  padding: var(--lw-comp-card-content-padding);
+}

@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { LwCard } from '../src/components/card/lw-card';
+import type { LwCardMedia } from '../src/components/card/lw-card-media';
 import type { LwButton } from '../src/components/button/lw-button';
 import type { LwFormControl } from '../src/components/form/lw-form-control';
 import type { LwFormGroup } from '../src/components/form/lw-form-group';
@@ -23,6 +25,7 @@ describe('core components', () => {
       'lw-button',
       'lw-link',
       'lw-card',
+      'lw-card-media',
       'lw-list',
       'lw-list-item',
       'lw-list-media',
@@ -49,6 +52,74 @@ describe('core components', () => {
     expect(nativeButton?.name).toBe('save');
     expect(nativeButton?.value).toBe('draft');
     expect(nativeButton?.disabled).toBe(true);
+  });
+
+  it('renders card media slots and reflects orientation controls', async () => {
+    const card = await fixture<LwCard>(`
+      <lw-card orientation="horizontal" media-position="end">
+        <h3 slot="header">Card title</h3>
+        <lw-card-media slot="media" size="large" shape="circle">
+          <img src="https://picsum.photos/id/1040/160/160" alt="Placeholder test media" />
+        </lw-card-media>
+        <p>Card body</p>
+        <p slot="footer">Card footer</p>
+      </lw-card>
+    `);
+    await card.updateComplete;
+    await nextFrame();
+
+    const header = card.shadowRoot?.querySelector('.header');
+    const media = card.shadowRoot?.querySelector('.media');
+    const footer = card.shadowRoot?.querySelector('.footer');
+
+    expect(card.orientation).toBe('horizontal');
+    expect(card.mediaPosition).toBe('end');
+    expect(header?.hasAttribute('hidden')).toBe(false);
+    expect(media?.hasAttribute('hidden')).toBe(false);
+    expect(footer?.hasAttribute('hidden')).toBe(false);
+  });
+
+  it('provides a controlled card media subcomponent', async () => {
+    const media = await fixture<LwCardMedia>(`
+      <lw-card-media size="small" shape="circle" caption="Preview image">
+        <img src="https://picsum.photos/id/1025/80/80" alt="Placeholder test media" loading="lazy" />
+      </lw-card-media>
+    `);
+    await media.updateComplete;
+
+    const slottedImage = media.querySelector('img');
+
+    expect(media.size).toBe('small');
+    expect(media.shape).toBe('circle');
+    expect(media.shadowRoot?.querySelector('figure')).toBeTruthy();
+    expect(media.shadowRoot?.querySelector('slot')).toBeTruthy();
+    expect(media.shadowRoot?.querySelector('img')).toBeFalsy();
+    expect(media.shadowRoot?.querySelector('figcaption')?.textContent).toContain('Preview image');
+    expect(slottedImage?.getAttribute('src')).toBe('https://picsum.photos/id/1025/80/80');
+    expect(slottedImage?.getAttribute('alt')).toBe('Placeholder test media');
+    expect(slottedImage?.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('keeps video and iframe media attributes on slotted light DOM children', async () => {
+    const media = await fixture<LwCardMedia>(`
+      <lw-card-media size="full" shape="rounded">
+        <video controls poster="https://picsum.photos/id/1039/320/180">
+          <source src="demo-video.mp4" type="video/mp4" />
+        </video>
+        <iframe src="https://example.com/embed" title="Embedded media preview"></iframe>
+      </lw-card-media>
+    `);
+    await media.updateComplete;
+
+    const slottedVideo = media.querySelector('video');
+    const slottedIframe = media.querySelector('iframe');
+
+    expect(media.shadowRoot?.querySelector('video')).toBeFalsy();
+    expect(media.shadowRoot?.querySelector('iframe')).toBeFalsy();
+    expect(slottedVideo?.hasAttribute('controls')).toBe(true);
+    expect(slottedVideo?.getAttribute('poster')).toBe('https://picsum.photos/id/1039/320/180');
+    expect(slottedIframe?.getAttribute('src')).toBe('https://example.com/embed');
+    expect(slottedIframe?.getAttribute('title')).toBe('Embedded media preview');
   });
 
   it('renders list subcomponent props and anatomy', async () => {

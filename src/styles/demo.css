@@ -93,18 +93,6 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(10rem, max-content));
 }
 
-.demo-media {
-  align-items: center;
-  background: #155eef;
-  border-radius: 0.5rem;
-  color: white;
-  display: inline-flex;
-  font-weight: 700;
-  height: 4rem;
-  justify-content: center;
-  width: 4rem;
-}
-
 .state-lab {
   align-items: center;
   border: 1px dashed var(--demo-border);

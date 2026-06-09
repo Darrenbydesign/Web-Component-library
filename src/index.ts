@@ -1,6 +1,7 @@
 export * from './components/button/lw-button';
 export * from './components/link/lw-link';
 export * from './components/card/lw-card';
+export * from './components/card/lw-card-media';
 export * from './components/list/lw-list';
 export * from './components/list/lw-list-item';
 export * from './components/list/lw-list-media';

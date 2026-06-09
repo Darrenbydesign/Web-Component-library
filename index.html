@@ -44,11 +44,37 @@
             <h3 slot="header">Basic card</h3>
             <p>Cards start with a clear title, body, and optional footer.</p>
           </lw-card>
-          <lw-card>
-            <span slot="media" class="demo-media">LW</span>
+          <lw-card media-position="start">
+            <lw-card-media slot="media" size="medium" shape="rounded" caption="Native image slotted into card media">
+              <img
+                src="https://picsum.photos/id/1025/320/180"
+                alt="Placeholder card media"
+                loading="lazy"
+              />
+            </lw-card-media>
             <h3 slot="header">Media card</h3>
             <p>Media remains slotted so the consuming page owns the visual content.</p>
-            <div slot="footer">Footer content</div>
+            <p slot="footer">Footer content</p>
+          </lw-card>
+          <lw-card media-position="center">
+            <h3 slot="header">Centered media</h3>
+            <lw-card-media slot="media" size="small" shape="circle">
+              <span aria-hidden="true">A</span>
+            </lw-card-media>
+            <p>The media renders visually between the header and body while preserving DOM order.</p>
+            <p slot="footer">Media position: center</p>
+          </lw-card>
+          <lw-card orientation="horizontal" media-position="end">
+            <h3 slot="header">Horizontal card</h3>
+            <lw-card-media slot="media" size="large" shape="square">
+              <img
+                src="https://picsum.photos/id/1040/160/160"
+                alt="Placeholder square media"
+                decoding="async"
+              />
+            </lw-card-media>
+            <p>Horizontal orientation uses flexbox and lets media move visually with order.</p>
+            <p slot="footer">Media position: end</p>
           </lw-card>
           <lw-card class="themed-card">
             <h3 slot="header">Themed card</h3>

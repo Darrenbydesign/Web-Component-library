@@ -7,26 +7,78 @@
   overflow: hidden;
 }
 
-article {
-  display: grid;
+.card {
+  display: flex;
+  flex-direction: column;
 }
 
-.media:not(:has(slot[name="media"]:not(:empty))) {
-  display: none;
-}
-
-.body {
-  display: grid;
+.header,
+.content,
+.footer {
+  display: flex;
+  flex-direction: column;
   gap: var(--lw-comp-card-content-gap);
   padding: var(--lw-comp-card-content-padding);
 }
 
-header,
-footer {
+.header,
+.footer {
   color: var(--lw-sys-text-color-default);
 }
 
-footer {
+.content {
+  flex: 1 1 auto;
+}
+
+.media {
+  align-items: center;
+  background: var(--lw-comp-card-media-container-background);
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  min-width: 0;
+  order: 0;
+  overflow: hidden;
+}
+
+.footer {
   border-top: var(--lw-sys-border-width-subtle) solid var(--lw-comp-card-footer-border-color);
-  padding-top: var(--lw-sys-spacing-gap-component);
+}
+
+:host([media-position="center"]) .media {
+  order: 20;
+}
+
+:host([media-position="end"]) .media {
+  order: 60;
+}
+
+.header {
+  order: 10;
+}
+
+.content {
+  order: 30;
+}
+
+.footer {
+  order: 50;
+}
+
+:host([orientation="horizontal"]) .card {
+  align-items: stretch;
+  flex-flow: row wrap;
+}
+
+:host([orientation="horizontal"]) .header,
+:host([orientation="horizontal"]) .footer {
+  flex: 1 1 100%;
+}
+
+:host([orientation="horizontal"]) .media {
+  flex: 0 0 auto;
+}
+
+:host([orientation="horizontal"]) .content {
+  flex: 1 1 16rem;
 }

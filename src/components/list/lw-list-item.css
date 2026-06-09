@@ -1,8 +1,5 @@
 :host {
   display: block;
-}
-
-.item {
   align-items: center;
   display: grid;
   gap: var(--lw-comp-list-item-content-gap);
@@ -10,8 +7,9 @@
   padding: var(--lw-comp-list-item-container-padding);
 }
 
-:host(:not(:last-child)) .item {
-  border-bottom: var(--lw-sys-border-width-subtle) solid var(--lw-comp-list-item-divider-color);
+:host(:not(:last-child)) {
+  border-bottom: var(--lw-sys-border-width-subtle) solid
+    var(--lw-comp-list-item-divider-color);
 }
 
 .content {
@@ -27,21 +25,17 @@
   justify-content: end;
 }
 
-slot[name="media"]::slotted(*) {
+::slotted([slot="media"]) {
   align-self: start;
 }
 
-slot {
-  display: contents;
-}
-
-slot[name="header"]::slotted(lw-list-header),
-slot[name="footer"]::slotted(lw-list-footer) {
+::slotted([slot="header"]),
+::slotted([slot="footer"]) {
   min-inline-size: 0;
 }
 
-@media (max-width: 560px) {
-  .item {
+@container list-container (width <= 560px) {
+  :host {
     align-items: start;
     grid-template-columns: auto minmax(0, 1fr);
   }

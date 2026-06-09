@@ -1,11 +1,9 @@
 :host {
   background: var(--lw-comp-list-container-background);
-  border: var(--lw-sys-border-width-subtle) solid var(--lw-comp-list-container-border-color);
+  border: var(--lw-sys-border-width-subtle) solid
+    var(--lw-comp-list-container-border-color);
   border-radius: var(--lw-radius-md);
   display: grid;
   overflow: hidden;
-}
-
-slot {
-  display: contents;
+  container: list-container / inline-size;
 }

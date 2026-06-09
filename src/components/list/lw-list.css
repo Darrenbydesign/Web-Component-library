@@ -1,0 +1,11 @@
+:host {
+  background: var(--lw-comp-list-container-background);
+  border: var(--lw-sys-border-width-subtle) solid var(--lw-comp-list-container-border-color);
+  border-radius: var(--lw-radius-md);
+  display: block;
+  overflow: hidden;
+}
+
+div {
+  display: grid;
+}

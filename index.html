@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LW Components Demo</title>
+    <script type="module" src="/src/demo.ts"></script>
+  </head>
+  <body>
+    <main class="demo-shell" data-theme="light" data-density="comfortable">
+      <header class="demo-header">
+        <div>
+          <p>LW Components</p>
+          <h1>Lit TypeScript component library</h1>
+        </div>
+        <div class="demo-actions">
+          <button type="button" data-theme-toggle>Use dark mode</button>
+          <button type="button" data-density-toggle>Use compact density</button>
+        </div>
+      </header>
+
+      <section>
+        <h2>Action components</h2>
+        <div class="demo-grid demo-grid-compact">
+          <lw-button>Default button</lw-button>
+          <lw-button variant="primary">Primary button</lw-button>
+          <lw-button variant="ghost">Ghost button</lw-button>
+          <lw-button disabled>Disabled button</lw-button>
+          <lw-link href="https://lit.dev" target="_blank">Lit documentation</lw-link>
+          <lw-link href="#" download="component-notes.txt">Download link</lw-link>
+        </div>
+        <div class="state-lab">
+          <button type="button">Native hover/focus reference</button>
+          <lw-button>Hover me</lw-button>
+          <lw-button variant="primary">Focus me</lw-button>
+          <lw-button disabled>Disabled state</lw-button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Card composition</h2>
+        <div class="demo-grid">
+          <lw-card>
+            <h3 slot="header">Basic card</h3>
+            <p>Cards start with a clear title, body, and optional footer.</p>
+          </lw-card>
+          <lw-card>
+            <span slot="media" class="demo-media">LW</span>
+            <h3 slot="header">Media card</h3>
+            <p>Media remains slotted so the consuming page owns the visual content.</p>
+            <div slot="footer">Footer content</div>
+          </lw-card>
+          <lw-card class="themed-card">
+            <h3 slot="header">Themed card</h3>
+            <p>This card overrides component tokens without fragmenting system intent.</p>
+            <lw-button slot="footer" variant="primary">Review</lw-button>
+          </lw-card>
+        </div>
+      </section>
+
+      <section>
+        <h2>Application list</h2>
+        <lw-list>
+          <lw-list-item>
+            <lw-list-media slot="media" initials="JS"></lw-list-media>
+            <lw-list-header overline="Project" heading="JavaScript patterns" subtitle="Updated today"></lw-list-header>
+            <p>Componentized list anatomy keeps layout control inside the library.</p>
+            <lw-list-footer text="3 tasks remaining"></lw-list-footer>
+            <lw-switch slot="actions" label="Pinned"></lw-switch>
+          </lw-list-item>
+          <lw-list-item>
+            <lw-list-media slot="media" icon="✓"></lw-list-media>
+            <lw-list-header overline="Design" heading="Token cleanup" subtitle="Ready for review"></lw-list-header>
+            <lw-list-footer text="Owner: Light"></lw-list-footer>
+            <lw-button slot="actions" variant="primary">Open</lw-button>
+          </lw-list-item>
+          <lw-list-item>
+            <lw-list-media slot="media" shape="circle" initials="A11Y"></lw-list-media>
+            <lw-list-header overline="Principle" heading="Accessibility first" subtitle="Labels, focus, and form semantics"></lw-list-header>
+            <lw-list-footer text="Uses grouped controls and native-backed inputs"></lw-list-footer>
+            <lw-checkbox slot="actions" label="Done" checked></lw-checkbox>
+          </lw-list-item>
+        </lw-list>
+      </section>
+
+      <section>
+        <h2>Tabs</h2>
+        <lw-tab>
+          <lw-tab-item panel="overview" selected>Overview</lw-tab-item>
+          <lw-tab-item panel="details">Details</lw-tab-item>
+          <lw-tab-item panel="nested">Nested content</lw-tab-item>
+          <lw-tab-panel name="overview">Overview panel content.</lw-tab-panel>
+          <lw-tab-panel name="details">
+            <lw-list>
+              <lw-list-item>
+                <lw-list-header heading="Tabs can contain components" subtitle="Panels are normal composition space"></lw-list-header>
+                <lw-button slot="actions">Action</lw-button>
+              </lw-list-item>
+            </lw-list>
+          </lw-tab-panel>
+          <lw-tab-panel name="nested">
+            <lw-tab>
+              <lw-tab-item panel="child-one" selected>Child one</lw-tab-item>
+              <lw-tab-item panel="child-two">Child two</lw-tab-item>
+              <lw-tab-panel name="child-one">Nested tabs do not trigger the parent tab state.</lw-tab-panel>
+              <lw-tab-panel name="child-two">Nested panel two.</lw-tab-panel>
+            </lw-tab>
+          </lw-tab-panel>
+        </lw-tab>
+      </section>
+
+      <section>
+        <h2>Form controls and submission</h2>
+        <form class="demo-form" data-demo-form>
+          <div class="demo-grid">
+            <lw-form-control label="Search" name="search" type="search" placeholder="Search components" required message="Required search field"></lw-form-control>
+            <lw-form-control label="Password" name="password" type="password" required message="Required password field"></lw-form-control>
+            <lw-form-control label="Date and time" name="datetime" type="datetime-local"></lw-form-control>
+            <lw-form-control label="Month" name="month" type="month"></lw-form-control>
+            <lw-form-control label="Year" name="year" type="year" min="2020" max="2030"></lw-form-control>
+          </div>
+
+          <lw-form-group label="Density" description="Radio controls share one name and submit the checked value.">
+            <lw-radio label="Compact" name="density" value="compact"></lw-radio>
+            <lw-radio label="Comfortable" name="density" value="comfortable" checked></lw-radio>
+            <lw-radio label="Spacious" name="density" value="spacious"></lw-radio>
+          </lw-form-group>
+
+          <lw-form-group label="Preferences" description="Checkboxes and switches contribute values through ElementInternals.">
+            <lw-checkbox label="Receive updates" name="updates" value="yes" checked></lw-checkbox>
+            <lw-checkbox label="Include disabled example" name="disabledExample" value="yes" disabled></lw-checkbox>
+            <lw-switch label="Enable previews" name="previews" checked></lw-switch>
+            <lw-switch label="Disabled switch" name="disabledSwitch" disabled></lw-switch>
+          </lw-form-group>
+
+          <lw-form-group orientation="horizontal" label="Inline escape hatch" description="Horizontal grouping remains available for compact contexts.">
+            <lw-checkbox label="Alpha" name="inlineAlpha" value="yes"></lw-checkbox>
+            <lw-checkbox label="Beta" name="inlineBeta" value="yes"></lw-checkbox>
+            <lw-switch label="Preview" name="inlinePreview" value="yes"></lw-switch>
+          </lw-form-group>
+
+          <div class="demo-row">
+            <lw-button type="submit" variant="primary">Submit demo form</lw-button>
+            <lw-button type="reset">Reset</lw-button>
+          </div>
+          <output class="form-output" data-form-output>{}</output>
+        </form>
+      </section>
+
+      <section class="theme-playground">
+        <h2>Custom property theming</h2>
+        <lw-card>
+          <h3 slot="header">Local theme override</h3>
+          <p>
+            This section changes component tokens on a container. Components keep the same structure,
+            but the render layer adapts.
+          </p>
+          <div class="demo-row" slot="footer">
+            <lw-button variant="primary">Themed action</lw-button>
+            <lw-switch label="Themed switch" checked></lw-switch>
+          </div>
+        </lw-card>
+      </section>
+    </main>
+  </body>
+</html>

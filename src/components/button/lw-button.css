@@ -1,0 +1,31 @@
+:host {
+  display: inline-block;
+}
+
+button {
+  background: var(--lw-comp-button-container-background-default);
+  color: var(--lw-comp-button-label-color-default);
+  cursor: pointer;
+  gap: var(--lw-comp-button-content-gap);
+  justify-content: center;
+  padding: 0 var(--lw-comp-button-content-padding-inline);
+
+  &:hover:not(:disabled) {
+    background: var(--lw-comp-button-container-background-hover);
+  }
+}
+
+:host([variant="primary"]) button {
+  background: var(--lw-comp-button-primary-container-background-default);
+  border-color: var(--lw-comp-button-primary-container-border-color-default);
+  color: var(--lw-comp-button-primary-label-color-default);
+
+  &:hover:not(:disabled) {
+    background: var(--lw-comp-button-primary-container-background-hover);
+  }
+}
+
+:host([variant="ghost"]) button {
+  background: transparent;
+  border-color: transparent;
+}

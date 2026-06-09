@@ -1,0 +1,12 @@
+:host {
+  color: var(--lw-color-text-muted);
+  display: block;
+  font-size: var(--lw-font-size-sm);
+}
+
+.footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lw-space-2);
+}

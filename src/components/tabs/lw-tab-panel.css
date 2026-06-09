@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+section {
+  padding: var(--lw-space-4) 0;
+}

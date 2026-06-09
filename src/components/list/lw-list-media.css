@@ -1,0 +1,31 @@
+:host {
+  --lw-list-media-size: 2.5rem;
+  align-items: center;
+  background: var(--lw-color-surface-muted);
+  border-radius: var(--lw-radius-md);
+  color: var(--lw-color-text);
+  display: inline-flex;
+  font-weight: 700;
+  height: var(--lw-list-media-size);
+  justify-content: center;
+  overflow: hidden;
+  width: var(--lw-list-media-size);
+}
+
+:host([shape="circle"]) {
+  border-radius: var(--lw-radius-pill);
+}
+
+:host([size="sm"]) {
+  --lw-list-media-size: 2rem;
+}
+
+:host([size="lg"]) {
+  --lw-list-media-size: 3.5rem;
+}
+
+img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}

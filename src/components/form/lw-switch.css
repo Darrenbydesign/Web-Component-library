@@ -1,0 +1,57 @@
+:host {
+  display: inline-flex;
+}
+
+label {
+  align-items: center;
+  color: var(--lw-color-text);
+  cursor: pointer;
+  display: inline-flex;
+  gap: var(--lw-sys-spacing-gap-control);
+}
+
+input {
+  &:focus-visible {
+    outline: 3px solid var(--lw-color-focus);
+    outline-offset: 2px;
+  }
+}
+
+:host([disabled]) label {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.switch {
+  appearance: none;
+  background: var(--lw-color-border);
+  border: 1px solid var(--lw-color-border);
+  border-radius: var(--lw-radius-pill);
+  cursor: pointer;
+  height: 1.5rem;
+  position: relative;
+  transition: background-color 160ms ease;
+  width: 2.75rem;
+}
+
+.switch::before {
+  background: white;
+  border-radius: 50%;
+  box-shadow: var(--lw-shadow-sm);
+  content: "";
+  height: 1.125rem;
+  left: 0.125rem;
+  position: absolute;
+  top: 0.125rem;
+  transition: transform 160ms ease;
+  width: 1.125rem;
+}
+
+.switch:checked {
+  background: var(--lw-color-primary);
+  border-color: var(--lw-color-primary);
+}
+
+.switch:checked::before {
+  transform: translateX(1.25rem);
+}

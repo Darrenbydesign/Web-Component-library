@@ -1,0 +1,22 @@
+:host {
+  display: inline-block;
+}
+
+a {
+  color: var(--lw-color-primary);
+  display: inline-flex;
+  font-weight: 600;
+  gap: var(--lw-space-2);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--lw-color-primary-strong);
+  }
+
+  &:focus-visible {
+    border-radius: var(--lw-radius-sm);
+    outline: 3px solid var(--lw-color-focus);
+    outline-offset: 2px;
+  }
+}

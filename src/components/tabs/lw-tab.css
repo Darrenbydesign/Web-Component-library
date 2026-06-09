@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.tabs {
+  display: grid;
+  gap: var(--lw-sys-spacing-inset-component);
+}
+
+.tablist {
+  border-bottom: var(--lw-sys-border-width-subtle) solid var(--lw-sys-border-color-subtle);
+  display: flex;
+  gap: var(--lw-sys-spacing-gap-compact);
+  overflow-x: auto;
+}
+
+.panels {
+  display: grid;
+}

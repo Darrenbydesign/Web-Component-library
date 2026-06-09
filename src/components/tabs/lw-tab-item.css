@@ -1,0 +1,26 @@
+:host {
+  display: inline-flex;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--lw-color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  min-height: var(--lw-control-height);
+  padding: 0 var(--lw-comp-tab-trigger-content-padding-inline);
+
+  &:focus-visible {
+    outline: 3px solid var(--lw-color-focus);
+    outline-offset: -3px;
+  }
+}
+
+:host([selected]) button {
+  border-bottom-color: var(--lw-comp-tab-trigger-selected-indicator-color);
+  color: var(--lw-comp-tab-trigger-selected-label-color);
+}

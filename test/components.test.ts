@@ -1,0 +1,213 @@
+import { describe, expect, it, vi } from 'vitest';
+
+import type { LwButton } from '../src/components/button/lw-button';
+import type { LwFormControl } from '../src/components/form/lw-form-control';
+import type { LwFormGroup } from '../src/components/form/lw-form-group';
+import type { LwCheckbox } from '../src/components/form/lw-checkbox';
+import type { LwRadio } from '../src/components/form/lw-radio';
+import type { LwSwitch } from '../src/components/form/lw-switch';
+import type { LwTab } from '../src/components/tabs/lw-tab';
+
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+const fixture = async <T extends HTMLElement>(markup: string) => {
+  document.body.innerHTML = markup;
+  await customElements.whenDefined(document.body.firstElementChild?.localName ?? '');
+  await nextFrame();
+  return document.body.firstElementChild as T;
+};
+
+describe('core components', () => {
+  it('registers the planned custom elements', () => {
+    [
+      'lw-button',
+      'lw-link',
+      'lw-card',
+      'lw-list',
+      'lw-list-item',
+      'lw-list-media',
+      'lw-list-header',
+      'lw-list-footer',
+      'lw-tab',
+      'lw-tab-item',
+      'lw-tab-panel',
+      'lw-form-control',
+      'lw-form-group',
+      'lw-radio',
+      'lw-checkbox',
+      'lw-switch'
+    ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
+  });
+
+  it('forwards button attributes to the native button', async () => {
+    const button = await fixture<LwButton>('<lw-button type="submit" name="save" value="draft" disabled>Save</lw-button>');
+    await button.updateComplete;
+
+    const nativeButton = button.shadowRoot?.querySelector('button');
+
+    expect(nativeButton?.type).toBe('submit');
+    expect(nativeButton?.name).toBe('save');
+    expect(nativeButton?.value).toBe('draft');
+    expect(nativeButton?.disabled).toBe(true);
+  });
+
+  it('renders list subcomponent props and anatomy', async () => {
+    const list = await fixture<HTMLElement>(`
+      <lw-list>
+        <lw-list-item>
+          <lw-list-media slot="media" initials="LW"></lw-list-media>
+          <lw-list-header overline="Type" heading="Application row" subtitle="With props"></lw-list-header>
+          <p>Body content</p>
+          <lw-list-footer text="Footer note"></lw-list-footer>
+          <lw-button slot="actions">Open</lw-button>
+        </lw-list-item>
+      </lw-list>
+    `);
+    await nextFrame();
+
+    const item = list.querySelector('lw-list-item');
+    const media = list.querySelector('lw-list-media');
+    const header = list.querySelector('lw-list-header');
+    const footer = list.querySelector('lw-list-footer');
+
+    expect(item?.shadowRoot?.querySelector('[role="listitem"]')).toBeTruthy();
+    expect(media?.shadowRoot?.textContent).toContain('LW');
+    expect(header?.shadowRoot?.textContent).toContain('Application row');
+    expect(footer?.shadowRoot?.textContent).toContain('Footer note');
+  });
+});
+
+describe('tabs', () => {
+  it('selects matching panels and emits change events', async () => {
+    const tabs = await fixture<LwTab>(`
+      <lw-tab>
+        <lw-tab-item panel="one" selected>One</lw-tab-item>
+        <lw-tab-item panel="two">Two</lw-tab-item>
+        <lw-tab-panel name="one">One panel</lw-tab-panel>
+        <lw-tab-panel name="two">Two panel</lw-tab-panel>
+      </lw-tab>
+    `);
+    const listener = vi.fn();
+    tabs.addEventListener('lw-tab-change', listener);
+    await nextFrame();
+
+    const tabItems = Array.from(tabs.querySelectorAll('lw-tab-item'));
+    const panels = Array.from(tabs.querySelectorAll('lw-tab-panel'));
+
+    tabItems[1].click();
+    await nextFrame();
+
+    expect(tabItems[1].selected).toBe(true);
+    expect(panels[1].selected).toBe(true);
+    expect(panels[0].selected).toBe(false);
+    expect(listener).toHaveBeenCalled();
+  });
+
+  it('ignores nested tab items when selecting parent tabs', async () => {
+    const tabs = await fixture<LwTab>(`
+      <lw-tab>
+        <lw-tab-item panel="parent-one" selected>Parent one</lw-tab-item>
+        <lw-tab-item panel="parent-two">Parent two</lw-tab-item>
+        <lw-tab-panel name="parent-one">
+          <lw-tab>
+            <lw-tab-item panel="child-one" selected>Child one</lw-tab-item>
+            <lw-tab-item panel="child-two">Child two</lw-tab-item>
+            <lw-tab-panel name="child-one">Child one panel</lw-tab-panel>
+            <lw-tab-panel name="child-two">Child two panel</lw-tab-panel>
+          </lw-tab>
+        </lw-tab-panel>
+        <lw-tab-panel name="parent-two">Parent two panel</lw-tab-panel>
+      </lw-tab>
+    `);
+    await nextFrame();
+
+    const parentTabs = Array.from(tabs.children).filter((child) => child.localName === 'lw-tab-item') as HTMLElement[];
+    const childTab = tabs.querySelector('lw-tab-panel lw-tab lw-tab-item[panel="child-two"]') as HTMLElement;
+
+    childTab.click();
+    await nextFrame();
+
+    expect(parentTabs[0]).toHaveProperty('selected', true);
+    expect(parentTabs[1]).toHaveProperty('selected', false);
+  });
+});
+
+describe('form controls', () => {
+  it('stacks grouped controls vertically by default', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group label="Options">
+        <lw-checkbox label="One"></lw-checkbox>
+        <lw-checkbox label="Two"></lw-checkbox>
+      </lw-form-group>
+    `);
+    await group.updateComplete;
+
+    const controls = group.shadowRoot?.querySelector('.controls');
+
+    expect(group.orientation).toBe('vertical');
+    expect(group.getAttribute('orientation')).toBe('vertical');
+    expect(controls?.getAttribute('data-orientation')).toBe('vertical');
+    expect(controls?.classList.contains('controls-horizontal')).toBe(false);
+  });
+
+  it('supports horizontal grouped controls as an explicit escape hatch', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group orientation="horizontal" label="Inline options">
+        <lw-radio label="One"></lw-radio>
+        <lw-radio label="Two"></lw-radio>
+      </lw-form-group>
+    `);
+    await group.updateComplete;
+
+    const controls = group.shadowRoot?.querySelector('.controls');
+
+    expect(group.orientation).toBe('horizontal');
+    expect(controls?.getAttribute('data-orientation')).toBe('horizontal');
+    expect(controls?.classList.contains('controls-horizontal')).toBe(true);
+  });
+
+  it('keeps form-control value in sync with the native input', async () => {
+    const control = await fixture<LwFormControl>('<lw-form-control name="query" label="Search" type="search"></lw-form-control>');
+    await control.updateComplete;
+    const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
+
+    input.value = 'tokens';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await control.updateComplete;
+
+    expect(control.value).toBe('tokens');
+  });
+
+  it('syncs checkbox, radio, and switch checked state from native controls', async () => {
+    const checkbox = await fixture<LwCheckbox>('<lw-checkbox label="Updates"></lw-checkbox>');
+    const checkboxInput = checkbox.shadowRoot?.querySelector('input') as HTMLInputElement;
+    checkboxInput.checked = true;
+    checkboxInput.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    await checkbox.updateComplete;
+
+    expect(checkbox.checked).toBe(true);
+
+    document.body.innerHTML = `
+      <lw-radio name="density" value="compact" checked></lw-radio>
+      <lw-radio name="density" value="comfortable"></lw-radio>
+    `;
+    await nextFrame();
+    const radios = Array.from(document.querySelectorAll<LwRadio>('lw-radio'));
+    const secondInput = radios[1].shadowRoot?.querySelector('input') as HTMLInputElement;
+    secondInput.checked = true;
+    secondInput.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    await nextFrame();
+
+    expect(radios[0].checked).toBe(false);
+    expect(radios[1].checked).toBe(true);
+
+    const toggle = await fixture<LwSwitch>('<lw-switch label="Preview"></lw-switch>');
+    const switchInput = toggle.shadowRoot?.querySelector('input') as HTMLInputElement;
+    switchInput.checked = true;
+    switchInput.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    await toggle.updateComplete;
+
+    expect(toggle.checked).toBe(true);
+    expect(switchInput.getAttribute('role')).toBe('switch');
+  });
+});

@@ -5,7 +5,7 @@ import {
   makeStyles,
   sharedStyles,
   tokenStyles,
-} from "../../styles/style-utils";
+} from "../../../styles/style-utils";
 import cssText from "./lw-card.css?raw";
 
 export type LwCardOrientation = "vertical" | "horizontal";

@@ -1,17 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LwCard } from '../src/components/card/lw-card';
-import type { LwCardGroup } from '../src/components/card/lw-card-group';
-import type { LwCardHeader } from '../src/components/card/lw-card-header';
-import type { LwCardMedia } from '../src/components/card/lw-card-media';
-import type { LwButton } from '../src/components/button/lw-button';
-import type { LwIcon } from '../src/components/icon/lw-icon';
-import type { LwFormControl } from '../src/components/form/lw-form-control';
-import type { LwFormGroup } from '../src/components/form/lw-form-group';
-import type { LwCheckbox } from '../src/components/form/lw-checkbox';
-import type { LwRadio } from '../src/components/form/lw-radio';
-import type { LwSwitch } from '../src/components/form/lw-switch';
-import type { LwTab } from '../src/components/tabs/lw-tab';
+import type { LwCard } from '../src/components/card/lw-card/lw-card';
+import type { LwCardGroup } from '../src/components/card/lw-card-group/lw-card-group';
+import type { LwCardHeader } from '../src/components/card/lw-card-header/lw-card-header';
+import type { LwCardMedia } from '../src/components/card/lw-card-media/lw-card-media';
+import type { LwButton } from '../src/components/button/lw-button/lw-button';
+import type { LwIcon } from '../src/components/icon/lw-icon/lw-icon';
+import type { LwFormControl } from '../src/components/form/lw-form-control/lw-form-control';
+import type { LwFormGroup } from '../src/components/form/lw-form-group/lw-form-group';
+import type { LwCheckbox } from '../src/components/form/lw-checkbox/lw-checkbox';
+import type { LwRadio } from '../src/components/form/lw-radio/lw-radio';
+import type { LwSwitch } from '../src/components/form/lw-switch/lw-switch';
+import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 

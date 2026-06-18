@@ -2,8 +2,8 @@ import { html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { makeStyles } from '../../styles/style-utils';
-import { LwCheckbox } from './lw-checkbox';
+import { makeStyles } from '../../../styles/style-utils';
+import { LwCheckbox } from '../lw-checkbox/lw-checkbox';
 import cssText from './lw-switch.css?raw';
 
 @customElement('lw-switch')

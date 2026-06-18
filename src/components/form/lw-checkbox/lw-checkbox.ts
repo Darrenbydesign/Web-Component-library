@@ -2,8 +2,8 @@ import { LitElement, html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
-import { booleanFormValue, FormAssociatedController, redispatchNativeEvent } from './form-utils';
+import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
+import { booleanFormValue, FormAssociatedController, redispatchNativeEvent } from '../utils/form-utils';
 import cssText from './lw-checkbox.css?raw';
 
 @customElement('lw-checkbox')

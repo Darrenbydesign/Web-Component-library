@@ -2,7 +2,7 @@ import { LitElement, html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
+import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-link.css?raw';
 
 @customElement('lw-link')

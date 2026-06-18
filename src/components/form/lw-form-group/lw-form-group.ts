@@ -2,7 +2,7 @@ import { LitElement, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 
-import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
+import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-form-group.css?raw';
 
 export type LwFormGroupOrientation = 'vertical' | 'horizontal';

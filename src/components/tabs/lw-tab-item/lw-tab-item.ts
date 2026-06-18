@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 
-import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
+import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-tab-item.css?raw';
 
 @customElement('lw-tab-item')

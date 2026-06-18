@@ -1,10 +1,10 @@
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
-import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
+import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-tab.css?raw';
-import type { LwTabItem } from './lw-tab-item';
-import type { LwTabPanel } from './lw-tab-panel';
+import type { LwTabItem } from '../lw-tab-item/lw-tab-item';
+import type { LwTabPanel } from '../lw-tab-panel/lw-tab-panel';
 
 @customElement('lw-tab')
 export class LwTab extends LitElement {

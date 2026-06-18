@@ -5,7 +5,7 @@ import {
   makeStyles,
   sharedStyles,
   tokenStyles,
-} from "../../styles/style-utils";
+} from "../../../styles/style-utils";
 import cssText from "./lw-card-group.css?raw";
 
 @customElement("lw-card-group")

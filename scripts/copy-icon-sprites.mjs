@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(dirname, '..');
-const sourceRoot = path.join(projectRoot, 'src/components/icon/fontawesome-symbols');
+const sourceRoot = path.join(projectRoot, 'src/components/icon/lw-icon/fontawesome-symbols');
 const outputRoot = path.join(projectRoot, 'dist/fontawesome-symbols');
 
 await mkdir(outputRoot, { recursive: true });

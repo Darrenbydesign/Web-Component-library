@@ -6,8 +6,8 @@ import {
   makeStyles,
   sharedStyles,
   tokenStyles,
-} from "../../styles/style-utils";
-import { FormAssociatedController, redispatchNativeEvent } from "./form-utils";
+} from "../../../styles/style-utils";
+import { FormAssociatedController, redispatchNativeEvent } from "../utils/form-utils";
 import cssText from "./lw-form-control.css?raw";
 
 export type LwFormControlType =

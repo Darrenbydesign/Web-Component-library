@@ -5,7 +5,7 @@ import {
   makeStyles,
   sharedStyles,
   tokenStyles,
-} from "../../styles/style-utils";
+} from "../../../styles/style-utils";
 import cssText from "./lw-list.css?raw";
 
 @customElement("lw-list")

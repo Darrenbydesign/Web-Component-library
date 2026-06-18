@@ -5,6 +5,7 @@ import type { LwCardGroup } from '../src/components/card/lw-card-group';
 import type { LwCardHeader } from '../src/components/card/lw-card-header';
 import type { LwCardMedia } from '../src/components/card/lw-card-media';
 import type { LwButton } from '../src/components/button/lw-button';
+import type { LwIcon } from '../src/components/icon/lw-icon';
 import type { LwFormControl } from '../src/components/form/lw-form-control';
 import type { LwFormGroup } from '../src/components/form/lw-form-group';
 import type { LwCheckbox } from '../src/components/form/lw-checkbox';
@@ -15,16 +16,25 @@ import type { LwTab } from '../src/components/tabs/lw-tab';
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
 const fixture = async <T extends HTMLElement>(markup: string) => {
-  document.body.innerHTML = markup;
-  await customElements.whenDefined(document.body.firstElementChild?.localName ?? '');
+  const container = document.createElement('div');
+  container.innerHTML = markup;
+  const root = container.firstElementChild as T;
+
+  document.body.replaceChildren(root);
+
+  if (root.localName.includes('-')) {
+    await customElements.whenDefined(root.localName);
+  }
+
   await nextFrame();
-  return document.body.firstElementChild as T;
+  return root;
 };
 
 describe('core components', () => {
   it('registers the planned custom elements', () => {
     [
       'lw-button',
+      'lw-icon',
       'lw-link',
       'lw-card',
       'lw-card-footer',
@@ -50,9 +60,9 @@ describe('core components', () => {
   it('forwards button attributes to the native button', async () => {
     const button = await fixture<LwButton>(`
       <lw-button type="submit" name="save" value="draft" disabled>
-        <span slot="leading-icon" aria-hidden="true">+</span>
+        <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
         Save
-        <span slot="trailing-icon" aria-hidden="true">&gt;</span>
+        <lw-icon slot="trailing-icon" name="arrow-right" size="inherit"></lw-icon>
       </lw-button>
     `);
     await button.updateComplete;
@@ -65,6 +75,46 @@ describe('core components', () => {
     expect(nativeButton?.disabled).toBe(true);
     expect(button.shadowRoot?.querySelector('slot[name="leading-icon"]')).toBeTruthy();
     expect(button.shadowRoot?.querySelector('slot[name="trailing-icon"]')).toBeTruthy();
+    expect(button.querySelector('lw-icon[slot="leading-icon"]')).toBeTruthy();
+    expect(button.querySelector('lw-icon[slot="trailing-icon"]')).toBeTruthy();
+  });
+
+  it('renders icon symbols by style and supports accessible labels', async () => {
+    const icon = await fixture<LwIcon>('<lw-icon name="github" icon-style="brands" label="GitHub"></lw-icon>');
+    await icon.updateComplete;
+
+    const svg = icon.shadowRoot?.querySelector('svg');
+    const use = icon.shadowRoot?.querySelector('use');
+    expect(icon.iconStyle).toBe('brands');
+    expect(icon.size).toBe('medium');
+    expect(svg?.getAttribute('role')).toBe('img');
+    expect(svg?.getAttribute('aria-label')).toBe('GitHub');
+    expect(use?.getAttribute('href')).toContain('/fontawesome-symbols/fa-brands.svg#github');
+  });
+
+  it('treats unlabeled icons as decorative', async () => {
+    const icon = await fixture<LwIcon>('<lw-icon name="check" size="small"></lw-icon>');
+    await icon.updateComplete;
+
+    const svg = icon.shadowRoot?.querySelector('svg');
+    const use = icon.shadowRoot?.querySelector('use');
+
+    expect(icon.size).toBe('small');
+    expect(svg?.getAttribute('aria-hidden')).toBe('true');
+    expect(svg?.hasAttribute('aria-label')).toBe(false);
+    expect(use?.getAttribute('href')).toContain('/fontawesome-symbols/fa-solid.svg#check');
+  });
+
+  it('allows the icon sprite base path to be overridden', async () => {
+    const icon = await fixture<LwIcon>(
+      '<lw-icon name="calendar" icon-style="regular" sprite-base-path="/assets/icons"></lw-icon>'
+    );
+    await icon.updateComplete;
+
+    const use = icon.shadowRoot?.querySelector('use');
+
+    expect(icon.spriteBasePath).toBe('/assets/icons');
+    expect(use?.getAttribute('href')).toBe('/assets/icons/fa-regular.svg#calendar');
   });
 
   it('renders card media slots and reflects orientation controls', async () => {

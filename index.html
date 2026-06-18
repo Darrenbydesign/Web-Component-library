@@ -23,15 +23,15 @@
         <h2>Action components</h2>
         <div class="demo-grid demo-grid-compact">
           <lw-button>
-            <span slot="leading-icon" aria-hidden="true">+</span>
+            <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
             Default button
           </lw-button>
           <lw-button variant="primary">
             Primary button
-            <span slot="trailing-icon" aria-hidden="true">&gt;</span>
+            <lw-icon slot="trailing-icon" name="arrow-right" size="inherit"></lw-icon>
           </lw-button>
           <lw-button variant="ghost">
-            <span slot="leading-icon" aria-hidden="true">*</span>
+            <lw-icon slot="leading-icon" name="download" size="inherit"></lw-icon>
             Ghost button
           </lw-button>
           <lw-button disabled>Disabled button</lw-button>
@@ -48,6 +48,37 @@
           <lw-button variant="primary">Focus me</lw-button>
           <lw-button disabled>Disabled state</lw-button>
         </div>
+      </section>
+
+      <section>
+        <h2>Icon component</h2>
+        <ul class="icon-sample-list" aria-label="Icon style examples">
+          <li>
+            <lw-icon name="check" size="large"></lw-icon>
+            <span>Solid check</span>
+          </li>
+          <li>
+            <lw-icon name="calendar" icon-style="regular" size="large"></lw-icon>
+            <span>Regular calendar</span>
+          </li>
+          <li>
+            <lw-icon name="github" icon-style="brands" size="large"></lw-icon>
+            <span>Brands GitHub</span>
+          </li>
+          <li>
+            <lw-icon name="npm" icon-style="brands" size="large"></lw-icon>
+            <span>Brands npm</span>
+          </li>
+        </ul>
+        <p class="icon-accessibility-sample">
+          <lw-icon
+            name="circle-check"
+            icon-style="regular"
+            label="Complete"
+            size="large"
+          ></lw-icon>
+          <span>Labeled standalone icon</span>
+        </p>
       </section>
 
       <section>

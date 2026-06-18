@@ -3,7 +3,7 @@ import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { makeStyles, sharedStyles, tokenStyles } from '../../styles/style-utils';
-import { ensureIconSprite, getIconSymbol } from './icon-registry';
+import { getIconHref } from './icon-registry';
 import type { LwIconSize, LwIconStyle } from './icon-types';
 import cssText from './lw-icon.css?raw';
 
@@ -15,22 +15,12 @@ export class LwIcon extends LitElement {
   @property({ attribute: 'icon-style', reflect: true }) iconStyle: LwIconStyle = 'solid';
   @property({ reflect: true }) size: LwIconSize = 'medium';
   @property({ reflect: true }) label = '';
-
-  connectedCallback() {
-    super.connectedCallback();
-    ensureIconSprite(this.iconStyle);
-  }
-
-  updated(changedProperties: Map<string, unknown>) {
-    if (changedProperties.has('iconStyle')) {
-      ensureIconSprite(this.iconStyle);
-    }
-  }
+  @property({ attribute: 'sprite-base-path' }) spriteBasePath = '';
 
   render() {
-    const symbol = getIconSymbol(this.iconStyle, this.name);
+    const iconHref = getIconHref(this.iconStyle, this.name, this.spriteBasePath);
 
-    if (!symbol) {
+    if (!iconHref) {
       return nothing;
     }
 
@@ -42,9 +32,8 @@ export class LwIcon extends LitElement {
         aria-label=${ifDefined(isInformative ? this.label : undefined)}
         focusable="false"
         role=${ifDefined(isInformative ? 'img' : undefined)}
-        viewBox=${symbol.viewBox}
       >
-        <use href="#${symbol.id}"></use>
+        <use href=${iconHref}></use>
       </svg>
     `;
   }

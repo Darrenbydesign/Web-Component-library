@@ -13,7 +13,7 @@ themeToggle?.addEventListener('click', () => {
   themeToggle.textContent = nextTheme === 'dark' ? 'Use light mode' : 'Use dark mode';
 
   for (const component of document.querySelectorAll<HTMLElement>(
-    'lw-button,lw-link,lw-card,lw-card-footer,lw-card-group,lw-card-header,lw-card-media,lw-list,lw-list-item,lw-list-media,lw-list-header,lw-list-footer,lw-tab,lw-tab-item,lw-tab-panel,lw-form-control,lw-form-group,lw-radio,lw-checkbox,lw-switch'
+    'lw-button,lw-icon,lw-link,lw-card,lw-card-footer,lw-card-group,lw-card-header,lw-card-media,lw-list,lw-list-item,lw-list-media,lw-list-header,lw-list-footer,lw-tab,lw-tab-item,lw-tab-panel,lw-form-control,lw-form-group,lw-radio,lw-checkbox,lw-switch'
   )) {
     component.setAttribute('color-scheme', nextTheme);
   }

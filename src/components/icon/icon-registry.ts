@@ -1,43 +1,14 @@
-import { faBrandsSymbols } from './fa-brands-symbols';
-import { faRegularSymbols } from './fa-regular-symbols';
-import { faSolidSymbols } from './fa-solid-symbols';
-import type { LwIconStyle, LwIconSymbol, LwIconSymbolMap } from './icon-types';
+import type { LwIconStyle } from './icon-types';
 
-const iconSymbolsByStyle = {
-  solid: faSolidSymbols,
-  regular: faRegularSymbols,
-  brands: faBrandsSymbols
-} as const satisfies Record<LwIconStyle, LwIconSymbolMap>;
+const defaultSpriteBasePath = new URL(/* @vite-ignore */ './fontawesome-symbols/', import.meta.url).href;
+const normalizeBasePath = (basePath: string) => basePath.replace(/\/$/, '');
 
-const insertedSprites = new Set<LwIconStyle>();
-
-export function getIconSymbol(iconStyle: LwIconStyle, name: string): LwIconSymbol | undefined {
-  return iconSymbolsByStyle[iconStyle][name];
-}
-
-export function ensureIconSprite(iconStyle: LwIconStyle) {
-  if (typeof document === 'undefined' || insertedSprites.has(iconStyle)) {
-    return;
+export function getIconHref(iconStyle: LwIconStyle, name: string, spriteBasePath: string) {
+  if (!name) {
+    return undefined;
   }
 
-  const existingSprite = document.querySelector(`[data-lw-icon-sprite="${iconStyle}"]`);
+  const basePath = spriteBasePath || defaultSpriteBasePath;
 
-  if (existingSprite) {
-    insertedSprites.add(iconStyle);
-    return;
-  }
-
-  const sprite = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  const symbols = Object.values(iconSymbolsByStyle[iconStyle])
-    .map((symbol) => `<symbol id="${symbol.id}" viewBox="${symbol.viewBox}">${symbol.body}</symbol>`)
-    .join('');
-
-  sprite.setAttribute('aria-hidden', 'true');
-  sprite.setAttribute('data-lw-icon-sprite', iconStyle);
-  sprite.setAttribute('focusable', 'false');
-  sprite.style.display = 'none';
-  sprite.innerHTML = symbols;
-
-  document.body.prepend(sprite);
-  insertedSprites.add(iconStyle);
+  return `${normalizeBasePath(basePath)}/fa-${iconStyle}.svg#${name}`;
 }

@@ -1,4 +1,5 @@
 export * from './components/button/lw-button';
+export * from './components/icon/lw-icon';
 export * from './components/link/lw-link';
 export * from './components/card/lw-card';
 export * from './components/card/lw-card-footer';

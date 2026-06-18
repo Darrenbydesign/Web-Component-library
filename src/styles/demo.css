@@ -93,6 +93,31 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(10rem, max-content));
 }
 
+.icon-sample-list {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.icon-sample-list li,
+.icon-accessibility-sample {
+  align-items: center;
+  border: 1px solid var(--demo-border);
+  border-radius: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.icon-sample-list lw-icon,
+.icon-accessibility-sample lw-icon {
+  color: color-mix(in srgb, var(--demo-text) 84%, #155eef);
+}
+
 .state-lab {
   align-items: center;
   border: 1px dashed var(--demo-border);

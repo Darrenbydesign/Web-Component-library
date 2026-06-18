@@ -96,6 +96,10 @@
   --lw-comp-button-ghost-container-background-active: var(--lw-sys-action-color-neutral-active);
   --lw-comp-button-content-gap: var(--lw-comp-control-content-gap);
   --lw-comp-button-content-padding-inline: var(--lw-comp-control-content-padding-inline);
+  --lw-comp-icon-color: currentColor;
+  --lw-comp-icon-size-small: 0.875em;
+  --lw-comp-icon-size-medium: 1em;
+  --lw-comp-icon-size-large: 1.25em;
   --lw-comp-link-label-color-active: var(--lw-sys-action-color-primary-active);
   --lw-comp-card-container-background: var(--lw-sys-surface-color-default);
   --lw-comp-card-container-border-color: var(--lw-sys-border-color-subtle);

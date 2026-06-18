@@ -1,99 +1,56 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import {
-  faArrowRight,
-  faCalendar,
-  faCheck,
-  faChevronRight,
-  faDownload,
-  faEye,
-  faEyeSlash,
-  faMagnifyingGlass,
-  faPlus,
-  faUpRightFromSquare,
-  faXmark
-} from '@fortawesome/free-solid-svg-icons';
-import {
-  faBookmark,
-  faCalendar as faRegularCalendar,
-  faCircle,
-  faCircleCheck,
-  faEye as faRegularEye,
-  faEyeSlash as faRegularEyeSlash,
-  faSquare
-} from '@fortawesome/free-regular-svg-icons';
-import { faCodepen, faGithub, faLinkedin, faNpm } from '@fortawesome/free-brands-svg-icons';
+const dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(dirname, '..');
+const sourceRoot = path.join(projectRoot, 'src/assets/fontawesome-free-7.2.0-desktop/svgs');
+const outputRoot = path.join(projectRoot, 'src/components/icon/fontawesome-symbols');
 
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const rootDir = resolve(currentDir, '..');
-const iconDir = resolve(rootDir, 'src/components/icon');
+const iconStyles = ['solid', 'regular', 'brands'];
 
-const iconSets = {
-  solid: [
-    faArrowRight,
-    faCalendar,
-    faCheck,
-    faChevronRight,
-    faDownload,
-    faEye,
-    faEyeSlash,
-    faMagnifyingGlass,
-    faPlus,
-    faUpRightFromSquare,
-    faXmark
-  ],
-  regular: [
-    faBookmark,
-    faCircle,
-    faCircleCheck,
-    faRegularCalendar,
-    faRegularEye,
-    faRegularEyeSlash,
-    faSquare
-  ],
-  brands: [faCodepen, faGithub, faLinkedin, faNpm]
+const getAttribute = (source, attribute) => {
+  const match = source.match(new RegExp(`${attribute}="([^"]+)"`));
+  return match?.[1];
 };
 
-const header = `import type { LwIconSymbolMap } from './icon-types';
+const getSvgBody = (source) =>
+  source
+    .replace(/<svg[^>]*>/, '')
+    .replace('</svg>', '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim();
 
-// Generated from Font Awesome Free 7.2.0. Do not edit by hand.
-`;
+const toSymbol = async (style, fileName) => {
+  const source = await readFile(path.join(sourceRoot, style, fileName), 'utf8');
+  const id = path.basename(fileName, '.svg');
+  const viewBox = getAttribute(source, 'viewBox');
+  const body = getSvgBody(source);
 
-const toSymbol = (definition, styleName) => {
-  const [width, height, , , pathData] = definition.icon;
-  const paths = Array.isArray(pathData) ? pathData : [pathData];
+  if (!viewBox || !body) {
+    throw new Error(`Could not read icon data for ${style}/${fileName}`);
+  }
 
-  return {
-    id: `lw-fa-${styleName}-${definition.iconName}`,
-    viewBox: `0 0 ${width} ${height}`,
-    body: paths.map((path) => `<path d="${path}"></path>`).join('')
-  };
+  return `  <symbol id="${id}" viewBox="${viewBox}">${body}</symbol>`;
 };
 
-const toModule = (styleName, definitions) => {
-  const entries = definitions
-    .map((definition) => {
-      const symbol = toSymbol(definition, styleName);
+await mkdir(outputRoot, { recursive: true });
 
-      return `  '${definition.iconName}': ${JSON.stringify(symbol)}`;
-    })
-    .join(',\n');
+for (const style of iconStyles) {
+  const files = (await readdir(path.join(sourceRoot, style)))
+    .filter((fileName) => fileName.endsWith('.svg'))
+    .sort((first, second) => first.localeCompare(second));
 
-  const exportName = `fa${styleName[0].toUpperCase()}${styleName.slice(1)}Symbols`;
+  const symbols = await Promise.all(files.map((fileName) => toSymbol(style, fileName)));
+  const output = [
+    '<svg xmlns="http://www.w3.org/2000/svg">',
+    '<defs>',
+    ...symbols,
+    '</defs>',
+    '</svg>',
+    ''
+  ].join('\n');
 
-  return `${header}
-export const ${exportName} = {
-${entries}
-} as const satisfies LwIconSymbolMap;
-`;
-};
-
-await mkdir(iconDir, { recursive: true });
-
-await Promise.all(
-  Object.entries(iconSets).map(([styleName, definitions]) => {
-    return writeFile(resolve(iconDir, `fa-${styleName}-symbols.ts`), toModule(styleName, definitions));
-  })
-);
+  await writeFile(path.join(outputRoot, `fa-${style}.svg`), output);
+  console.log(`Generated ${symbols.length} ${style} symbols`);
+}

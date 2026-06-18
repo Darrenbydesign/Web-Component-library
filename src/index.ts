@@ -19,3 +19,4 @@ export * from './components/form/lw-form-group/lw-form-group';
 export * from './components/form/lw-radio/lw-radio';
 export * from './components/form/lw-checkbox/lw-checkbox';
 export * from './components/form/lw-switch/lw-switch';
+export * from './components/form/lw-slider/lw-slider';

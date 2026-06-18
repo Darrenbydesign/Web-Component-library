@@ -28,10 +28,18 @@
           </lw-button>
           <lw-button variant="primary">
             Primary button
-            <lw-icon slot="trailing-icon" name="arrow-right" size="inherit"></lw-icon>
+            <lw-icon
+              slot="trailing-icon"
+              name="arrow-right"
+              size="inherit"
+            ></lw-icon>
           </lw-button>
           <lw-button variant="ghost">
-            <lw-icon slot="leading-icon" name="download" size="inherit"></lw-icon>
+            <lw-icon
+              slot="leading-icon"
+              name="download"
+              size="inherit"
+            ></lw-icon>
             Ghost button
           </lw-button>
           <lw-button disabled>Disabled button</lw-button>
@@ -58,7 +66,11 @@
             <span>Solid check</span>
           </li>
           <li>
-            <lw-icon name="calendar" icon-style="regular" size="large"></lw-icon>
+            <lw-icon
+              name="calendar"
+              icon-style="regular"
+              size="large"
+            ></lw-icon>
             <span>Regular calendar</span>
           </li>
           <li>
@@ -232,8 +244,16 @@
           <lw-tab-item panel="overview" selected>Overview</lw-tab-item>
           <lw-tab-item panel="details">Details</lw-tab-item>
           <lw-tab-item panel="nested">Nested content</lw-tab-item>
-          <lw-tab-panel name="overview">Overview panel content.</lw-tab-panel>
+          <lw-tab-item panel="archived" disabled>Archived</lw-tab-item>
+          <lw-tab-panel name="overview">
+            <h3>Overview</h3>
+            <p>
+              Arrow keys move between tabs, and each tab labels the panel it
+              controls.
+            </p>
+          </lw-tab-panel>
           <lw-tab-panel name="details">
+            <h3>Details</h3>
             <lw-list>
               <lw-list-item>
                 <lw-list-header>
@@ -245,6 +265,7 @@
             </lw-list>
           </lw-tab-panel>
           <lw-tab-panel name="nested">
+            <h3>Nested content</h3>
             <lw-tab>
               <lw-tab-item panel="child-one" selected>Child one</lw-tab-item>
               <lw-tab-item panel="child-two">Child two</lw-tab-item>
@@ -254,6 +275,9 @@
               <lw-tab-panel name="child-two">Nested panel two.</lw-tab-panel>
             </lw-tab>
           </lw-tab-panel>
+          <lw-tab-panel name="archived"
+            >Archived content is unavailable in this demo.</lw-tab-panel
+          >
         </lw-tab>
       </section>
 
@@ -267,14 +291,19 @@
               type="search"
               placeholder="Search components"
               required
-              message="Required search field"
+              message="Enter a component name before submitting."
             ></lw-form-control>
             <lw-form-control
               label="Password"
               name="password"
               type="password"
               required
-              message="Required password field"
+              message="Password is required for the demo form."
+            ></lw-form-control>
+            <lw-form-control
+              label="Date"
+              name="date"
+              type="date"
             ></lw-form-control>
             <lw-form-control
               label="Date and time"
@@ -287,11 +316,18 @@
               type="month"
             ></lw-form-control>
             <lw-form-control
-              label="Year"
-              name="year"
-              type="year"
+              label="Week"
+              name="week"
+              type="week"
+            ></lw-form-control>
+            <lw-form-control
+              label="Release year"
+              name="releaseYear"
+              type="number"
               min="2020"
               max="2030"
+              step="1"
+              message="Use a four-digit year from 2020 through 2030."
             ></lw-form-control>
           </div>
 
@@ -339,6 +375,15 @@
               name="disabledSwitch"
               disabled
             ></lw-switch>
+            <lw-slider
+              label="Preview intensity"
+              name="previewIntensity"
+              value="60"
+              min="0"
+              max="100"
+              step="5"
+              message="Range input behavior lives in the dedicated slider component."
+            ></lw-slider>
           </lw-form-group>
 
           <lw-form-group
@@ -369,7 +414,9 @@
             >
             <lw-button type="reset">Reset</lw-button>
           </div>
-          <output class="form-output" data-form-output>{}</output>
+          <output class="form-output" data-form-output aria-live="polite"
+            >{}</output
+          >
         </form>
       </section>
 

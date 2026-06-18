@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { customElement, property, query } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
 
 import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-tab-item.css?raw';
@@ -12,28 +12,19 @@ export class LwTabItem extends LitElement {
   @property({ type: Boolean, reflect: true }) selected = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
-  @query('button') private buttonElement?: HTMLButtonElement;
-
   updated() {
     this.setAttribute('role', 'tab');
     this.setAttribute('aria-selected', String(this.selected));
-    this.setAttribute('tabindex', this.selected ? '0' : '-1');
+    this.setAttribute('aria-disabled', String(this.disabled));
+    this.setAttribute('tabindex', this.selected && !this.disabled ? '0' : '-1');
 
     if (this.panel) {
       this.setAttribute('aria-controls', this.panel);
     }
   }
 
-  focus(options?: FocusOptions) {
-    this.buttonElement?.focus(options);
-  }
-
   render() {
-    return html`
-      <button type="button" ?disabled=${this.disabled}>
-        <slot></slot>
-      </button>
-    `;
+    return html`<span part="label"><slot></slot></span>`;
   }
 }
 

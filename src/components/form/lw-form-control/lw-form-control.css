@@ -35,7 +35,8 @@ input {
   }
 }
 
-:host([invalid]) input {
+:host([invalid]) input,
+:host([data-invalid]) input {
   border-color: var(--lw-comp-input-container-border-color-invalid);
 }
 
@@ -48,6 +49,7 @@ input::placeholder {
   font-size: var(--lw-sys-typography-font-size-supporting);
 }
 
-:host([invalid]) .message {
+:host([invalid]) .message,
+:host([data-invalid]) .message {
   color: var(--lw-sys-feedback-color-danger);
 }

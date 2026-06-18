@@ -1,8 +1,5 @@
 :host {
   display: inline-flex;
-}
-
-button {
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -30,12 +27,17 @@ button {
   }
 }
 
-:host([selected]) button {
+:host([selected]) {
   border-bottom-color: var(--lw-comp-tab-trigger-selected-indicator-color);
   color: var(--lw-comp-tab-trigger-selected-label-color);
 }
 
-:host([selected]) button:active:not(:disabled) {
+:host([selected]):active:not([disabled]) {
   border-bottom-color: var(--lw-comp-tab-trigger-selected-label-color-active);
   color: var(--lw-comp-tab-trigger-selected-label-color-active);
+}
+
+:host([disabled]) {
+  cursor: not-allowed;
+  opacity: 0.6;
 }

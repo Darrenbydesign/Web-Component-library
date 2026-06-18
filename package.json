@@ -116,6 +116,11 @@
       "types": "./dist/components/form/lw-switch/lw-switch.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/form/lw-slider": {
+      "types": "./dist/components/form/lw-slider/lw-slider.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
     }
   },
   "files": [

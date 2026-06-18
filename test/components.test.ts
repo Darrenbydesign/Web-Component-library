@@ -11,7 +11,10 @@ import type { LwFormGroup } from '../src/components/form/lw-form-group/lw-form-g
 import type { LwCheckbox } from '../src/components/form/lw-checkbox/lw-checkbox';
 import type { LwRadio } from '../src/components/form/lw-radio/lw-radio';
 import type { LwSwitch } from '../src/components/form/lw-switch/lw-switch';
+import type { LwSlider } from '../src/components/form/lw-slider/lw-slider';
 import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
+import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
+import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
@@ -53,7 +56,8 @@ describe('core components', () => {
       'lw-form-group',
       'lw-radio',
       'lw-checkbox',
-      'lw-switch'
+      'lw-switch',
+      'lw-slider'
     ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
   });
 
@@ -288,6 +292,60 @@ describe('tabs', () => {
     expect(listener).toHaveBeenCalled();
   });
 
+  it('wires tabs to panels with roving focus semantics', async () => {
+    const tabs = await fixture<LwTab>(`
+      <lw-tab>
+        <lw-tab-item panel="one" selected>One</lw-tab-item>
+        <lw-tab-item panel="two">Two</lw-tab-item>
+        <lw-tab-panel name="one">One panel</lw-tab-panel>
+        <lw-tab-panel name="two">Two panel</lw-tab-panel>
+      </lw-tab>
+    `);
+    await nextFrame();
+
+    const tabItems = Array.from(tabs.querySelectorAll<LwTabItem>('lw-tab-item'));
+    const panels = Array.from(tabs.querySelectorAll<LwTabPanel>('lw-tab-panel'));
+
+    expect(tabItems[0].getAttribute('role')).toBe('tab');
+    expect(tabItems[0].getAttribute('tabindex')).toBe('0');
+    expect(tabItems[1].getAttribute('tabindex')).toBe('-1');
+    expect(tabItems[0].getAttribute('aria-controls')).toBe(panels[0].id);
+    expect(panels[0].getAttribute('role')).toBe('tabpanel');
+    expect(panels[0].getAttribute('aria-labelledby')).toBe(tabItems[0].id);
+
+    tabItems[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, composed: true }));
+    await nextFrame();
+
+    expect(tabItems[0].getAttribute('tabindex')).toBe('-1');
+    expect(tabItems[1].getAttribute('tabindex')).toBe('0');
+    expect(tabItems[1].getAttribute('aria-selected')).toBe('true');
+    expect(panels[1].hidden).toBe(false);
+    expect(panels[0].hidden).toBe(true);
+  });
+
+  it('skips disabled tabs during keyboard navigation', async () => {
+    const tabs = await fixture<LwTab>(`
+      <lw-tab>
+        <lw-tab-item panel="one" selected>One</lw-tab-item>
+        <lw-tab-item panel="two" disabled>Two</lw-tab-item>
+        <lw-tab-item panel="three">Three</lw-tab-item>
+        <lw-tab-panel name="one">One panel</lw-tab-panel>
+        <lw-tab-panel name="two">Two panel</lw-tab-panel>
+        <lw-tab-panel name="three">Three panel</lw-tab-panel>
+      </lw-tab>
+    `);
+    await nextFrame();
+
+    const tabItems = Array.from(tabs.querySelectorAll<LwTabItem>('lw-tab-item'));
+
+    tabItems[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, composed: true }));
+    await nextFrame();
+
+    expect(tabItems[1].selected).toBe(false);
+    expect(tabItems[1].getAttribute('aria-disabled')).toBe('true');
+    expect(tabItems[2].selected).toBe(true);
+  });
+
   it('ignores nested tab items when selecting parent tabs', async () => {
     const tabs = await fixture<LwTab>(`
       <lw-tab>
@@ -361,6 +419,87 @@ describe('form controls', () => {
     await control.updateComplete;
 
     expect(control.value).toBe('tokens');
+  });
+
+  it('passes supported date and time input types through to the native input', async () => {
+    for (const type of ['date', 'datetime-local', 'month', 'time', 'week'] as const) {
+      const control = await fixture<LwFormControl>(`<lw-form-control label="${type}" type="${type}"></lw-form-control>`);
+      await control.updateComplete;
+
+      const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
+
+      expect(input.type).toBe(type);
+    }
+  });
+
+  it('provides a dedicated slider component for range input behavior', async () => {
+    const slider = await fixture<LwSlider>(
+      '<lw-slider label="Intensity" name="intensity" value="40" min="0" max="100" step="5" message="Choose an intensity."></lw-slider>'
+    );
+    await slider.updateComplete;
+
+    const input = slider.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const output = slider.shadowRoot?.querySelector('output') as HTMLOutputElement;
+    const message = slider.shadowRoot?.querySelector('.message') as HTMLElement;
+
+    expect(input.type).toBe('range');
+    expect(input.name).toBe('intensity');
+    expect(input.value).toBe('40');
+    expect(input.min).toBe('0');
+    expect(input.max).toBe('100');
+    expect(input.step).toBe('5');
+    expect(input.getAttribute('aria-describedby')).toBe(message.id);
+    expect(output.value).toBe('40');
+
+    input.value = '65';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await slider.updateComplete;
+
+    expect(slider.value).toBe('65');
+    expect(output.value).toBe('65');
+  });
+
+  it('exposes form-control messages and invalid state to the native input', async () => {
+    const control = await fixture<LwFormControl>(
+      '<lw-form-control name="email" label="Email" required message="Email is required"></lw-form-control>'
+    );
+    await control.updateComplete;
+
+    const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const message = control.shadowRoot?.querySelector('.message') as HTMLElement;
+
+    expect(input.id).toBeTruthy();
+    expect(message.id).toBeTruthy();
+    expect(input.getAttribute('aria-describedby')).toBe(message.id);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('describes grouped controls from property and slotted descriptions', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group label="Notifications" description="Choose the channels to use.">
+        <lw-checkbox label="Email"></lw-checkbox>
+      </lw-form-group>
+    `);
+    await group.updateComplete;
+
+    const fieldset = group.shadowRoot?.querySelector('fieldset');
+    const description = group.shadowRoot?.querySelector('.description') as HTMLElement;
+
+    expect(fieldset?.getAttribute('aria-describedby')).toBe(description.id);
+
+    const slottedGroup = await fixture<LwFormGroup>(`
+      <lw-form-group label="Channels">
+        <p slot="description">Pick at least one channel.</p>
+        <lw-checkbox label="Email"></lw-checkbox>
+      </lw-form-group>
+    `);
+    await slottedGroup.updateComplete;
+    await slottedGroup.updateComplete;
+
+    const slottedFieldset = slottedGroup.shadowRoot?.querySelector('fieldset');
+    const slottedDescription = slottedGroup.shadowRoot?.querySelector('.description') as HTMLElement;
+
+    expect(slottedFieldset?.getAttribute('aria-describedby')).toBe(slottedDescription.id);
   });
 
   it('syncs checkbox, radio, and switch checked state from native controls', async () => {

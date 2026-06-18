@@ -10,13 +10,15 @@ import {
 import { FormAssociatedController, redispatchNativeEvent } from "../utils/form-utils";
 import cssText from "./lw-form-control.css?raw";
 
+// Dedicated elements cover button, checkbox, radio, range, and image use cases.
 export type LwFormControlType =
   | "text"
   | "password"
   | "search"
+  | "date"
   | "datetime-local"
   | "month"
-  | "year"
+  | "week"
   | "email"
   | "tel"
   | "url"
@@ -27,9 +29,12 @@ export type LwFormControlType =
 export class LwFormControl extends LitElement {
   static formAssociated = true;
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
+  private static nextId = 0;
 
   private formController: FormAssociatedController;
   private initialValue = "";
+  private readonly controlId = `lw-form-control-${++LwFormControl.nextId}`;
+  private readonly messageId = `${this.controlId}-message`;
 
   @property({ reflect: true }) type: LwFormControlType = "text";
   @property({ reflect: true }) name = "";
@@ -76,10 +81,6 @@ export class LwFormControl extends LitElement {
     this.inputElement?.focus(options);
   }
 
-  private get nativeType() {
-    return this.type === "year" ? "number" : this.type;
-  }
-
   private handleInput = (event: Event) => {
     this.value = (event.currentTarget as HTMLInputElement).value;
     this.syncFormValue();
@@ -97,26 +98,33 @@ export class LwFormControl extends LitElement {
 
   private syncValidity() {
     if (!this.inputElement) return;
-    this.invalid = !this.formController.setValidity(this.inputElement);
+    const isInvalid = this.invalid || !this.formController.setValidity(this.inputElement);
+
+    if (isInvalid) {
+      this.inputElement.setAttribute("aria-invalid", "true");
+    } else {
+      this.inputElement.removeAttribute("aria-invalid");
+    }
+
+    this.toggleAttribute("data-invalid", isInvalid);
   }
 
   render() {
-    const min = this.type === "year" && !this.min ? "0" : this.min || undefined;
-    const step =
-      this.type === "year" && !this.step ? "1" : this.step || undefined;
-
     return html`
       <label>
         ${this.label ? html`<span>${this.label}</span>` : null}
         <input
           class="control"
-          type=${this.nativeType}
+          id=${this.controlId}
+          type=${this.type}
           name=${ifDefined(this.name || undefined)}
           .value=${this.value}
           placeholder=${ifDefined(this.placeholder || undefined)}
-          min=${ifDefined(min)}
+          aria-describedby=${ifDefined(this.message ? this.messageId : undefined)}
+          aria-invalid=${ifDefined(this.invalid ? "true" : undefined)}
+          min=${ifDefined(this.min || undefined)}
           max=${ifDefined(this.max || undefined)}
-          step=${ifDefined(step)}
+          step=${ifDefined(this.step || undefined)}
           autocomplete=${ifDefined(this.autocomplete || undefined)}
           ?disabled=${this.disabled}
           ?required=${this.required}
@@ -125,7 +133,7 @@ export class LwFormControl extends LitElement {
           @change=${this.handleChange}
         />
       </label>
-      ${this.message ? html`<div class="message">${this.message}</div>` : null}
+      ${this.message ? html`<div class="message" id=${this.messageId}>${this.message}</div>` : null}
     `;
   }
 }

@@ -1,0 +1,29 @@
+:host {
+  --lw-icon-size: var(--lw-comp-icon-size-medium);
+  color: var(--lw-comp-icon-color);
+  display: inline-flex;
+  flex: 0 0 auto;
+  block-size: var(--lw-icon-size);
+  inline-size: var(--lw-icon-size);
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+:host([size="small"]) {
+  --lw-icon-size: var(--lw-comp-icon-size-small);
+}
+
+:host([size="large"]) {
+  --lw-icon-size: var(--lw-comp-icon-size-large);
+}
+
+:host([size="inherit"]) {
+  --lw-icon-size: 1em;
+}
+
+svg {
+  block-size: 100%;
+  display: block;
+  fill: currentColor;
+  inline-size: 100%;
+}

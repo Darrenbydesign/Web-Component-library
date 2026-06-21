@@ -93,6 +93,18 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(10rem, max-content));
 }
 
+.side-nav-demo {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+
+  & h3,
+  & p {
+    margin-block: 0;
+  }
+}
+
 .icon-sample-list {
   display: grid;
   gap: 0.75rem;
@@ -160,5 +172,9 @@ section {
 @media (max-width: 720px) {
   .demo-header {
     display: grid;
+  }
+
+  .side-nav-demo {
+    grid-template-columns: 1fr;
   }
 }

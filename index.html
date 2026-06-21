@@ -94,6 +94,30 @@
       </section>
 
       <section>
+        <h2>Side navigation</h2>
+        <div class="side-nav-demo">
+          <lw-side-nav label="Component documentation">
+            <h3 slot="header">Components</h3>
+            <lw-side-nav-item><a href="#actions">Actions</a></lw-side-nav-item>
+            <lw-side-nav-item collapsible expanded>
+              <span slot="label">Component families</span>
+              <ul>
+                <lw-side-nav-item><a href="#cards" aria-current="page">Cards</a></lw-side-nav-item>
+                <lw-side-nav-item><a href="#lists">Lists</a></lw-side-nav-item>
+                <lw-side-nav-item><a href="#tabs">Tabs</a></lw-side-nav-item>
+              </ul>
+            </lw-side-nav-item>
+            <lw-side-nav-item><a href="#forms">Forms</a></lw-side-nav-item>
+            <small slot="footer">Component documentation</small>
+          </lw-side-nav>
+          <div>
+            <h3>Native, composable navigation</h3>
+            <p>Nested native lists preserve hierarchy while every link retains native Tab, Enter, URL, and current-page semantics.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <h2>Card composition</h2>
         <lw-card-group label="Card composition examples">
           <lw-card>

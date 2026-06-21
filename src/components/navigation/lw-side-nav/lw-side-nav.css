@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+nav {
+  background: var(--lw-comp-side-nav-container-background);
+  border: var(--lw-comp-side-nav-container-border-width) solid var(--lw-comp-side-nav-container-border-color);
+  border-radius: var(--lw-comp-side-nav-container-border-radius);
+  color: var(--lw-sys-text-color-default);
+  display: grid;
+  gap: var(--lw-comp-side-nav-content-gap);
+  padding: var(--lw-comp-side-nav-content-padding);
+}
+
+ul {
+  display: grid;
+  gap: var(--lw-comp-side-nav-item-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+::slotted([slot="header"]),
+::slotted([slot="footer"]) {
+  margin: 0;
+}

@@ -15,6 +15,8 @@ import type { LwSlider } from '../src/components/form/lw-slider/lw-slider';
 import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
 import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
+import type { LwSideNav } from '../src/components/navigation/lw-side-nav/lw-side-nav';
+import type { LwSideNavItem } from '../src/components/navigation/lw-side-nav-item/lw-side-nav-item';
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
@@ -49,6 +51,8 @@ describe('core components', () => {
       'lw-list-media',
       'lw-list-header',
       'lw-list-footer',
+      'lw-side-nav',
+      'lw-side-nav-item',
       'lw-tab',
       'lw-tab-item',
       'lw-tab-panel',
@@ -263,6 +267,49 @@ describe('core components', () => {
     expect(header?.querySelector('[slot="subtitle"]')?.textContent).toBe('With slotted content');
     expect(footer?.getAttribute('slot')).toBe('footer');
     expect(footer?.textContent).toContain('Footer note');
+  });
+
+  it('renders a labelled side navigation landmark with consumer-owned links', async () => {
+    const sideNav = await fixture<LwSideNav>(`
+      <lw-side-nav label="Account settings">
+        <h2 slot="header">Settings</h2>
+        <lw-side-nav-item collapsible>
+          <span slot="label">Account</span>
+          <ul>
+            <lw-side-nav-item><a href="/profile">Profile</a></lw-side-nav-item>
+            <lw-side-nav-item><a href="/security" aria-current="page">Security</a></lw-side-nav-item>
+          </ul>
+        </lw-side-nav-item>
+        <lw-side-nav-item><a href="/notifications">Notifications</a></lw-side-nav-item>
+      </lw-side-nav>
+    `);
+    await sideNav.updateComplete;
+    await nextFrame();
+
+    const landmark = sideNav.shadowRoot?.querySelector('nav');
+    const list = sideNav.shadowRoot?.querySelector('ul');
+    const nestedList = sideNav.querySelector('lw-side-nav-item > ul');
+    const items = Array.from(sideNav.querySelectorAll<LwSideNavItem>('lw-side-nav-item'));
+    const disclosure = items[0].shadowRoot?.querySelector('button');
+    const currentLink = sideNav.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+
+    expect(landmark?.getAttribute('aria-label')).toBe('Account settings');
+    expect(list).toBeTruthy();
+    expect(nestedList?.getAttribute('role')).toBe('list');
+    expect(items).toHaveLength(4);
+    expect(items.every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
+    expect(items[0].hasAttribute('data-current-parent')).toBe(true);
+    expect(items[0].expanded).toBe(true);
+    expect(disclosure?.getAttribute('aria-expanded')).toBe('true');
+    expect(currentLink?.getAttribute('href')).toBe('/security');
+    expect(currentLink?.getAttribute('aria-current')).toBe('page');
+    expect(items[2].shadowRoot?.querySelector('a')).toBeFalsy();
+
+    disclosure?.click();
+    await items[0].updateComplete;
+
+    expect(items[0].expanded).toBe(false);
+    expect(disclosure?.getAttribute('aria-expanded')).toBe('false');
   });
 });
 

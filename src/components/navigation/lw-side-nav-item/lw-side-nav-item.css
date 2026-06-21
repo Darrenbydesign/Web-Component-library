@@ -1,0 +1,88 @@
+:host {
+  display: block;
+}
+
+button,
+::slotted(a) {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--lw-comp-side-nav-item-container-border-radius);
+  color: var(--lw-comp-side-nav-item-label-color-default);
+  display: flex;
+  font: inherit;
+  font-weight: 600;
+  gap: var(--lw-comp-side-nav-item-content-gap);
+  min-block-size: var(--lw-comp-control-container-min-block-size);
+  padding-inline: var(--lw-comp-side-nav-item-content-padding-inline);
+  text-align: start;
+  text-decoration: none;
+  transition:
+    background-color var(--lw-sys-motion-duration-feedback),
+    color var(--lw-sys-motion-duration-feedback);
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  justify-content: space-between;
+}
+
+button:hover,
+::slotted(a:hover) {
+  background: var(--lw-comp-side-nav-item-container-background-hover);
+  color: var(--lw-comp-side-nav-item-label-color-hover);
+}
+
+button:active,
+::slotted(a:active) {
+  background: var(--lw-comp-side-nav-item-container-background-active);
+  color: var(--lw-comp-side-nav-item-label-color-active);
+}
+
+button:focus-visible,
+::slotted(a:focus-visible) {
+  outline: var(--lw-comp-control-focus-ring);
+  outline-offset: 2px;
+}
+
+::slotted(a[aria-current]) {
+  background: var(--lw-comp-side-nav-item-container-background-current);
+  color: var(--lw-comp-side-nav-item-label-color-current);
+}
+
+:host([data-current-parent]) button,
+:host([data-current-parent]) ::slotted(a) {
+  background: var(--lw-comp-side-nav-item-parent-container-background-current);
+  color: var(--lw-comp-side-nav-item-label-color-current);
+}
+
+.indicator {
+  block-size: var(--lw-comp-side-nav-disclosure-indicator-size);
+  border-block-end: var(--lw-comp-side-nav-disclosure-indicator-width) solid currentColor;
+  border-inline-end: var(--lw-comp-side-nav-disclosure-indicator-width) solid currentColor;
+  flex: none;
+  inline-size: var(--lw-comp-side-nav-disclosure-indicator-size);
+  transform: rotate(-45deg);
+  transition: transform var(--lw-sys-motion-duration-feedback);
+}
+
+:host([expanded]) .indicator {
+  transform: rotate(45deg);
+}
+
+::slotted(ul),
+::slotted(ol) {
+  border-inline-start: var(--lw-comp-side-nav-sublist-border-width) solid var(--lw-comp-side-nav-sublist-border-color);
+  display: grid;
+  gap: var(--lw-comp-side-nav-sublist-gap);
+  list-style: none;
+  margin-block: var(--lw-comp-side-nav-sublist-margin-block);
+  margin-inline: 0;
+  padding-inline-start: var(--lw-comp-side-nav-sublist-padding-inline-start);
+}
+
+:host([collapsible]:not([expanded])) ::slotted(ul),
+:host([collapsible]:not([expanded])) ::slotted(ol) {
+  display: none;
+}

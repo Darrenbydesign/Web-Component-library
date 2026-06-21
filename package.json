@@ -77,6 +77,16 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
+    "./components/navigation/lw-side-nav": {
+      "types": "./dist/components/navigation/lw-side-nav/lw-side-nav.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-side-nav-item": {
+      "types": "./dist/components/navigation/lw-side-nav-item/lw-side-nav-item.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
     "./components/tabs/lw-tab": {
       "types": "./dist/components/tabs/lw-tab/lw-tab.d.ts",
       "import": "./dist/lw-components.js",
@@ -134,12 +144,17 @@
     "postbuild": "node scripts/copy-icon-sprites.mjs",
     "generate:icons": "node scripts/generate-fontawesome-symbols.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "test:all": "npm test && npm run test:e2e"
   },
   "dependencies": {
     "lit": "^3.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.0",
     "jsdom": "^26.1.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",

@@ -11,6 +11,8 @@ export * from './components/list/lw-list-item/lw-list-item';
 export * from './components/list/lw-list-media/lw-list-media';
 export * from './components/list/lw-list-header/lw-list-header';
 export * from './components/list/lw-list-footer/lw-list-footer';
+export * from './components/navigation/lw-side-nav/lw-side-nav';
+export * from './components/navigation/lw-side-nav-item/lw-side-nav-item';
 export * from './components/tabs/lw-tab/lw-tab';
 export * from './components/tabs/lw-tab-item/lw-tab-item';
 export * from './components/tabs/lw-tab-panel/lw-tab-panel';

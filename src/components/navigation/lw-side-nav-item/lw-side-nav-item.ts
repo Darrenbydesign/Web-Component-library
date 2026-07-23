@@ -10,6 +10,7 @@ export class LwSideNavItem extends LitElement {
 
   @property({ type: Boolean, reflect: true }) collapsible = false;
   @property({ type: Boolean, reflect: true }) expanded = false;
+  @property({ attribute: 'supporting-text' }) supportingText = '';
 
   private readonly currentObserver = new MutationObserver(() => this.syncComposition());
 
@@ -69,13 +70,29 @@ export class LwSideNavItem extends LitElement {
     return html`
       ${this.collapsible
         ? html`
-            <button type="button" aria-expanded=${this.expanded} @click=${this.toggleExpanded}>
-              <slot name="label"></slot>
-              <span class="indicator" aria-hidden="true"></span>
-            </button>
+            <div class="item-row">
+              <slot name="leading-action"></slot>
+              <button type="button" aria-expanded=${this.expanded} @click=${this.toggleExpanded}>
+                <span class="label"><slot name="label"></slot></span>
+                <span class="supporting-text">
+                  <slot name="supporting-text">${this.supportingText}</slot>
+                </span>
+                <span class="indicator" aria-hidden="true"></span>
+              </button>
+              <slot name="trailing-action"></slot>
+            </div>
           `
-        : null}
-      <slot @slotchange=${this.handleSlotChange}></slot>
+        : html`
+            <div class="item-row">
+              <slot name="leading-action"></slot>
+              <slot @slotchange=${this.handleSlotChange}></slot>
+              <span class="supporting-text">
+                <slot name="supporting-text">${this.supportingText}</slot>
+              </span>
+              <slot name="trailing-action"></slot>
+            </div>
+          `}
+      ${this.collapsible ? html`<slot @slotchange=${this.handleSlotChange}></slot>` : null}
     `;
   }
 }

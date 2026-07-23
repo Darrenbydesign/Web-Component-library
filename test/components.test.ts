@@ -16,6 +16,7 @@ import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
 import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
 import type { LwSideNav } from '../src/components/navigation/lw-side-nav/lw-side-nav';
+import type { LwSideNavCategory } from '../src/components/navigation/lw-side-nav-category/lw-side-nav-category';
 import type { LwSideNavItem } from '../src/components/navigation/lw-side-nav-item/lw-side-nav-item';
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
@@ -52,6 +53,7 @@ describe('core components', () => {
       'lw-list-header',
       'lw-list-footer',
       'lw-side-nav',
+      'lw-side-nav-category',
       'lw-side-nav-item',
       'lw-tab',
       'lw-tab-item',
@@ -61,7 +63,11 @@ describe('core components', () => {
       'lw-radio',
       'lw-checkbox',
       'lw-switch',
-      'lw-slider'
+      'lw-slider',
+      'lw-tag',
+      'lw-tooltip',
+      'lw-alert',
+      'lw-progress'
     ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
   });
 
@@ -310,6 +316,113 @@ describe('core components', () => {
 
     expect(items[0].expanded).toBe(false);
     expect(disclosure?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('supports footer and sub-category presentation variants without changing composition', async () => {
+    const sideNav = await fixture<LwSideNav>(`
+      <lw-side-nav label="Project navigation" footer-variant="sticky" sublist-variant="grouped">
+        <lw-side-nav-category>Foundation category</lw-side-nav-category>
+        <lw-side-nav-item><a href="/overview">Overview</a></lw-side-nav-item>
+        <lw-side-nav-item collapsible expanded>
+          <span slot="label">Tokens</span>
+          <ul>
+            <lw-side-nav-item><a href="/tokens/color">Color</a></lw-side-nav-item>
+            <lw-side-nav-item><a href="/tokens/spacing">Spacing</a></lw-side-nav-item>
+          </ul>
+        </lw-side-nav-item>
+        <p slot="footer">Version 0.1</p>
+      </lw-side-nav>
+    `);
+    await sideNav.updateComplete;
+    await nextFrame();
+
+    const footer = sideNav.shadowRoot?.querySelector('footer');
+    const category = sideNav.querySelector<LwSideNavCategory>('lw-side-nav-category');
+    const list = sideNav.shadowRoot?.querySelector('ul');
+    const nestedList = sideNav.querySelector('lw-side-nav-item > ul');
+
+    expect(sideNav.footerVariant).toBe('sticky');
+    expect(sideNav.sublistVariant).toBe('grouped');
+    expect(footer?.hidden).toBe(false);
+    expect(footer?.getAttribute('data-variant')).toBe('sticky');
+    expect(category?.getAttribute('role')).toBe('listitem');
+    expect(category?.textContent).toContain('Foundation category');
+    expect(list?.getAttribute('data-sublist-variant')).toBe('grouped');
+    expect(nestedList?.getAttribute('role')).toBe('list');
+    expect(sideNav.querySelector('[slot="footer"]')?.textContent).toContain('Version 0.1');
+  });
+
+  it('supports side-nav item supporting text and action slots', async () => {
+    const item = await fixture<LwSideNavItem>(`
+      <lw-side-nav-item supporting-text="Components">
+        <button slot="leading-action" type="button" aria-label="Favorite tokens">★</button>
+        <a href="/tokens">Design tokens</a>
+        <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
+      </lw-side-nav-item>
+    `);
+    await item.updateComplete;
+    await nextFrame();
+
+    const supportingText = item.shadowRoot?.querySelector('.supporting-text');
+
+    expect(item.supportingText).toBe('Components');
+    expect(item.querySelector('[slot="leading-action"]')?.getAttribute('aria-label')).toBe('Favorite tokens');
+    expect(item.querySelector('[slot="trailing-action"]')?.getAttribute('aria-label')).toBe('More token actions');
+    expect(supportingText?.textContent).toContain('Components');
+  });
+});
+
+describe('status and feedback components', () => {
+  it('uses native button semantics only for actionable tags', async () => {
+    const tag = await fixture<HTMLElement>('<lw-tag state="success">Ready</lw-tag>');
+    expect(tag.shadowRoot?.querySelector('span')).toBeTruthy();
+    expect(tag.shadowRoot?.querySelector('button')).toBeFalsy();
+    const action = await fixture<HTMLElement>('<lw-tag actionable>Filter</lw-tag>');
+    expect(action.shadowRoot?.querySelector('button')?.type).toBe('button');
+  });
+
+  it('connects tooltips to consumer-owned triggers', async () => {
+    const tooltip = await fixture<HTMLElement>('<lw-tooltip content="Helpful detail" placement="inline-end"><button slot="tooltip-trigger">Help</button></lw-tooltip>');
+    await nextFrame();
+    const trigger = tooltip.querySelector('button') as HTMLButtonElement;
+    const bubble = tooltip.shadowRoot?.querySelector('[role="tooltip"]') as HTMLElement;
+    expect(trigger.getAttribute('aria-describedby')).toBe(bubble.id);
+    expect(bubble.getAttribute('popover')).toBe('manual');
+    expect(bubble.style.getPropertyValue('position-anchor')).toContain('--lw-tooltip');
+    trigger.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));
+    await nextFrame();
+    expect(tooltip.hasAttribute('open')).toBe(true);
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+    await nextFrame();
+    expect(tooltip.hasAttribute('open')).toBe(false);
+  });
+
+  it('supports alert structure, urgency, and dismissal', async () => {
+    const alert = await fixture<HTMLElement>('<lw-alert state="error" dismissible><button slot="alert-trigger">Show alert</button><strong slot="header">Could not save</strong><span>Try again.</span><button slot="actions">Retry</button></lw-alert>');
+    await nextFrame();
+    const listener = vi.fn();
+    alert.addEventListener('lw-alert-dismiss', listener);
+    const alertPopover = alert.shadowRoot?.querySelector('section') as HTMLElement;
+    expect(alertPopover.getAttribute('role')).toBe('alert');
+    expect(alertPopover.getAttribute('popover')).toBe('manual');
+    expect(alertPopover.style.getPropertyValue('position-anchor')).toContain('--lw-alert');
+    const alertTrigger = alert.querySelector<HTMLButtonElement>('[slot="alert-trigger"]');
+    expect(alertTrigger?.popoverTargetElement).toBe(alertPopover);
+    expect(alertTrigger?.popoverTargetAction).toBe('toggle');
+    (alert.shadowRoot?.querySelector('.dismiss') as HTMLButtonElement).click();
+    await nextFrame();
+    expect(alert.hasAttribute('dismissed')).toBe(true);
+    expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('uses native progress for indeterminate and metered states', async () => {
+    const busy = await fixture<HTMLElement>('<lw-progress label="Loading"></lw-progress>');
+    expect(busy.shadowRoot?.querySelector('progress')?.hasAttribute('value')).toBe(false);
+    const metered = await fixture<HTMLElement>('<lw-progress mode="metered" value="40" max="80" label="Upload"></lw-progress>');
+    const progress = metered.shadowRoot?.querySelector('progress') as HTMLProgressElement;
+    expect(progress.value).toBe(40);
+    expect(progress.max).toBe(80);
+    expect(metered.shadowRoot?.textContent).toContain('50%');
   });
 });
 

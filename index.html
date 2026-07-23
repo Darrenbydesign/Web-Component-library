@@ -95,25 +95,149 @@
 
       <section>
         <h2>Side navigation</h2>
-        <div class="side-nav-demo">
-          <lw-side-nav label="Component documentation">
-            <h3 slot="header">Components</h3>
-            <lw-side-nav-item><a href="#actions">Actions</a></lw-side-nav-item>
-            <lw-side-nav-item collapsible expanded>
-              <span slot="label">Component families</span>
-              <ul>
-                <lw-side-nav-item><a href="#cards" aria-current="page">Cards</a></lw-side-nav-item>
-                <lw-side-nav-item><a href="#lists">Lists</a></lw-side-nav-item>
-                <lw-side-nav-item><a href="#tabs">Tabs</a></lw-side-nav-item>
-              </ul>
-            </lw-side-nav-item>
-            <lw-side-nav-item><a href="#forms">Forms</a></lw-side-nav-item>
-            <small slot="footer">Component documentation</small>
-          </lw-side-nav>
-          <div>
-            <h3>Native, composable navigation</h3>
-            <p>Nested native lists preserve hierarchy while every link retains native Tab, Enter, URL, and current-page semantics.</p>
-          </div>
+        <div class="side-nav-demo-intro">
+          <h3>Native, composable navigation</h3>
+          <p>
+            Nested native lists preserve hierarchy while every link retains native Tab, Enter, URL, and current-page semantics.
+            The variants below show how footer and sub-category content conforms to different container treatments.
+          </p>
+        </div>
+
+        <div class="side-nav-showcase" aria-label="Side navigation variant examples">
+          <article class="side-nav-variant-card">
+            <h3>Plain footer</h3>
+            <lw-side-nav label="Plain footer example" footer-variant="plain" sublist-variant="indented">
+              <h4 slot="header">Documentation</h4>
+              <lw-side-nav-category>Foundation category</lw-side-nav-category>
+              <lw-side-nav-item><a href="#overview">Overview</a></lw-side-nav-item>
+              <lw-side-nav-item collapsible expanded supporting-text="Components">
+                <button slot="leading-action" type="button" aria-label="Favorite tokens">☆</button>
+                <span slot="label">Tokens</span>
+                <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
+                <ul>
+                  <lw-side-nav-item supporting-text="Core"><a href="#tokens" aria-current="page">Design tokens</a></lw-side-nav-item>
+                  <lw-side-nav-item supporting-text="Type"><a href="#typography">Typography</a></lw-side-nav-item>
+                  <lw-side-nav-item supporting-text="Layout"><a href="#spacing">Spacing scale</a></lw-side-nav-item>
+                </ul>
+              </lw-side-nav-item>
+              <lw-side-nav-item><a href="#changelog">Changelog</a></lw-side-nav-item>
+              <small slot="footer">Plain footer sits quietly in the flow.</small>
+            </lw-side-nav>
+          </article>
+
+          <article class="side-nav-variant-card">
+            <h3>Divided footer</h3>
+            <lw-side-nav label="Divided footer example" footer-variant="divided" sublist-variant="grouped">
+              <h4 slot="header">Components</h4>
+              <lw-side-nav-category>Component category</lw-side-nav-category>
+              <lw-side-nav-item supporting-text="Buttons"><a href="#actions">Actions</a></lw-side-nav-item>
+              <lw-side-nav-item collapsible expanded>
+                <span slot="label">Composition</span>
+                <ul>
+                  <lw-side-nav-item supporting-text="Layout"><a href="#cards">Cards</a></lw-side-nav-item>
+                  <lw-side-nav-item supporting-text="Rows"><a href="#lists">Lists</a></lw-side-nav-item>
+                  <lw-side-nav-item supporting-text="Panels"><a href="#tabs">Tabs</a></lw-side-nav-item>
+                </ul>
+              </lw-side-nav-item>
+              <lw-side-nav-item><a href="#forms">Forms</a></lw-side-nav-item>
+              <small slot="footer">Divided footer separates support content.</small>
+            </lw-side-nav>
+          </article>
+
+          <article class="side-nav-variant-card side-nav-variant-card-tall">
+            <h3>Sticky footer</h3>
+            <lw-side-nav label="Sticky footer example" footer-variant="sticky" sublist-variant="compact">
+              <h4 slot="header">Workspace</h4>
+              <lw-side-nav-category>Project category</lw-side-nav-category>
+              <lw-side-nav-item supporting-text="Home"><a href="#dashboard">Dashboard</a></lw-side-nav-item>
+              <lw-side-nav-item collapsible expanded>
+                <span slot="label">Projects</span>
+                <ul>
+                  <lw-side-nav-item supporting-text="Active"><a href="#alpha">Alpha</a></lw-side-nav-item>
+                  <lw-side-nav-item supporting-text="Draft"><a href="#beta">Beta</a></lw-side-nav-item>
+                  <lw-side-nav-item supporting-text="Review"><a href="#gamma">Gamma</a></lw-side-nav-item>
+                </ul>
+              </lw-side-nav-item>
+              <lw-side-nav-item><a href="#settings">Settings</a></lw-side-nav-item>
+              <small slot="footer">Sticky footer stays anchored inside taller containers.</small>
+            </lw-side-nav>
+          </article>
+        </div>
+
+        <div class="side-nav-subcategory-showcase">
+          <article class="side-nav-variant-card">
+            <h3>Indented sub-categories</h3>
+            <lw-side-nav label="Indented sub-category example" sublist-variant="indented">
+              <lw-side-nav-category>Token category</lw-side-nav-category>
+              <lw-side-nav-item><a href="#system-overview">System overview</a></lw-side-nav-item>
+              <lw-side-nav-item collapsible expanded>
+                <span slot="label">Foundations</span>
+                <ul>
+                  <lw-side-nav-item><a href="#color">Color</a></lw-side-nav-item>
+                  <lw-side-nav-item><a href="#spacing">Spacing</a></lw-side-nav-item>
+                  <lw-side-nav-item><a href="#radius">Radius</a></lw-side-nav-item>
+                </ul>
+              </lw-side-nav-item>
+            </lw-side-nav>
+          </article>
+
+          <article class="side-nav-variant-card">
+            <h3>Compact sub-categories</h3>
+            <lw-side-nav label="Compact sub-category example" sublist-variant="compact">
+              <lw-side-nav-category>Writing category</lw-side-nav-category>
+              <lw-side-nav-item><a href="#guideline-overview">Guideline overview</a></lw-side-nav-item>
+              <lw-side-nav-item collapsible expanded>
+                <span slot="label">Guidelines</span>
+                <ul>
+                  <lw-side-nav-item><a href="#usage">Usage</a></lw-side-nav-item>
+                  <lw-side-nav-item><a href="#patterns">Patterns</a></lw-side-nav-item>
+                  <lw-side-nav-item><a href="#voice">Voice</a></lw-side-nav-item>
+                </ul>
+              </lw-side-nav-item>
+            </lw-side-nav>
+          </article>
+
+          <article class="side-nav-variant-card">
+            <h3>Grouped sub-categories</h3>
+            <lw-side-nav label="Grouped sub-category example" sublist-variant="grouped">
+              <lw-side-nav-category>Reference category</lw-side-nav-category>
+              <lw-side-nav-item><a href="#resource-home">Resource home</a></lw-side-nav-item>
+              <lw-side-nav-item collapsible expanded>
+                <span slot="label">Resources</span>
+                <ul>
+                  <lw-side-nav-item><a href="#storybook">Storybook</a></lw-side-nav-item>
+                  <lw-side-nav-item><a href="#releases">Releases</a></lw-side-nav-item>
+                  <lw-side-nav-item><a href="#migration">Migration notes</a></lw-side-nav-item>
+                </ul>
+              </lw-side-nav-item>
+            </lw-side-nav>
+          </article>
+        </div>
+
+        <div class="side-nav-narrow-demo">
+          <article class="side-nav-variant-card">
+            <h3>Narrow container stress test</h3>
+            <p>
+              Long labels and footer content should behave like water in the glass: wrapping and conforming instead of forcing the container wider.
+            </p>
+            <div class="side-nav-narrow-frame">
+              <lw-side-nav label="Narrow navigation example" footer-variant="sticky" sublist-variant="grouped">
+                <h4 slot="header">Very long documentation title</h4>
+                <lw-side-nav-category>Foundation category</lw-side-nav-category>
+                <lw-side-nav-item supporting-text="Home"><a href="#narrow-overview">Overview</a></lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded supporting-text="Components">
+                  <span slot="label">Tokens with a long label</span>
+                  <ul>
+                    <lw-side-nav-item supporting-text="Core">
+                      <a href="#long-token">Design-token-subcategory-with-a-very-long-name</a>
+                    </lw-side-nav-item>
+                    <lw-side-nav-item><a href="#short-child">Short child</a></lw-side-nav-item>
+                  </ul>
+                </lw-side-nav-item>
+                <small slot="footer">Footer-status-content-with-a-long-name</small>
+              </lw-side-nav>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -442,6 +566,105 @@
             >{}</output
           >
         </form>
+      </section>
+
+      <section class="feedback-showcase">
+        <h2>Status and feedback</h2>
+
+        <div class="feedback-example">
+          <div>
+            <h3>Tags</h3>
+            <p>Static notification tags and native-button actionable tags across semantic states.</p>
+          </div>
+          <div class="demo-row">
+            <lw-tag>New</lw-tag>
+            <lw-tag state="info">Beta</lw-tag>
+            <lw-tag state="success">Product ready</lw-tag>
+            <lw-tag state="warning">Review</lw-tag>
+            <lw-tag state="error">Blocked</lw-tag>
+          </div>
+          <div class="demo-row">
+            <lw-tag actionable>All products</lw-tag>
+            <lw-tag actionable state="info">In preview</lw-tag>
+            <lw-tag actionable state="success">Approved</lw-tag>
+            <lw-tag actionable state="warning">Needs review</lw-tag>
+            <lw-tag actionable state="error">Has errors</lw-tag>
+            <lw-tag actionable disabled>Unavailable</lw-tag>
+          </div>
+        </div>
+
+        <div class="feedback-example">
+          <div>
+            <h3>Tooltips</h3>
+            <p>Logical placement follows writing direction and flips when space is constrained.</p>
+          </div>
+          <div class="tooltip-showcase">
+            <lw-tooltip content="Shown before the trigger in the block direction." placement="block-start">
+              <button slot="tooltip-trigger" type="button">Block start</button>
+            </lw-tooltip>
+            <lw-tooltip content="Shown after the trigger in the block direction." placement="block-end">
+              <button slot="tooltip-trigger" type="button">Block end</button>
+            </lw-tooltip>
+            <lw-tooltip content="Shown before the trigger in the inline direction." placement="inline-start">
+              <button slot="tooltip-trigger" type="button">Inline start</button>
+            </lw-tooltip>
+            <lw-tooltip content="Shown after the trigger in the inline direction." placement="inline-end">
+              <button slot="tooltip-trigger" type="button">Inline end</button>
+            </lw-tooltip>
+          </div>
+        </div>
+
+        <div class="feedback-example">
+          <div>
+            <h3>Alerts</h3>
+            <p>Anchored popovers with semantic urgency, optional headers, actions, and dismissal.</p>
+          </div>
+          <div class="alert-showcase">
+            <lw-alert placement="block-end">
+              <button slot="alert-trigger" type="button">Generic alert</button>
+              A neutral update without a heading or follow-up action.
+            </lw-alert>
+            <lw-alert state="info" placement="block-start" dismissible>
+              <button slot="alert-trigger" type="button">Info alert</button>
+              <strong slot="header">A new version is available</strong>
+              Review the release notes before updating.
+              <lw-button slot="actions" variant="primary">Review release</lw-button>
+            </lw-alert>
+            <lw-alert state="success" placement="inline-end" dismissible>
+              <button slot="alert-trigger" type="button">Success alert</button>
+              <strong slot="header">Changes published</strong>
+              The updated component documentation is now live.
+            </lw-alert>
+            <lw-alert state="warning" placement="inline-start" dismissible>
+              <button slot="alert-trigger" type="button">Warning alert</button>
+              <strong slot="header">Review required</strong>
+              Confirm the token changes before continuing.
+              <lw-button slot="actions">Review changes</lw-button>
+            </lw-alert>
+            <lw-alert state="error" placement="block-end" dismissible>
+              <button slot="alert-trigger" type="button">Error alert</button>
+              <strong slot="header">Unable to publish</strong>
+              Correct the validation errors and try again.
+              <lw-button slot="actions" variant="primary">View errors</lw-button>
+              <lw-button slot="actions">Retry</lw-button>
+            </lw-alert>
+          </div>
+        </div>
+
+        <div class="feedback-example">
+          <div>
+            <h3>Progress indicators</h3>
+            <p>Native indeterminate and metered progress with default and custom ranges.</p>
+          </div>
+          <div class="progress-showcase">
+            <lw-progress label="Preparing preview"></lw-progress>
+            <lw-progress mode="metered" value="25" label="Starting upload"></lw-progress>
+            <lw-progress mode="metered" value="68" label="Upload progress"></lw-progress>
+            <lw-progress mode="metered" value="8" max="10">
+              <span slot="label">Completed steps</span>
+            </lw-progress>
+          </div>
+        </div>
       </section>
 
       <section class="theme-playground">

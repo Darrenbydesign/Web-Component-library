@@ -1,0 +1,9 @@
+:host { display: inline-flex; }
+.trigger { display: inline-flex; }
+.tooltip { background: var(--lw-ref-color-neutral-900); border: 0; border-radius: var(--lw-sys-shape-radius-control); color: var(--lw-ref-color-neutral-0); font-family: inherit; font-size: var(--lw-sys-typography-font-size-supporting); inline-size: max-content; inset: auto; margin: 0; max-inline-size: min(18rem, 80vw); padding: var(--lw-sys-spacing-gap-compact) var(--lw-sys-spacing-gap-control); pointer-events: none; position: fixed; }
+:host([placement="block-start"]) .tooltip { margin-block-end: var(--lw-sys-spacing-gap-control); position-area: block-start center; }
+:host([placement="block-end"]) .tooltip { margin-block-start: var(--lw-sys-spacing-gap-control); position-area: block-end center; }
+:host([placement="inline-start"]) .tooltip { margin-inline-end: var(--lw-sys-spacing-gap-control); position-area: center inline-start; }
+:host([placement="inline-end"]) .tooltip { margin-inline-start: var(--lw-sys-spacing-gap-control); position-area: center inline-end; }
+@position-try --lw-tooltip-block-end { position-area: block-end center; }
+.tooltip { position-try-fallbacks: flip-block, flip-inline, --lw-tooltip-block-end; }

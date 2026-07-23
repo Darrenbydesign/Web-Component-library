@@ -1,0 +1,8 @@
+:host { display: grid; gap: var(--lw-sys-spacing-gap-control); }
+.label-row { display: flex; font-size: var(--lw-sys-typography-font-size-supporting); font-weight: 600; gap: 1rem; justify-content: space-between; }
+progress { accent-color: var(--lw-sys-action-color-primary-default); block-size: .75rem; color: var(--lw-sys-action-color-primary-default); inline-size: 100%; }
+
+@supports not (accent-color: auto) {
+  progress::-webkit-progress-bar { background: var(--lw-sys-surface-color-raised); border-radius: var(--lw-sys-shape-radius-pill); }
+  progress::-webkit-progress-value, progress::-moz-progress-bar { background: var(--lw-sys-action-color-primary-default); border-radius: var(--lw-sys-shape-radius-pill); }
+}

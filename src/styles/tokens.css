@@ -29,9 +29,14 @@
   --lw-ref-radius-pill: 999px;
   --lw-ref-border-width-100: 1px;
   --lw-ref-font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --lw-ref-font-size-075: 0.75rem;
   --lw-ref-font-size-0875: 0.875rem;
   --lw-ref-font-size-100: 1rem;
   --lw-ref-font-size-1125: 1.125rem;
+  --lw-ref-font-weight-medium: 500;
+  --lw-ref-font-weight-semibold: 600;
+  --lw-ref-letter-spacing-overline: 0.08em;
+  --lw-ref-line-height-125: 1.25;
   --lw-ref-line-height-150: 1.5;
   --lw-ref-shadow-100: 0 1px 2px rgb(15 23 42 / 0.08);
   --lw-ref-shadow-pressed: inset 0 2px 4px rgb(15 23 42 / 0.16);
@@ -52,6 +57,11 @@
   --lw-sys-feedback-color-success: var(--lw-ref-color-green-600);
   --lw-sys-feedback-color-warning: var(--lw-ref-color-amber-600);
   --lw-sys-feedback-color-danger: var(--lw-ref-color-red-600);
+  --lw-sys-feedback-color-info: var(--lw-ref-color-blue-500);
+  --lw-sys-feedback-color-info-surface: var(--lw-ref-color-blue-50);
+  --lw-sys-feedback-color-success-surface: #f0fdf4;
+  --lw-sys-feedback-color-warning-surface: #fffbeb;
+  --lw-sys-feedback-color-danger-surface: #fef2f2;
   --lw-sys-focus-ring-color: #60a5fa;
   --lw-sys-spacing-inline-control: var(--lw-ref-space-100);
   --lw-sys-spacing-gap-control: var(--lw-ref-space-050);
@@ -68,7 +78,14 @@
   --lw-sys-typography-font-size-supporting: var(--lw-ref-font-size-0875);
   --lw-sys-typography-font-size-body: var(--lw-ref-font-size-100);
   --lw-sys-typography-font-size-heading: var(--lw-ref-font-size-1125);
+  --lw-sys-typography-font-size-caption: var(--lw-ref-font-size-075);
+  --lw-sys-typography-font-size-overline: var(--lw-ref-font-size-075);
   --lw-sys-typography-line-height-body: var(--lw-ref-line-height-150);
+  --lw-sys-typography-line-height-caption: var(--lw-ref-line-height-125);
+  --lw-sys-typography-line-height-overline: var(--lw-ref-line-height-125);
+  --lw-sys-typography-font-weight-caption: var(--lw-ref-font-weight-medium);
+  --lw-sys-typography-font-weight-overline: var(--lw-ref-font-weight-semibold);
+  --lw-sys-typography-letter-spacing-overline: var(--lw-ref-letter-spacing-overline);
   --lw-sys-elevation-shadow-raised: var(--lw-ref-shadow-100);
   --lw-sys-elevation-shadow-pressed: var(--lw-ref-shadow-pressed);
   --lw-sys-motion-duration-feedback: var(--lw-ref-duration-160);
@@ -133,7 +150,24 @@
   --lw-comp-side-nav-container-border-width: var(--lw-sys-border-width-subtle);
   --lw-comp-side-nav-container-border-radius: var(--lw-sys-shape-radius-container);
   --lw-comp-side-nav-content-gap: var(--lw-sys-spacing-gap-component);
+  --lw-comp-side-nav-content-gap-compact: var(--lw-sys-spacing-gap-compact);
   --lw-comp-side-nav-content-padding: var(--lw-sys-spacing-inset-component);
+  --lw-comp-side-nav-content-padding-compact: var(--lw-sys-spacing-gap-component);
+  --lw-comp-side-nav-footer-border-color: var(--lw-sys-border-color-subtle);
+  --lw-comp-side-nav-footer-border-width: var(--lw-sys-border-width-subtle);
+  --lw-comp-side-nav-footer-gap: var(--lw-sys-spacing-gap-compact);
+  --lw-comp-side-nav-footer-padding-block-start: var(--lw-sys-spacing-gap-component);
+  --lw-comp-side-nav-footer-sticky-offset: 0;
+  --lw-comp-side-nav-category-content-padding-block: var(--lw-sys-spacing-gap-component) var(--lw-sys-spacing-gap-compact);
+  --lw-comp-side-nav-category-content-padding-inline: var(--lw-comp-side-nav-item-content-padding-inline);
+  --lw-comp-side-nav-category-label-color-default: var(--lw-ref-color-neutral-700);
+  --lw-comp-side-nav-category-label-color-current: var(--lw-sys-action-color-primary-default);
+  --lw-comp-side-nav-category-label-color-hover: var(--lw-sys-action-color-primary-hover);
+  --lw-comp-side-nav-category-label-font-size: var(--lw-sys-typography-font-size-overline);
+  --lw-comp-side-nav-category-label-font-weight: var(--lw-sys-typography-font-weight-overline);
+  --lw-comp-side-nav-category-label-letter-spacing: var(--lw-sys-typography-letter-spacing-overline);
+  --lw-comp-side-nav-category-label-line-height: var(--lw-sys-typography-line-height-overline);
+  --lw-comp-side-nav-category-label-text-transform: uppercase;
   --lw-comp-side-nav-item-gap: var(--lw-sys-spacing-gap-compact);
   --lw-comp-side-nav-item-container-border-radius: var(--lw-sys-shape-radius-control);
   --lw-comp-side-nav-item-container-background-hover: var(--lw-sys-surface-color-muted);
@@ -146,10 +180,22 @@
   --lw-comp-side-nav-item-label-color-current: var(--lw-sys-action-color-primary-default);
   --lw-comp-side-nav-item-content-gap: var(--lw-comp-control-content-gap);
   --lw-comp-side-nav-item-content-padding-inline: var(--lw-comp-control-content-padding-inline);
+  --lw-comp-side-nav-item-action-container-border-radius: var(--lw-sys-shape-radius-control);
+  --lw-comp-side-nav-item-action-container-size: 2rem;
+  --lw-comp-side-nav-item-action-label-color-default: var(--lw-sys-text-color-muted);
+  --lw-comp-side-nav-item-supporting-text-color-default: var(--lw-sys-text-color-muted);
+  --lw-comp-side-nav-item-supporting-text-color-current: var(--lw-sys-action-color-primary-default);
+  --lw-comp-side-nav-item-supporting-text-font-size: var(--lw-sys-typography-font-size-caption);
+  --lw-comp-side-nav-item-supporting-text-font-weight: var(--lw-sys-typography-font-weight-caption);
+  --lw-comp-side-nav-item-supporting-text-line-height: var(--lw-sys-typography-line-height-caption);
+  --lw-comp-side-nav-item-supporting-text-max-inline-size: 40%;
   --lw-comp-side-nav-sublist-border-color: var(--lw-sys-border-color-subtle);
   --lw-comp-side-nav-sublist-border-width: var(--lw-sys-border-width-subtle);
+  --lw-comp-side-nav-sublist-background: transparent;
+  --lw-comp-side-nav-sublist-border-radius: 0;
   --lw-comp-side-nav-sublist-gap: var(--lw-sys-spacing-gap-compact);
   --lw-comp-side-nav-sublist-margin-block: var(--lw-sys-spacing-gap-compact) 0;
+  --lw-comp-side-nav-sublist-padding-block: 0;
   --lw-comp-side-nav-sublist-padding-inline-start: var(--lw-sys-spacing-gap-component);
   --lw-comp-side-nav-disclosure-indicator-size: 0.5rem;
   --lw-comp-side-nav-disclosure-indicator-width: 0.125rem;
@@ -216,6 +262,9 @@
   --lw-sys-action-color-neutral-active: #475569;
   --lw-sys-focus-ring-color: #bfdbfe;
   --lw-sys-elevation-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.45);
+  --lw-comp-side-nav-category-label-color-default: #bfdbfe;
+  --lw-comp-side-nav-category-label-color-current: #dbeafe;
+  --lw-comp-side-nav-category-label-color-hover: #dbeafe;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -234,5 +283,8 @@
     --lw-sys-elevation-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.45);
     --lw-sys-action-color-primary-active: #60a5fa;
     --lw-sys-action-color-neutral-active: #475569;
+    --lw-comp-side-nav-category-label-color-default: #bfdbfe;
+    --lw-comp-side-nav-category-label-color-current: #dbeafe;
+    --lw-comp-side-nav-category-label-color-hover: #dbeafe;
   }
 }

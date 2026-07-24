@@ -78,17 +78,17 @@
       "require": "./dist/lw-components.umd.cjs"
     },
     "./components/navigation/lw-side-nav": {
-      "types": "./dist/components/navigation/lw-side-nav/lw-side-nav.d.ts",
+      "types": "./dist/components/side-navigation/lw-side-nav/lw-side-nav.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
     "./components/navigation/lw-side-nav-category": {
-      "types": "./dist/components/navigation/lw-side-nav-category/lw-side-nav-category.d.ts",
+      "types": "./dist/components/side-navigation/lw-side-nav-category/lw-side-nav-category.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
     "./components/navigation/lw-side-nav-item": {
-      "types": "./dist/components/navigation/lw-side-nav-item/lw-side-nav-item.d.ts",
+      "types": "./dist/components/side-navigation/lw-side-nav-item/lw-side-nav-item.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },

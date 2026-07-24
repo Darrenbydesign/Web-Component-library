@@ -8,11 +8,11 @@ const sideNavMarkup = `
     <lw-side-nav-category>Account category</lw-side-nav-category>
     <lw-side-nav-item><a href="#overview">Overview</a></lw-side-nav-item>
     <lw-side-nav-item collapsible>
-      <span slot="label">Account</span>
-      <ul>
+      <button type="button">Account</button>
+      <lw-side-nav-list>
         <lw-side-nav-item><a href="#profile">Profile</a></lw-side-nav-item>
         <lw-side-nav-item><a href="#security" aria-current="page">Security</a></lw-side-nav-item>
-      </ul>
+      </lw-side-nav-list>
     </lw-side-nav-item>
     <lw-side-nav-item><a href="#notifications">Notifications</a></lw-side-nav-item>
     <small slot="footer">Account preferences</small>
@@ -30,23 +30,19 @@ test.describe('lw-side-nav', () => {
     await expect(navigation).toMatchAriaSnapshot(`
       - navigation "Account settings":
         - heading "Settings" [level=2]
+        - text: Account category
+        - link "Overview":
+          - /url: "#overview"
+        - button "Account" [expanded]
         - list:
-          - listitem: Account category
           - listitem:
-            - link "Overview":
-              - /url: "#overview"
+            - link "Profile":
+              - /url: "#profile"
           - listitem:
-            - button "Account" [expanded]
-            - list:
-              - listitem:
-                - link "Profile":
-                  - /url: "#profile"
-              - listitem:
-                - link "Security":
-                  - /url: "#security"
-          - listitem:
-            - link "Notifications":
-              - /url: "#notifications"
+            - link "Security":
+              - /url: "#security"
+        - link "Notifications":
+          - /url: "#notifications"
         - text: Account preferences
     `);
     await expect(page.getByRole('link', { name: 'Security' })).toHaveAttribute('aria-current', 'page');
@@ -110,16 +106,18 @@ test.describe('lw-side-nav', () => {
     const navigation = page.getByRole('navigation', { name: 'Account settings' });
     const sideNav = page.locator('lw-side-nav');
     const footer = page.locator('[slot="footer"]');
-    const nestedList = page.locator('lw-side-nav-item > ul').first();
+    const nestedList = page.locator('lw-side-nav-item > lw-side-nav-list').first();
 
     await expect(navigation).toBeVisible();
     await expect(footer).toContainText('Account preferences');
     await expect(footer).toBeVisible();
-    await expect(page.getByRole('list')).toHaveCount(2);
+    await expect(page.getByRole('list')).toHaveCount(1);
 
     const variants = await sideNav.evaluate((component) => {
-      const footer = component.shadowRoot?.querySelector('footer');
-      const nestedListStyle = getComputedStyle(component.querySelector('lw-side-nav-item > ul') as HTMLElement);
+      const footer = component.querySelector('[slot="footer"]');
+      const nestedListStyle = getComputedStyle(
+        component.querySelector('lw-side-nav-item > lw-side-nav-list') as HTMLElement
+      );
       const footerStyle = footer ? getComputedStyle(footer) : null;
 
       return {
@@ -145,11 +143,11 @@ test.describe('lw-side-nav', () => {
           <lw-side-nav-category>Foundation category</lw-side-nav-category>
           <lw-side-nav-item><a href="#overview">Overview</a></lw-side-nav-item>
           <lw-side-nav-item collapsible expanded>
-            <span slot="label">Tokens</span>
-            <ul>
+            <button type="button">Tokens</button>
+            <lw-side-nav-list>
               <lw-side-nav-item><a href="#tokens">Tokens</a></lw-side-nav-item>
               <lw-side-nav-item><a href="#typography">Typography</a></lw-side-nav-item>
-            </ul>
+            </lw-side-nav-list>
           </lw-side-nav-item>
         </lw-side-nav>
       `,
@@ -158,9 +156,9 @@ test.describe('lw-side-nav', () => {
 
     const hierarchy = await page.locator('lw-side-nav').evaluate((component) => {
       const mainLink = component.querySelector('a[href="#overview"]') as HTMLAnchorElement;
-      const categoryHeader = component.querySelector('lw-side-nav-category')?.shadowRoot?.querySelector('span');
+      const categoryHeader = component.querySelector('lw-side-nav-category') as HTMLElement;
       const mainStyle = getComputedStyle(mainLink);
-      const categoryStyle = getComputedStyle(categoryHeader as HTMLSpanElement);
+      const categoryStyle = getComputedStyle(categoryHeader);
 
       return {
         categoryColor: categoryStyle.color,
@@ -189,11 +187,11 @@ test.describe('lw-side-nav', () => {
           <lw-side-nav-category color-scheme="dark">Reference category</lw-side-nav-category>
           <lw-side-nav-item color-scheme="dark"><a href="#overview">Overview</a></lw-side-nav-item>
           <lw-side-nav-item collapsible expanded color-scheme="dark">
-            <span slot="label">Resources</span>
-            <ul>
+            <button type="button">Resources</button>
+            <lw-side-nav-list>
               <lw-side-nav-item color-scheme="dark"><a href="#storybook">Storybook</a></lw-side-nav-item>
               <lw-side-nav-item color-scheme="dark"><a href="#releases">Releases</a></lw-side-nav-item>
-            </ul>
+            </lw-side-nav-list>
           </lw-side-nav-item>
         </lw-side-nav>
       `,
@@ -202,9 +200,9 @@ test.describe('lw-side-nav', () => {
 
     const hierarchy = await page.locator('lw-side-nav').evaluate((component) => {
       const mainLink = component.querySelector('a[href="#overview"]') as HTMLAnchorElement;
-      const categoryHeader = component.querySelector('lw-side-nav-category')?.shadowRoot?.querySelector('span');
+      const categoryHeader = component.querySelector('lw-side-nav-category') as HTMLElement;
       const mainStyle = getComputedStyle(mainLink);
-      const categoryStyle = getComputedStyle(categoryHeader as HTMLSpanElement);
+      const categoryStyle = getComputedStyle(categoryHeader);
 
       return {
         categoryColor: categoryStyle.color,
@@ -231,9 +229,10 @@ test.describe('lw-side-nav', () => {
       `
         <lw-side-nav label="Rich item example">
           <lw-side-nav-category>Foundations</lw-side-nav-category>
-          <lw-side-nav-item supporting-text="Components">
+          <lw-side-nav-item>
             <button slot="leading-action" type="button" aria-label="Favorite design tokens">★</button>
             <a href="#design-tokens">Design tokens</a>
+            <span slot="supporting-text">Components</span>
             <button slot="trailing-action" type="button" aria-label="More design token actions">⋯</button>
           </lw-side-nav-item>
         </lw-side-nav>
@@ -258,7 +257,8 @@ test.describe('lw-side-nav', () => {
 
     const itemLayout = await page.locator('lw-side-nav-item').evaluate((item) => {
       const link = item.querySelector('a') as HTMLAnchorElement;
-      const supportingText = item.shadowRoot?.querySelector('.supporting-text') as HTMLElement;
+      const supportingSlot = item.shadowRoot?.querySelector('slot[name="supporting-text"]') as HTMLSlotElement;
+      const supportingText = supportingSlot.assignedElements()[0] as HTMLElement;
       const trailingSlot = item.shadowRoot?.querySelector('slot[name="trailing-action"]') as HTMLSlotElement;
       const trailingAction = trailingSlot.assignedElements()[0] as HTMLElement;
       const linkRect = link.getBoundingClientRect();
@@ -281,6 +281,41 @@ test.describe('lw-side-nav', () => {
     expect(itemLayout.supportingRight).toBeGreaterThan(itemLayout.linkRight);
   });
 
+  test('lets an lw-button act as a composed disclosure control', async ({ page }) => {
+    await mountComponent(
+      page,
+      `
+        <lw-side-nav label="Composed control example">
+          <lw-side-nav-item collapsible expanded>
+            <lw-button variant="ghost">Components</lw-button>
+            <lw-side-nav-list>
+              <lw-side-nav-item><a href="#cards">Cards</a></lw-side-nav-item>
+            </lw-side-nav-list>
+          </lw-side-nav-item>
+        </lw-side-nav>
+      `,
+      'lw-side-nav'
+    );
+
+    const disclosure = page.getByRole('button', { name: 'Components' });
+    const nestedLink = page.getByRole('link', { name: 'Cards' });
+    const composedItem = page.locator('lw-side-nav-item').filter({ has: page.locator('lw-button') }).first();
+    const widths = await composedItem.evaluate((item) => {
+      const button = item.querySelector('lw-button')?.shadowRoot?.querySelector('button') as HTMLButtonElement;
+      return {
+        button: button.getBoundingClientRect().width,
+        row: (item.shadowRoot?.querySelector('.item-row') as HTMLElement).getBoundingClientRect().width
+      };
+    });
+
+    await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(widths.button).toBeGreaterThan(widths.row * 0.75);
+
+    await disclosure.click();
+    await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    await expect(nestedLink).toBeHidden();
+  });
+
   test('lets nested content conform to a narrow container without horizontal overflow', async ({ page }) => {
     await mountComponent(
       page,
@@ -291,12 +326,12 @@ test.describe('lw-side-nav', () => {
             <lw-side-nav-category>Foundation category</lw-side-nav-category>
             <lw-side-nav-item><a href="#narrow-overview">Overview</a></lw-side-nav-item>
             <lw-side-nav-item collapsible expanded>
-              <span slot="label">Tokens with long wording</span>
-              <ul>
+              <button type="button">Tokens with long wording</button>
+              <lw-side-nav-list>
                 <lw-side-nav-item>
                   <a href="#long-current" aria-current="page">Design-token-subcategory-with-a-very-long-unbroken-name</a>
                 </lw-side-nav-item>
-              </ul>
+              </lw-side-nav-list>
             </lw-side-nav-item>
             <small slot="footer">Footer-status-content-with-a-very-long-unbroken-word</small>
           </lw-side-nav>
@@ -307,21 +342,20 @@ test.describe('lw-side-nav', () => {
 
     const metrics = await page.locator('[data-container-check]').evaluate((container) => {
       const component = container.querySelector('lw-side-nav') as HTMLElement;
-      const nav = component.shadowRoot?.querySelector('nav') as HTMLElement;
       const footer = component.querySelector('[slot="footer"]') as HTMLElement;
       const links = Array.from(component.querySelectorAll('a'));
       const disclosureButtons = Array.from(component.querySelectorAll('lw-side-nav-item'))
-        .map((item) => item.shadowRoot?.querySelector('button'))
+        .map((item) => item.querySelector('button:not([slot])'))
         .filter((button): button is HTMLButtonElement => Boolean(button));
-      const measuredElements = [component, nav, footer, ...links, ...disclosureButtons];
+      const measuredElements = [component, footer, ...links, ...disclosureButtons];
       const containerRect = container.getBoundingClientRect();
 
       return {
         containerWidth: containerRect.width,
         containerScrollWidth: (container as HTMLElement).scrollWidth,
         maxElementWidth: Math.max(...measuredElements.map((element) => element.getBoundingClientRect().width)),
-        navScrollWidth: nav.scrollWidth,
-        navClientWidth: nav.clientWidth
+        navScrollWidth: component.scrollWidth,
+        navClientWidth: component.clientWidth
       };
     });
 
@@ -336,17 +370,17 @@ test.describe('lw-side-nav', () => {
       `
         <lw-side-nav label="Deep navigation" color-scheme="dark">
           <lw-side-nav-item collapsible expanded color-scheme="dark">
-            <span slot="label">Level one</span>
-            <ul>
+            <button type="button">Level one</button>
+            <lw-side-nav-list>
               <lw-side-nav-item collapsible expanded color-scheme="dark">
-                <span slot="label">Level two</span>
-                <ul>
+                <button type="button">Level two</button>
+                <lw-side-nav-list>
                   <lw-side-nav-item color-scheme="dark">
                     <a href="#level-three" aria-current="page">Level three</a>
                   </lw-side-nav-item>
-                </ul>
+                </lw-side-nav-list>
               </lw-side-nav-item>
-            </ul>
+            </lw-side-nav-list>
           </lw-side-nav-item>
         </lw-side-nav>
       `,
@@ -359,16 +393,14 @@ test.describe('lw-side-nav', () => {
 
     await expect(navigation).toMatchAriaSnapshot(`
       - navigation "Deep navigation":
+        - button "Level one" [expanded]
         - list:
           - listitem:
-            - button "Level one" [expanded]
+            - button "Level two" [expanded]
             - list:
               - listitem:
-                - button "Level two" [expanded]
-                - list:
-                  - listitem:
-                    - link "Level three":
-                      - /url: "#level-three"
+                - link "Level three":
+                  - /url: "#level-three"
     `);
     await expect(disclosures).toHaveCount(2);
     await expect(currentLink).toHaveAttribute('aria-current', 'page');

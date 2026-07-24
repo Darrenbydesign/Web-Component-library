@@ -202,8 +202,9 @@
         <div class="side-nav-demo-intro">
           <h3>Native, composable navigation</h3>
           <p>
-            Nested native lists preserve hierarchy while every link retains native Tab, Enter, URL, and current-page semantics.
-            The variants below show how footer and sub-category content conforms to different container treatments.
+            Consumer-owned links and buttons retain native Tab, Enter, URL, and current-page semantics, while
+            <code>lw-side-nav-list</code> preserves nested hierarchy. The variants below show how footer and
+            sub-category content conforms to different container treatments.
           </p>
         </div>
 
@@ -214,15 +215,25 @@
               <h4 slot="header">Documentation</h4>
               <lw-side-nav-category>Foundation category</lw-side-nav-category>
               <lw-side-nav-item><a href="#overview">Overview</a></lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded supporting-text="Components">
+              <lw-side-nav-item collapsible expanded>
                 <button slot="leading-action" type="button" aria-label="Favorite tokens">☆</button>
-                <span slot="label">Tokens</span>
+                <button type="button">Tokens</button>
+                <span slot="supporting-text">Components</span>
                 <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
-                <ul>
-                  <lw-side-nav-item supporting-text="Core"><a href="#tokens" aria-current="page">Design tokens</a></lw-side-nav-item>
-                  <lw-side-nav-item supporting-text="Type"><a href="#typography">Typography</a></lw-side-nav-item>
-                  <lw-side-nav-item supporting-text="Layout"><a href="#spacing">Spacing scale</a></lw-side-nav-item>
-                </ul>
+                <lw-side-nav-list>
+                  <lw-side-nav-item>
+                    <a href="#tokens" aria-current="page">Design tokens</a>
+                    <span slot="supporting-text">Core</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item>
+                    <a href="#typography">Typography</a>
+                    <span slot="supporting-text">Type</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item>
+                    <a href="#spacing">Spacing scale</a>
+                    <span slot="supporting-text">Layout</span>
+                  </lw-side-nav-item>
+                </lw-side-nav-list>
               </lw-side-nav-item>
               <lw-side-nav-item><a href="#changelog">Changelog</a></lw-side-nav-item>
               <small slot="footer">Plain footer sits quietly in the flow.</small>
@@ -234,14 +245,26 @@
             <lw-side-nav label="Divided footer example" footer-variant="divided" sublist-variant="grouped">
               <h4 slot="header">Components</h4>
               <lw-side-nav-category>Component category</lw-side-nav-category>
-              <lw-side-nav-item supporting-text="Buttons"><a href="#actions">Actions</a></lw-side-nav-item>
+              <lw-side-nav-item>
+                <a href="#actions">Actions</a>
+                <span slot="supporting-text">Buttons</span>
+              </lw-side-nav-item>
               <lw-side-nav-item collapsible expanded>
-                <span slot="label">Composition</span>
-                <ul>
-                  <lw-side-nav-item supporting-text="Layout"><a href="#cards">Cards</a></lw-side-nav-item>
-                  <lw-side-nav-item supporting-text="Rows"><a href="#lists">Lists</a></lw-side-nav-item>
-                  <lw-side-nav-item supporting-text="Panels"><a href="#tabs">Tabs</a></lw-side-nav-item>
-                </ul>
+                <lw-button variant="ghost">Composition</lw-button>
+                <lw-side-nav-list>
+                  <lw-side-nav-item>
+                    <a href="#cards">Cards</a>
+                    <span slot="supporting-text">Layout</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item>
+                    <a href="#lists">Lists</a>
+                    <span slot="supporting-text">Rows</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item>
+                    <a href="#tabs">Tabs</a>
+                    <span slot="supporting-text">Panels</span>
+                  </lw-side-nav-item>
+                </lw-side-nav-list>
               </lw-side-nav-item>
               <lw-side-nav-item><a href="#forms">Forms</a></lw-side-nav-item>
               <small slot="footer">Divided footer separates support content.</small>
@@ -253,14 +276,26 @@
             <lw-side-nav label="Sticky footer example" footer-variant="sticky" sublist-variant="compact">
               <h4 slot="header">Workspace</h4>
               <lw-side-nav-category>Project category</lw-side-nav-category>
-              <lw-side-nav-item supporting-text="Home"><a href="#dashboard">Dashboard</a></lw-side-nav-item>
+              <lw-side-nav-item>
+                <a href="#dashboard">Dashboard</a>
+                <span slot="supporting-text">Home</span>
+              </lw-side-nav-item>
               <lw-side-nav-item collapsible expanded>
-                <span slot="label">Projects</span>
-                <ul>
-                  <lw-side-nav-item supporting-text="Active"><a href="#alpha">Alpha</a></lw-side-nav-item>
-                  <lw-side-nav-item supporting-text="Draft"><a href="#beta">Beta</a></lw-side-nav-item>
-                  <lw-side-nav-item supporting-text="Review"><a href="#gamma">Gamma</a></lw-side-nav-item>
-                </ul>
+                <button type="button">Projects</button>
+                <lw-side-nav-list>
+                  <lw-side-nav-item>
+                    <a href="#alpha">Alpha</a>
+                    <span slot="supporting-text">Active</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item>
+                    <a href="#beta">Beta</a>
+                    <span slot="supporting-text">Draft</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item>
+                    <a href="#gamma">Gamma</a>
+                    <span slot="supporting-text">Review</span>
+                  </lw-side-nav-item>
+                </lw-side-nav-list>
               </lw-side-nav-item>
               <lw-side-nav-item><a href="#settings">Settings</a></lw-side-nav-item>
               <small slot="footer">Sticky footer stays anchored inside taller containers.</small>
@@ -275,12 +310,12 @@
               <lw-side-nav-category>Token category</lw-side-nav-category>
               <lw-side-nav-item><a href="#system-overview">System overview</a></lw-side-nav-item>
               <lw-side-nav-item collapsible expanded>
-                <span slot="label">Foundations</span>
-                <ul>
+                <button type="button">Foundations</button>
+                <lw-side-nav-list>
                   <lw-side-nav-item><a href="#color">Color</a></lw-side-nav-item>
                   <lw-side-nav-item><a href="#spacing">Spacing</a></lw-side-nav-item>
                   <lw-side-nav-item><a href="#radius">Radius</a></lw-side-nav-item>
-                </ul>
+                </lw-side-nav-list>
               </lw-side-nav-item>
             </lw-side-nav>
           </article>
@@ -291,12 +326,12 @@
               <lw-side-nav-category>Writing category</lw-side-nav-category>
               <lw-side-nav-item><a href="#guideline-overview">Guideline overview</a></lw-side-nav-item>
               <lw-side-nav-item collapsible expanded>
-                <span slot="label">Guidelines</span>
-                <ul>
+                <button type="button">Guidelines</button>
+                <lw-side-nav-list>
                   <lw-side-nav-item><a href="#usage">Usage</a></lw-side-nav-item>
                   <lw-side-nav-item><a href="#patterns">Patterns</a></lw-side-nav-item>
                   <lw-side-nav-item><a href="#voice">Voice</a></lw-side-nav-item>
-                </ul>
+                </lw-side-nav-list>
               </lw-side-nav-item>
             </lw-side-nav>
           </article>
@@ -307,12 +342,12 @@
               <lw-side-nav-category>Reference category</lw-side-nav-category>
               <lw-side-nav-item><a href="#resource-home">Resource home</a></lw-side-nav-item>
               <lw-side-nav-item collapsible expanded>
-                <span slot="label">Resources</span>
-                <ul>
+                <button type="button">Resources</button>
+                <lw-side-nav-list>
                   <lw-side-nav-item><a href="#storybook">Storybook</a></lw-side-nav-item>
                   <lw-side-nav-item><a href="#releases">Releases</a></lw-side-nav-item>
                   <lw-side-nav-item><a href="#migration">Migration notes</a></lw-side-nav-item>
-                </ul>
+                </lw-side-nav-list>
               </lw-side-nav-item>
             </lw-side-nav>
           </article>
@@ -328,15 +363,20 @@
               <lw-side-nav label="Narrow navigation example" footer-variant="sticky" sublist-variant="grouped">
                 <h4 slot="header">Very long documentation title</h4>
                 <lw-side-nav-category>Foundation category</lw-side-nav-category>
-                <lw-side-nav-item supporting-text="Home"><a href="#narrow-overview">Overview</a></lw-side-nav-item>
-                <lw-side-nav-item collapsible expanded supporting-text="Components">
-                  <span slot="label">Tokens with a long label</span>
-                  <ul>
-                    <lw-side-nav-item supporting-text="Core">
+                <lw-side-nav-item>
+                  <a href="#narrow-overview">Overview</a>
+                  <span slot="supporting-text">Home</span>
+                </lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded>
+                  <button type="button">Tokens with a long label</button>
+                  <span slot="supporting-text">Components</span>
+                  <lw-side-nav-list>
+                    <lw-side-nav-item>
                       <a href="#long-token">Design-token-subcategory-with-a-very-long-name</a>
+                      <span slot="supporting-text">Core</span>
                     </lw-side-nav-item>
                     <lw-side-nav-item><a href="#short-child">Short child</a></lw-side-nav-item>
-                  </ul>
+                  </lw-side-nav-list>
                 </lw-side-nav-item>
                 <small slot="footer">Footer-status-content-with-a-long-name</small>
               </lw-side-nav>

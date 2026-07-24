@@ -7,7 +7,8 @@ button {
   color: var(--lw-comp-button-label-color-default);
   cursor: pointer;
   gap: var(--lw-comp-button-content-gap);
-  justify-content: center;
+  inline-size: var(--lw-comp-button-container-inline-size, auto);
+  justify-content: var(--lw-comp-button-content-justify, center);
   padding: 0 var(--lw-comp-button-content-padding-inline);
 
   &:hover:not(:disabled) {

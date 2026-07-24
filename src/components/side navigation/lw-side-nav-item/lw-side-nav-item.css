@@ -1,173 +1,189 @@
 :host {
   box-sizing: border-box;
-  display: block;
+  display: grid;
   inline-size: 100%;
   max-inline-size: 100%;
   min-inline-size: 0;
+
+  & .item-row {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--lw-comp-side-nav-item-content-gap);
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  & slot:not([name]) {
+    display: contents;
+  }
+
+  & ::slotted(a),
+  & ::slotted(button) {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: var(--lw-comp-side-nav-item-container-border-radius);
+    box-sizing: border-box;
+    color: var(--lw-comp-side-nav-item-label-color-default);
+    display: flex;
+    flex: 1 1 auto;
+    font: inherit;
+    font-weight: 600;
+    gap: var(--lw-comp-side-nav-item-content-gap);
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-block-size: var(--lw-comp-control-container-min-block-size);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding-inline: var(--lw-comp-side-nav-item-content-padding-inline);
+    text-align: start;
+    text-decoration: none;
+    transition:
+      background-color var(--lw-sys-motion-duration-feedback),
+      color var(--lw-sys-motion-duration-feedback);
+  }
+
+  & ::slotted(button) {
+    cursor: pointer;
+  }
+
+  & ::slotted(lw-button) {
+    --lw-comp-button-container-background-active: var(
+      --lw-comp-side-nav-item-container-background-active
+    );
+    --lw-comp-button-container-background-default: transparent;
+    --lw-comp-button-container-background-hover: var(
+      --lw-comp-side-nav-item-container-background-hover
+    );
+    --lw-comp-button-container-inline-size: 100%;
+    --lw-comp-button-content-justify: flex-start;
+    --lw-comp-button-content-padding-inline: var(
+      --lw-comp-side-nav-item-content-padding-inline
+    );
+    --lw-comp-button-label-color-default: var(
+      --lw-comp-side-nav-item-label-color-default
+    );
+    --lw-comp-control-container-border-width: 0;
+    --lw-comp-control-container-border-radius: var(
+      --lw-comp-side-nav-item-container-border-radius
+    );
+    flex: 1 1 auto;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  & slot[name="supporting-text"] {
+    color: var(--lw-comp-side-nav-item-supporting-text-color-default);
+    flex: 0 1 auto;
+    font-size: var(--lw-comp-side-nav-item-supporting-text-font-size);
+    font-weight: var(--lw-comp-side-nav-item-supporting-text-font-weight);
+    line-height: var(--lw-comp-side-nav-item-supporting-text-line-height);
+    margin-inline-start: auto;
+    max-inline-size: var(
+      --lw-comp-side-nav-item-supporting-text-max-inline-size
+    );
+    min-inline-size: 0;
+    text-align: end;
+  }
+
+  & ::slotted([slot="supporting-text"]) {
+    overflow-wrap: anywhere;
+  }
+
+  & ::slotted([slot="leading-action"]),
+  & ::slotted([slot="trailing-action"]) {
+    align-items: center;
+    aspect-ratio: 1;
+    background: transparent;
+    border: 0;
+    border-radius: var(
+      --lw-comp-side-nav-item-action-container-border-radius
+    );
+    box-sizing: border-box;
+    color: var(--lw-comp-side-nav-item-action-label-color-default);
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font: inherit;
+    inline-size: var(--lw-comp-side-nav-item-action-container-size);
+    justify-content: center;
+    min-inline-size: var(--lw-comp-side-nav-item-action-container-size);
+    padding: 0;
+
+    &:hover {
+      background: var(--lw-comp-side-nav-item-container-background-hover);
+      color: var(--lw-comp-side-nav-item-label-color-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--lw-comp-control-focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  & ::slotted(a:hover),
+  & ::slotted(button:hover) {
+    background: var(--lw-comp-side-nav-item-container-background-hover);
+    color: var(--lw-comp-side-nav-item-label-color-hover);
+  }
+
+  & ::slotted(a:active),
+  & ::slotted(button:active) {
+    background: var(--lw-comp-side-nav-item-container-background-active);
+    color: var(--lw-comp-side-nav-item-label-color-active);
+  }
+
+  & ::slotted(a:focus-visible),
+  & ::slotted(button:focus-visible) {
+    outline: var(--lw-comp-control-focus-ring);
+    outline-offset: 2px;
+  }
+
+  & ::slotted(a[aria-current]) {
+    background: var(--lw-comp-side-nav-item-container-background-current);
+    color: var(--lw-comp-side-nav-item-label-color-current);
+  }
+
+  & .indicator {
+    block-size: var(--lw-comp-side-nav-disclosure-indicator-size);
+    border-block-end: var(--lw-comp-side-nav-disclosure-indicator-width) solid
+      currentColor;
+    border-inline-end: var(--lw-comp-side-nav-disclosure-indicator-width) solid
+      currentColor;
+    flex: none;
+    inline-size: var(--lw-comp-side-nav-disclosure-indicator-size);
+    transform: rotate(-45deg);
+    transition: transform var(--lw-sys-motion-duration-feedback);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &[expanded] .indicator {
+    transform: rotate(45deg);
+  }
+
 }
 
-button,
-::slotted(a) {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: var(--lw-comp-side-nav-item-container-border-radius);
-  box-sizing: border-box;
-  color: var(--lw-comp-side-nav-item-label-color-default);
-  display: flex;
-  font: inherit;
-  font-weight: 600;
-  gap: var(--lw-comp-side-nav-item-content-gap);
-  max-inline-size: 100%;
-  min-block-size: var(--lw-comp-control-container-min-block-size);
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  padding-inline: var(--lw-comp-side-nav-item-content-padding-inline);
-  text-align: start;
-  text-decoration: none;
-  transition:
-    background-color var(--lw-sys-motion-duration-feedback),
-    color var(--lw-sys-motion-duration-feedback);
-  flex: 1 1 auto;
-  width: auto;
-}
-
-.item-row {
-  align-items: center;
-  box-sizing: border-box;
-  display: flex;
-  gap: var(--lw-comp-side-nav-item-content-gap);
-  inline-size: 100%;
-  max-inline-size: 100%;
-  min-inline-size: 0;
-}
-
-button {
-  cursor: pointer;
-  justify-content: space-between;
-}
-
-.label {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-slot[name="label"] {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.supporting-text {
-  color: var(--lw-comp-side-nav-item-supporting-text-color-default);
-  flex: 0 1 auto;
-  font-size: var(--lw-comp-side-nav-item-supporting-text-font-size);
-  font-weight: var(--lw-comp-side-nav-item-supporting-text-font-weight);
-  line-height: var(--lw-comp-side-nav-item-supporting-text-line-height);
-  margin-inline-start: auto;
-  max-inline-size: var(--lw-comp-side-nav-item-supporting-text-max-inline-size);
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  text-align: end;
-}
-
-::slotted([slot="leading-action"]),
-::slotted([slot="trailing-action"]) {
-  align-items: center;
-  aspect-ratio: 1;
-  background: transparent;
-  border: 0;
-  border-radius: var(--lw-comp-side-nav-item-action-container-border-radius);
-  box-sizing: border-box;
-  color: var(--lw-comp-side-nav-item-action-label-color-default);
-  cursor: pointer;
-  display: inline-flex;
-  flex: none;
-  font: inherit;
-  inline-size: var(--lw-comp-side-nav-item-action-container-size);
-  justify-content: center;
-  min-inline-size: var(--lw-comp-side-nav-item-action-container-size);
-  padding: 0;
-}
-
-::slotted([slot="leading-action"]:hover),
-::slotted([slot="trailing-action"]:hover) {
-  background: var(--lw-comp-side-nav-item-container-background-hover);
-  color: var(--lw-comp-side-nav-item-label-color-hover);
-}
-
-::slotted([slot="leading-action"]:focus-visible),
-::slotted([slot="trailing-action"]:focus-visible) {
-  outline: var(--lw-comp-control-focus-ring);
-  outline-offset: 2px;
-}
-
-button:hover,
-::slotted(a:hover) {
-  background: var(--lw-comp-side-nav-item-container-background-hover);
-  color: var(--lw-comp-side-nav-item-label-color-hover);
-}
-
-button:active,
-::slotted(a:active) {
-  background: var(--lw-comp-side-nav-item-container-background-active);
-  color: var(--lw-comp-side-nav-item-label-color-active);
-}
-
-button:focus-visible,
-::slotted(a:focus-visible) {
-  outline: var(--lw-comp-control-focus-ring);
-  outline-offset: 2px;
-}
-
-::slotted(a[aria-current]) {
-  background: var(--lw-comp-side-nav-item-container-background-current);
-  color: var(--lw-comp-side-nav-item-label-color-current);
-}
-
-:host([data-current-parent]) button,
-:host([data-current-parent]) ::slotted(a) {
+:host([data-current-parent]) ::slotted(a),
+:host([data-current-parent]) ::slotted(button) {
   background: var(--lw-comp-side-nav-item-parent-container-background-current);
   color: var(--lw-comp-side-nav-item-label-color-current);
 }
 
-:host([data-current-parent]) .supporting-text {
+:host([data-current-parent]) ::slotted(lw-button) {
+  --lw-comp-button-container-background-default: var(
+    --lw-comp-side-nav-item-parent-container-background-current
+  );
+  --lw-comp-button-label-color-default: var(
+    --lw-comp-side-nav-item-label-color-current
+  );
+}
+
+:host([data-current-parent]) slot[name="supporting-text"] {
   color: var(--lw-comp-side-nav-item-supporting-text-color-current);
-}
-
-.indicator {
-  block-size: var(--lw-comp-side-nav-disclosure-indicator-size);
-  border-block-end: var(--lw-comp-side-nav-disclosure-indicator-width) solid currentColor;
-  border-inline-end: var(--lw-comp-side-nav-disclosure-indicator-width) solid currentColor;
-  flex: none;
-  inline-size: var(--lw-comp-side-nav-disclosure-indicator-size);
-  transform: rotate(-45deg);
-  transition: transform var(--lw-sys-motion-duration-feedback);
-}
-
-:host([expanded]) .indicator {
-  transform: rotate(45deg);
-}
-
-::slotted(ul),
-::slotted(ol) {
-  background: var(--lw-comp-side-nav-sublist-background);
-  border-inline-start: var(--lw-comp-side-nav-sublist-border-width) solid var(--lw-comp-side-nav-sublist-border-color);
-  border-radius: var(--lw-comp-side-nav-sublist-border-radius);
-  box-sizing: border-box;
-  display: grid;
-  gap: var(--lw-comp-side-nav-sublist-gap);
-  inline-size: 100%;
-  list-style: none;
-  margin-block: var(--lw-comp-side-nav-sublist-margin-block);
-  margin-inline: 0;
-  max-inline-size: 100%;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  padding-block: var(--lw-comp-side-nav-sublist-padding-block);
-  padding-inline-start: var(--lw-comp-side-nav-sublist-padding-inline-start);
-}
-
-:host([collapsible]:not([expanded])) ::slotted(ul),
-:host([collapsible]:not([expanded])) ::slotted(ol) {
-  display: none;
 }

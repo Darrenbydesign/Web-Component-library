@@ -27,6 +27,7 @@ export * from "./components/navigation/lw-site-nav/lw-site-nav";
 export * from "./components/progress/lw-progress/lw-progress";
 export * from "./components/side navigation/lw-side-nav-category/lw-side-nav-category";
 export * from "./components/side navigation/lw-side-nav-item/lw-side-nav-item";
+export * from "./components/side navigation/lw-side-nav-list/lw-side-nav-list";
 export * from "./components/side navigation/lw-side-nav/lw-side-nav";
 export * from "./components/tabs/lw-tab-item/lw-tab-item";
 export * from "./components/tabs/lw-tab-panel/lw-tab-panel";

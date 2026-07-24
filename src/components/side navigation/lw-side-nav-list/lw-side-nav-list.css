@@ -1,0 +1,33 @@
+:host {
+  background: var(--lw-comp-side-nav-list-background);
+  border-inline-start: var(--lw-comp-side-nav-list-border-width) solid
+    var(--lw-comp-side-nav-list-border-color);
+  border-radius: var(--lw-comp-side-nav-list-border-radius);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--lw-comp-side-nav-list-gap);
+  inline-size: 100%;
+  margin-block: var(--lw-comp-side-nav-list-margin-block);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding-block: var(--lw-comp-side-nav-list-padding-block);
+  padding-inline-start: var(--lw-comp-side-nav-list-padding-inline-start);
+
+  & ::slotted(lw-side-nav-item) {
+    --lw-comp-side-nav-list-background: inherit;
+    --lw-comp-side-nav-list-border-color: inherit;
+    --lw-comp-side-nav-list-border-radius: inherit;
+    --lw-comp-side-nav-list-border-width: inherit;
+    --lw-comp-side-nav-list-gap: inherit;
+    --lw-comp-side-nav-list-margin-block: inherit;
+    --lw-comp-side-nav-list-padding-block: inherit;
+    --lw-comp-side-nav-list-padding-inline-start: inherit;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+}
+
+:host([data-lw-side-nav-collapsed]) {
+  display: none;
+}

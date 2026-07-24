@@ -16,9 +16,10 @@ import type { LwSlider } from '../src/components/form/lw-slider/lw-slider';
 import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
 import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
-import type { LwSideNav } from '../src/components/navigation/lw-side-nav/lw-side-nav';
-import type { LwSideNavCategory } from '../src/components/navigation/lw-side-nav-category/lw-side-nav-category';
-import type { LwSideNavItem } from '../src/components/navigation/lw-side-nav-item/lw-side-nav-item';
+import type { LwSideNav } from '../src/components/side navigation/lw-side-nav/lw-side-nav';
+import type { LwSideNavCategory } from '../src/components/side navigation/lw-side-nav-category/lw-side-nav-category';
+import type { LwSideNavItem } from '../src/components/side navigation/lw-side-nav-item/lw-side-nav-item';
+import type { LwSideNavList } from '../src/components/side navigation/lw-side-nav-list/lw-side-nav-list';
 import type { LwSiteNav } from '../src/components/navigation/lw-site-nav/lw-site-nav';
 import type { LwSiteNavItem } from '../src/components/navigation/lw-site-nav-item/lw-site-nav-item';
 import type { LwSiteNavMenu } from '../src/components/navigation/lw-site-nav-menu/lw-site-nav-menu';
@@ -62,6 +63,7 @@ describe('core components', () => {
       'lw-side-nav',
       'lw-side-nav-category',
       'lw-side-nav-item',
+      'lw-side-nav-list',
       'lw-site-nav',
       'lw-site-nav-item',
       'lw-site-nav-menu',
@@ -373,11 +375,11 @@ describe('core components', () => {
       <lw-side-nav label="Account settings">
         <h2 slot="header">Settings</h2>
         <lw-side-nav-item collapsible>
-          <span slot="label">Account</span>
-          <ul>
+          <button type="button">Account</button>
+          <lw-side-nav-list>
             <lw-side-nav-item><a href="/profile">Profile</a></lw-side-nav-item>
             <lw-side-nav-item><a href="/security" aria-current="page">Security</a></lw-side-nav-item>
-          </ul>
+          </lw-side-nav-list>
         </lw-side-nav-item>
         <lw-side-nav-item><a href="/notifications">Notifications</a></lw-side-nav-item>
       </lw-side-nav>
@@ -385,18 +387,18 @@ describe('core components', () => {
     await sideNav.updateComplete;
     await nextFrame();
 
-    const landmark = sideNav.shadowRoot?.querySelector('nav');
-    const list = sideNav.shadowRoot?.querySelector('ul');
-    const nestedList = sideNav.querySelector('lw-side-nav-item > ul');
+    const nestedList = sideNav.querySelector<LwSideNavList>('lw-side-nav-item > lw-side-nav-list');
     const items = Array.from(sideNav.querySelectorAll<LwSideNavItem>('lw-side-nav-item'));
-    const disclosure = items[0].shadowRoot?.querySelector('button');
+    const disclosure = items[0].querySelector<HTMLButtonElement>('button:not([slot])');
     const currentLink = sideNav.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
 
-    expect(landmark?.getAttribute('aria-label')).toBe('Account settings');
-    expect(list).toBeTruthy();
+    expect(sideNav.getAttribute('role')).toBe('navigation');
+    expect(sideNav.getAttribute('aria-label')).toBe('Account settings');
     expect(nestedList?.getAttribute('role')).toBe('list');
+    expect(nestedList?.getAttribute('slot')).toBe('list');
     expect(items).toHaveLength(4);
-    expect(items.every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
+    expect(items[0].hasAttribute('role')).toBe(false);
+    expect(items.slice(1, 3).every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
     expect(items[0].hasAttribute('data-current-parent')).toBe(true);
     expect(items[0].expanded).toBe(true);
     expect(disclosure?.getAttribute('aria-expanded')).toBe('true');
@@ -417,11 +419,11 @@ describe('core components', () => {
         <lw-side-nav-category>Foundation category</lw-side-nav-category>
         <lw-side-nav-item><a href="/overview">Overview</a></lw-side-nav-item>
         <lw-side-nav-item collapsible expanded>
-          <span slot="label">Tokens</span>
-          <ul>
+          <button type="button">Tokens</button>
+          <lw-side-nav-list>
             <lw-side-nav-item><a href="/tokens/color">Color</a></lw-side-nav-item>
             <lw-side-nav-item><a href="/tokens/spacing">Spacing</a></lw-side-nav-item>
-          </ul>
+          </lw-side-nav-list>
         </lw-side-nav-item>
         <p slot="footer">Version 0.1</p>
       </lw-side-nav>
@@ -429,39 +431,37 @@ describe('core components', () => {
     await sideNav.updateComplete;
     await nextFrame();
 
-    const footer = sideNav.shadowRoot?.querySelector('footer');
+    const footerSlot = sideNav.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="footer"]');
     const category = sideNav.querySelector<LwSideNavCategory>('lw-side-nav-category');
-    const list = sideNav.shadowRoot?.querySelector('ul');
-    const nestedList = sideNav.querySelector('lw-side-nav-item > ul');
+    const nestedList = sideNav.querySelector<LwSideNavList>('lw-side-nav-item > lw-side-nav-list');
 
     expect(sideNav.footerVariant).toBe('sticky');
     expect(sideNav.sublistVariant).toBe('grouped');
-    expect(footer?.hidden).toBe(false);
-    expect(footer?.getAttribute('data-variant')).toBe('sticky');
-    expect(category?.getAttribute('role')).toBe('listitem');
+    expect(footerSlot?.assignedElements()).toHaveLength(1);
+    expect(category?.hasAttribute('role')).toBe(false);
     expect(category?.textContent).toContain('Foundation category');
-    expect(list?.getAttribute('data-sublist-variant')).toBe('grouped');
     expect(nestedList?.getAttribute('role')).toBe('list');
+    expect(nestedList?.getAttribute('slot')).toBe('list');
     expect(sideNav.querySelector('[slot="footer"]')?.textContent).toContain('Version 0.1');
   });
 
   it('supports side-nav item supporting text and action slots', async () => {
     const item = await fixture<LwSideNavItem>(`
-      <lw-side-nav-item supporting-text="Components">
+      <lw-side-nav-item>
         <button slot="leading-action" type="button" aria-label="Favorite tokens">★</button>
         <a href="/tokens">Design tokens</a>
+        <span slot="supporting-text">Components</span>
         <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
       </lw-side-nav-item>
     `);
     await item.updateComplete;
     await nextFrame();
 
-    const supportingText = item.shadowRoot?.querySelector('.supporting-text');
+    const supportingTextSlot = item.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="supporting-text"]');
 
-    expect(item.supportingText).toBe('Components');
     expect(item.querySelector('[slot="leading-action"]')?.getAttribute('aria-label')).toBe('Favorite tokens');
     expect(item.querySelector('[slot="trailing-action"]')?.getAttribute('aria-label')).toBe('More token actions');
-    expect(supportingText?.textContent).toContain('Components');
+    expect(supportingTextSlot?.assignedElements()[0]?.textContent).toBe('Components');
   });
 
   it('composes a labelled site navigation from consumer-owned links and disclosures', async () => {

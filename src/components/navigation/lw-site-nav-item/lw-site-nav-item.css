@@ -1,0 +1,104 @@
+:host {
+  box-sizing: border-box;
+  display: block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+button,
+::slotted(a) {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--lw-comp-site-nav-item-border-radius);
+  box-sizing: border-box;
+  color: var(--lw-comp-site-nav-item-label-color);
+  display: flex;
+  font: inherit;
+  font-weight: var(--lw-comp-site-nav-item-font-weight);
+  gap: var(--lw-comp-site-nav-item-content-gap);
+  min-block-size: var(--lw-comp-site-nav-item-min-block-size);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: var(--lw-comp-site-nav-item-padding);
+  text-align: start;
+  text-decoration: none;
+  transition:
+    background-color var(--lw-comp-site-nav-motion-duration),
+    color var(--lw-comp-site-nav-motion-duration);
+}
+
+button {
+  cursor: pointer;
+  inline-size: 100%;
+  justify-content: space-between;
+}
+
+button:hover,
+::slotted(a:hover) {
+  background: var(--lw-comp-site-nav-item-background-hover);
+  color: var(--lw-comp-site-nav-item-label-color-hover);
+}
+
+button:active,
+::slotted(a:active) {
+  background: var(--lw-comp-site-nav-item-background-active);
+  color: var(--lw-comp-site-nav-item-label-color-active);
+}
+
+button:focus-visible,
+::slotted(a:focus-visible) {
+  outline: var(--lw-comp-control-focus-ring);
+  outline-offset: 2px;
+}
+
+::slotted(a[aria-current]) {
+  background: var(--lw-comp-site-nav-item-background-current);
+  color: var(--lw-comp-site-nav-item-label-color-current);
+}
+
+:host([data-current-parent]) button {
+  background: var(--lw-comp-site-nav-item-background-current);
+  color: var(--lw-comp-site-nav-item-label-color-current);
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.indicator {
+  block-size: var(--lw-comp-site-nav-indicator-size);
+  border-block-end: var(--lw-comp-site-nav-indicator-width) solid currentColor;
+  border-inline-end: var(--lw-comp-site-nav-indicator-width) solid currentColor;
+  flex: none;
+  inline-size: var(--lw-comp-site-nav-indicator-size);
+  transform: rotate(45deg) translateY(-25%);
+  transition: transform var(--lw-comp-site-nav-motion-duration);
+}
+
+:host([expanded]) .indicator {
+  transform: rotate(225deg) translate(-25%, -25%);
+}
+
+:host([data-compact]),
+:host([data-nested]) {
+  inline-size: 100%;
+}
+
+:host([data-compact]) button,
+:host([data-compact]) ::slotted(a),
+:host([data-nested]) button,
+:host([data-nested]) ::slotted(a) {
+  inline-size: 100%;
+}
+
+slot[name="submenu"] {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --lw-comp-site-nav-motion-duration: 0ms;
+  }
+}

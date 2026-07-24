@@ -93,6 +93,110 @@
         </p>
       </section>
 
+      <section id="site-navigation">
+        <h2>Site navigation</h2>
+        <div class="site-nav-demo-intro">
+          <h3>One navigation model at every width</h3>
+          <p>
+            Native links remain consumer-owned while disclosure items use Popover on wider
+            containers and inline expansion in the compact drawer.
+          </p>
+        </div>
+
+        <div class="site-nav-showcase" aria-label="Site navigation variant examples">
+          <article class="site-nav-example">
+            <h3>Basic</h3>
+            <lw-site-nav label="Basic site navigation example" position="static">
+              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Lumen home">L</a>
+              <strong slot="title">Lumen</strong>
+              <input slot="secondary" type="search" aria-label="Search Lumen">
+              <lw-site-nav-item><a href="#overview">Overview</a></lw-site-nav-item>
+              <lw-site-nav-item>
+                <span slot="label">Products</span>
+                <lw-site-nav-menu slot="submenu">
+                  <lw-site-nav-item><a href="#design-system">Design system</a></lw-site-nav-item>
+                  <lw-site-nav-item><a href="#developer-tools">Developer tools</a></lw-site-nav-item>
+                </lw-site-nav-menu>
+              </lw-site-nav-item>
+              <lw-site-nav-item><a href="#pricing">Pricing</a></lw-site-nav-item>
+            </lw-site-nav>
+          </article>
+
+          <article class="site-nav-example">
+            <h3>Extended</h3>
+            <lw-site-nav label="Extended site navigation example" variant="extended" position="static">
+              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Northstar home">N</a>
+              <strong slot="title">Northstar</strong>
+              <button slot="secondary" type="button">Sign in</button>
+              <lw-site-nav-item><a href="#platform" aria-current="page">Platform</a></lw-site-nav-item>
+              <lw-site-nav-item>
+                <span slot="label">Solutions</span>
+                <lw-site-nav-menu slot="submenu">
+                  <lw-site-nav-item><a href="#teams">Teams</a></lw-site-nav-item>
+                  <lw-site-nav-item><a href="#enterprise">Enterprise</a></lw-site-nav-item>
+                  <lw-site-nav-item><a href="#education">Education</a></lw-site-nav-item>
+                </lw-site-nav-menu>
+              </lw-site-nav-item>
+              <lw-site-nav-item><a href="#resources">Resources</a></lw-site-nav-item>
+            </lw-site-nav>
+          </article>
+
+          <article class="site-nav-example">
+            <h3>Mega menu</h3>
+            <lw-site-nav label="Mega site navigation example" variant="mega" position="static">
+              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Atlas home">A</a>
+              <strong slot="title">Atlas</strong>
+              <button slot="secondary" type="button">Contact</button>
+              <lw-site-nav-item><a href="#company">Company</a></lw-site-nav-item>
+              <lw-site-nav-item>
+                <span slot="label">Explore</span>
+                <lw-site-nav-menu slot="submenu">
+                  <lw-site-nav-column>
+                    <h4 slot="heading">Foundations</h4>
+                    <lw-site-nav-item><a href="#color">Color</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#typography">Typography</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#spacing">Spacing</a></lw-site-nav-item>
+                  </lw-site-nav-column>
+                  <lw-site-nav-column>
+                    <h4 slot="heading">Components</h4>
+                    <lw-site-nav-item><a href="#actions">Actions</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#navigation">Navigation</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#feedback">Feedback</a></lw-site-nav-item>
+                  </lw-site-nav-column>
+                  <lw-site-nav-column>
+                    <h4 slot="heading">Resources</h4>
+                    <lw-site-nav-item><a href="#guides">Guides</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#examples">Examples</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#releases">Releases</a></lw-site-nav-item>
+                  </lw-site-nav-column>
+                </lw-site-nav-menu>
+              </lw-site-nav-item>
+            </lw-site-nav>
+          </article>
+        </div>
+
+        <article id="site-nav-compact-preview" class="site-nav-example site-nav-compact-example">
+          <h3>Compact drawer preview</h3>
+          <p>The 40rem host width activates the same navigation items as a left-side drawer.</p>
+          <div class="site-nav-compact-frame">
+            <lw-site-nav label="Compact site navigation example" variant="extended" position="static">
+              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Beacon home">B</a>
+              <strong slot="title">Beacon</strong>
+              <button slot="secondary" type="button">Account</button>
+              <lw-site-nav-item><a href="#dashboard">Dashboard</a></lw-site-nav-item>
+              <lw-site-nav-item>
+                <span slot="label">Projects</span>
+                <lw-site-nav-menu slot="submenu">
+                  <lw-site-nav-item><a href="#alpha">Alpha</a></lw-site-nav-item>
+                  <lw-site-nav-item><a href="#beta">Beta</a></lw-site-nav-item>
+                </lw-site-nav-menu>
+              </lw-site-nav-item>
+              <lw-site-nav-item><a href="#settings">Settings</a></lw-site-nav-item>
+            </lw-site-nav>
+          </div>
+        </article>
+      </section>
+
       <section>
         <h2>Side navigation</h2>
         <div class="side-nav-demo-intro">
@@ -237,6 +341,118 @@
                 <small slot="footer">Footer-status-content-with-a-long-name</small>
               </lw-side-nav>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="menu-demo-intro">
+          <div>
+            <h2>Menus</h2>
+            <p>
+              Menu items support concise text or a named action, with independent leading, supporting,
+              and trailing slots plus recursively composed submenus.
+            </p>
+          </div>
+          <div class="menu-anatomy-key" aria-label="Menu item grid anatomy">
+            <span>Leading</span>
+            <span>Action</span>
+            <span>Supporting</span>
+            <span>Trailing</span>
+          </div>
+        </div>
+
+        <div class="menu-showcase">
+          <article class="menu-demo-card">
+            <h3>Text and native actions</h3>
+            <p>Use plain text for concise commands or slot a native link or button into the action region.</p>
+            <lw-button popovertarget="document-actions-menu">
+              Document actions
+              <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
+            </lw-button>
+
+            <lw-menu id="document-actions-menu" label="Document actions" popover>
+              <span slot="menu-title">Document actions</span>
+              <lw-menu-item>Rename</lw-menu-item>
+              <lw-menu-item>
+                <lw-icon slot="leading" name="folder-open"></lw-icon>
+                <a slot="action" href="#open-document">Open document</a>
+                <span slot="supporting-text">Recent</span>
+                <lw-icon slot="trailing" name="arrow-right"></lw-icon>
+              </lw-menu-item>
+              <lw-menu-item disabled>Delete unavailable</lw-menu-item>
+            </lw-menu>
+          </article>
+
+          <article class="menu-demo-card">
+            <h3>Four-region anatomy</h3>
+            <p>CSS Grid keeps every optional region aligned while the action retains its own component behavior.</p>
+            <lw-button popovertarget="project-actions-menu" variant="primary">
+              Project actions
+              <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
+            </lw-button>
+
+            <lw-menu id="project-actions-menu" label="Project actions" popover>
+              <span slot="menu-title">Project actions</span>
+              <lw-menu-item>
+                <lw-icon slot="leading" name="circle-plus"></lw-icon>
+                <lw-button lw-menu-action slot="action">Create project</lw-button>
+                <span slot="supporting-text">Ctrl+N</span>
+                <lw-icon slot="trailing" name="arrow-right"></lw-icon>
+              </lw-menu-item>
+              <lw-menu-item>
+                <lw-icon slot="leading" name="copy"></lw-icon>
+                <lw-button lw-menu-action slot="action">Duplicate</lw-button>
+                <span slot="supporting-text">Ctrl+D</span>
+                <lw-icon slot="trailing" name="ellipsis"></lw-icon>
+              </lw-menu-item>
+            </lw-menu>
+          </article>
+
+          <article class="menu-demo-card">
+            <h3>Action-triggered submenu</h3>
+            <p>The parent action becomes the trigger, anchor, ARIA owner, and focus-return target.</p>
+            <lw-button popovertarget="sharing-actions-menu">
+              Sharing actions
+              <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
+            </lw-button>
+
+            <lw-menu id="sharing-actions-menu" label="Sharing actions" popover>
+              <span slot="menu-title">Sharing actions</span>
+              <lw-menu-item>
+                <lw-icon slot="leading" name="share-nodes"></lw-icon>
+                <lw-button
+                  lw-menu-action
+                  slot="action"
+                  popovertarget="share-options-menu"
+                >
+                  Share
+                  <lw-icon slot="trailing-icon" name="chevron-right"></lw-icon>
+                </lw-button>
+                <span slot="supporting-text">Team</span>
+
+                <lw-menu
+                  id="share-options-menu"
+                  label="Share options"
+                  menu-type="submenu"
+                >
+                  <span slot="menu-title">Share options</span>
+                  <lw-menu-item>
+                    <lw-icon slot="leading" name="link"></lw-icon>
+                    <lw-button lw-menu-action slot="action">Copy link</lw-button>
+                  </lw-menu-item>
+                  <lw-menu-item>
+                    <lw-icon slot="leading" name="envelope"></lw-icon>
+                    <lw-button lw-menu-action slot="action">Send by email</lw-button>
+                  </lw-menu-item>
+                </lw-menu>
+              </lw-menu-item>
+              <lw-menu-item>
+                <lw-icon slot="leading" name="user-plus"></lw-icon>
+                <lw-button lw-menu-action slot="action">Invite people</lw-button>
+                <span slot="supporting-text">3 seats</span>
+              </lw-menu-item>
+            </lw-menu>
           </article>
         </div>
       </section>

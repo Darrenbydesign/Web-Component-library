@@ -16,6 +16,10 @@ export class LwLink extends LitElement {
 
   @query('a') private anchorElement?: HTMLAnchorElement;
 
+  get controlElement() {
+    return this.anchorElement ?? null;
+  }
+
   focus(options?: FocusOptions) {
     this.anchorElement?.focus(options);
   }

@@ -93,6 +93,75 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(10rem, max-content));
 }
 
+.site-nav-demo-intro {
+  display: grid;
+  gap: 0.5rem;
+
+  & h3,
+  & p {
+    margin-block: 0;
+  }
+}
+
+.site-nav-showcase {
+  display: grid;
+  gap: 1rem;
+}
+
+.site-nav-example {
+  background: var(--demo-panel);
+  border: 1px solid var(--demo-border);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  overflow: clip;
+  padding: 1rem;
+
+  & h3,
+  & p {
+    margin-block: 0;
+  }
+
+  & input[type="search"] {
+    background: var(--demo-panel);
+    border: 1px solid var(--demo-border);
+    border-radius: 0.5rem;
+    color: var(--demo-text);
+    font: inherit;
+    inline-size: min(12rem, 100%);
+    min-block-size: 2.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  & button {
+    background: var(--demo-panel);
+    border: 1px solid var(--demo-border);
+    border-radius: 0.5rem;
+    color: var(--demo-text);
+    font: inherit;
+    min-block-size: 2.5rem;
+    padding-inline: 0.75rem;
+  }
+}
+
+.site-nav-demo-logo {
+  align-items: center;
+  aspect-ratio: 1;
+  background: #155eef;
+  border-radius: 0.5rem;
+  color: white;
+  display: inline-flex;
+  inline-size: 2.5rem;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.site-nav-compact-frame {
+  inline-size: min(40rem, 100%);
+  min-inline-size: 0;
+}
+
 .side-nav-demo-intro {
   display: grid;
   gap: 1rem;
@@ -160,6 +229,75 @@ section {
   max-inline-size: 100%;
   min-inline-size: 0;
   padding: 0.5rem;
+}
+
+.menu-demo-intro,
+.menu-demo-card {
+  display: grid;
+  gap: 0.75rem;
+
+  & h2,
+  & h3,
+  & p {
+    margin-block: 0;
+  }
+
+  & p {
+    color: var(--demo-muted);
+  }
+}
+
+.menu-demo-intro {
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.menu-anatomy-key {
+  background: color-mix(in srgb, var(--demo-panel) 92%, var(--demo-text) 8%);
+  border: 1px solid var(--demo-border);
+  border-radius: 0.5rem;
+  display: grid;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  grid-template-columns: auto minmax(5rem, 1fr) auto auto;
+  padding: 0.5rem 0.75rem;
+  text-transform: uppercase;
+}
+
+.menu-showcase {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.menu-demo-card {
+  align-content: start;
+  background: color-mix(in srgb, var(--demo-panel) 96%, var(--demo-text) 4%);
+  border: 1px solid var(--demo-border);
+  border-radius: 0.75rem;
+  min-block-size: 12rem;
+  padding: 1rem;
+
+  & h3 {
+    font-size: 1rem;
+  }
+
+  & > lw-button {
+    justify-self: start;
+    margin-block-start: 0.5rem;
+  }
+}
+
+@media (width <= 44rem) {
+  .menu-demo-intro {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .menu-anatomy-key {
+    overflow-x: auto;
+  }
 }
 
 .icon-sample-list {

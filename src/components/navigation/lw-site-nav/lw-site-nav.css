@@ -1,0 +1,249 @@
+:host {
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: block;
+  inline-size: 100%;
+  inset-block-start: var(--lw-comp-site-nav-sticky-offset);
+  position: sticky;
+  z-index: var(--lw-comp-site-nav-sticky-z-index);
+}
+
+:host([position="static"]) {
+  position: static;
+}
+
+nav {
+  align-items: center;
+  background: var(--lw-comp-site-nav-container-background);
+  border-block-end: var(--lw-comp-site-nav-container-border-width) solid
+    var(--lw-comp-site-nav-container-border-color);
+  box-sizing: border-box;
+  color: var(--lw-sys-text-color-default);
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.navigation-bar {
+  align-items: center;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--lw-comp-site-nav-bar-gap);
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  inline-size: 100%;
+  min-block-size: var(--lw-comp-site-nav-bar-min-block-size);
+  min-inline-size: 0;
+  padding: var(--lw-comp-site-nav-bar-padding);
+}
+
+.logo,
+.title,
+.secondary {
+  align-items: center;
+  display: inline-flex;
+  min-inline-size: 0;
+}
+
+.title {
+  font-size: var(--lw-comp-site-nav-title-font-size);
+  font-weight: var(--lw-comp-site-nav-title-font-weight);
+  overflow: hidden;
+}
+
+.secondary {
+  justify-content: end;
+}
+
+::slotted([slot="logo"]),
+::slotted([slot="title"]),
+::slotted([slot="secondary"]) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.navigation-panel {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+.navigation-panel > ul {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lw-comp-site-nav-item-gap);
+  inline-size: 100%;
+  list-style: none;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.navigation-toggle,
+.navigation-close {
+  align-items: center;
+  background: transparent;
+  border: var(--lw-comp-control-container-border-width) solid
+    var(--lw-comp-control-container-border-color);
+  border-radius: var(--lw-comp-control-container-border-radius);
+  color: inherit;
+  cursor: pointer;
+  display: none;
+  font: inherit;
+  inline-size: var(--lw-comp-site-nav-toggle-size);
+  justify-content: center;
+  min-block-size: var(--lw-comp-site-nav-toggle-size);
+  padding: 0;
+}
+
+.navigation-toggle:hover,
+.navigation-close:hover {
+  background: var(--lw-comp-site-nav-item-background-hover);
+}
+
+.navigation-toggle:focus-visible,
+.navigation-close:focus-visible {
+  outline: var(--lw-comp-control-focus-ring);
+  outline-offset: 2px;
+}
+
+.toggle-icon,
+.toggle-icon::before,
+.toggle-icon::after {
+  background: currentColor;
+  block-size: 0.125rem;
+  border-radius: var(--lw-sys-shape-radius-pill);
+  content: "";
+  display: block;
+  inline-size: 1.25rem;
+}
+
+.toggle-icon {
+  position: relative;
+}
+
+.toggle-icon::before,
+.toggle-icon::after {
+  inset-inline-start: 0;
+  position: absolute;
+}
+
+.toggle-icon::before {
+  inset-block-start: -0.375rem;
+}
+
+.toggle-icon::after {
+  inset-block-start: 0.375rem;
+}
+
+:host([variant="basic"]:not([data-compact])) nav {
+  display: flex;
+  gap: var(--lw-comp-site-nav-bar-gap);
+  min-block-size: var(--lw-comp-site-nav-bar-min-block-size);
+  padding-block: var(--lw-sys-spacing-gap-component);
+  padding-inline: var(--lw-comp-site-nav-bar-padding-inline);
+}
+
+:host([variant="basic"]:not([data-compact])) .navigation-bar {
+  display: contents;
+}
+
+:host([variant="basic"]:not([data-compact])) .logo {
+  order: 1;
+}
+
+:host([variant="basic"]:not([data-compact])) .title {
+  order: 2;
+}
+
+:host([variant="basic"]:not([data-compact])) .navigation-panel {
+  flex: 1 1 auto;
+  order: 3;
+}
+
+:host([variant="basic"]:not([data-compact])) .secondary {
+  order: 4;
+}
+
+:host([variant="extended"]:not([data-compact])) .navigation-panel,
+:host([variant="mega"]:not([data-compact])) .navigation-panel {
+  border-block-start: var(--lw-comp-site-nav-row-border-width) solid
+    var(--lw-comp-site-nav-row-border-color);
+  padding: var(--lw-comp-site-nav-row-padding);
+}
+
+:host([data-compact]) .navigation-toggle,
+:host([data-compact]) .navigation-close {
+  display: inline-flex;
+}
+
+:host([data-compact]) .navigation-panel[popover] {
+  background: var(--lw-comp-site-nav-drawer-background);
+  block-size: 100dvb;
+  border: 0;
+  border-inline-end: var(--lw-comp-site-nav-container-border-width) solid
+    var(--lw-comp-site-nav-container-border-color);
+  box-shadow: var(--lw-comp-site-nav-drawer-shadow);
+  inline-size: min(var(--lw-comp-site-nav-drawer-width), calc(100dvi - 3rem));
+  inset: 0 auto 0 0;
+  margin: 0;
+  max-block-size: none;
+  max-inline-size: none;
+  opacity: 0;
+  overflow-y: auto;
+  padding: var(--lw-comp-site-nav-drawer-padding);
+  position: fixed;
+  transform: translateX(-100%);
+  transition:
+    display var(--lw-comp-site-nav-motion-duration) allow-discrete,
+    opacity var(--lw-comp-site-nav-motion-duration),
+    overlay var(--lw-comp-site-nav-motion-duration) allow-discrete,
+    transform var(--lw-comp-site-nav-motion-duration);
+}
+
+:host([data-compact]) .navigation-panel[popover]:popover-open {
+  display: block;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+:host([data-compact]) .navigation-panel[popover]::backdrop {
+  background: var(--lw-comp-site-nav-backdrop-background);
+  opacity: 0;
+  transition:
+    display var(--lw-comp-site-nav-motion-duration) allow-discrete,
+    opacity var(--lw-comp-site-nav-motion-duration),
+    overlay var(--lw-comp-site-nav-motion-duration) allow-discrete;
+}
+
+:host([data-compact]) .navigation-panel[popover]:popover-open::backdrop {
+  opacity: 1;
+}
+
+:host([data-compact]) .navigation-close {
+  margin-block-end: var(--lw-comp-site-nav-drawer-gap);
+  margin-inline-start: auto;
+}
+
+:host([data-compact]) .navigation-panel > ul {
+  align-items: stretch;
+  display: grid;
+  gap: var(--lw-comp-site-nav-drawer-gap);
+}
+
+@starting-style {
+  :host([data-compact]) .navigation-panel[popover]:popover-open {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  :host([data-compact]) .navigation-panel[popover]:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --lw-comp-site-nav-motion-duration: 0ms;
+  }
+}

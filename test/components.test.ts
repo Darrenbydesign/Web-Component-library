@@ -6,6 +6,7 @@ import type { LwCardHeader } from '../src/components/card/lw-card-header/lw-card
 import type { LwCardMedia } from '../src/components/card/lw-card-media/lw-card-media';
 import type { LwButton } from '../src/components/button/lw-button/lw-button';
 import type { LwIcon } from '../src/components/icon/lw-icon/lw-icon';
+import type { LwLink } from '../src/components/link/lw-link/lw-link';
 import type { LwFormControl } from '../src/components/form/lw-form-control/lw-form-control';
 import type { LwFormGroup } from '../src/components/form/lw-form-group/lw-form-group';
 import type { LwCheckbox } from '../src/components/form/lw-checkbox/lw-checkbox';
@@ -15,9 +16,16 @@ import type { LwSlider } from '../src/components/form/lw-slider/lw-slider';
 import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
 import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
-import type { LwSideNav } from '../src/components/navigation/lw-side-nav/lw-side-nav';
-import type { LwSideNavCategory } from '../src/components/navigation/lw-side-nav-category/lw-side-nav-category';
-import type { LwSideNavItem } from '../src/components/navigation/lw-side-nav-item/lw-side-nav-item';
+import type { LwSideNav } from '../src/components/side navigation/lw-side-nav/lw-side-nav';
+import type { LwSideNavCategory } from '../src/components/side navigation/lw-side-nav-category/lw-side-nav-category';
+import type { LwSideNavItem } from '../src/components/side navigation/lw-side-nav-item/lw-side-nav-item';
+import type { LwSideNavList } from '../src/components/side navigation/lw-side-nav-list/lw-side-nav-list';
+import type { LwSiteNav } from '../src/components/navigation/lw-site-nav/lw-site-nav';
+import type { LwSiteNavItem } from '../src/components/navigation/lw-site-nav-item/lw-site-nav-item';
+import type { LwSiteNavMenu } from '../src/components/navigation/lw-site-nav-menu/lw-site-nav-menu';
+import type { LwSiteNavColumn } from '../src/components/navigation/lw-site-nav-column/lw-site-nav-column';
+import type { LwMenu } from '../src/components/menu/lw-menu/lw-menu';
+import type { LwMenuItem } from '../src/components/menu/lw-menu-item/lw-menu-item';
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
@@ -55,6 +63,13 @@ describe('core components', () => {
       'lw-side-nav',
       'lw-side-nav-category',
       'lw-side-nav-item',
+      'lw-side-nav-list',
+      'lw-site-nav',
+      'lw-site-nav-item',
+      'lw-site-nav-menu',
+      'lw-site-nav-column',
+      'lw-menu',
+      'lw-menu-item',
       'lw-tab',
       'lw-tab-item',
       'lw-tab-panel',
@@ -69,6 +84,86 @@ describe('core components', () => {
       'lw-alert',
       'lw-progress'
     ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
+  });
+
+  it('wires a menu trigger to a native anchored popover', async () => {
+    const container = await fixture<HTMLDivElement>(`
+      <div>
+        <lw-button popovertarget="file-actions">File</lw-button>
+        <lw-menu id="file-actions" label="File actions" popover>
+          <span slot="menu-title">File actions</span>
+          <lw-menu-item>New file</lw-menu-item>
+        </lw-menu>
+      </div>
+    `);
+    const menu = container.querySelector<LwMenu>('lw-menu')!;
+    const trigger = container.querySelector<LwButton>('lw-button')!;
+    await menu.updateComplete;
+    await trigger.updateComplete;
+    await nextFrame();
+
+    const triggerControl = trigger.controlElement!;
+
+    expect(menu.getAttribute('role')).toBe('menu');
+    expect(menu.hasAttribute('popover')).toBe(true);
+    expect(menu.querySelector(':scope > lw-menu-item')).toBeTruthy();
+    expect(menu.shadowRoot?.querySelector('slot[name="menu-title"]')).toBeTruthy();
+    expect(triggerControl.getAttribute('aria-haspopup')).toBe('menu');
+    expect(triggerControl.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('supports icon slots, supporting text, and nested menu composition', async () => {
+    const container = await fixture<HTMLDivElement>(`
+      <div>
+        <lw-button popovertarget="actions-menu">Actions</lw-button>
+        <lw-menu id="actions-menu" label="Actions" popover>
+          <lw-menu-item>
+            <lw-icon slot="leading" name="plus"></lw-icon>
+            <lw-button lw-menu-action slot="action">New</lw-button>
+            <span slot="supporting-text">Ctrl+N</span>
+            <lw-icon slot="trailing" name="arrow-right"></lw-icon>
+          </lw-menu-item>
+          <lw-menu-item>
+            <lw-button lw-menu-action slot="action" popovertarget="share-menu">Share</lw-button>
+            <lw-menu id="share-menu" label="Share options" menu-type="submenu">
+              <lw-menu-item>Copy link</lw-menu-item>
+            </lw-menu>
+          </lw-menu-item>
+          <lw-menu-item><a slot="action" href="/docs">Documentation</a></lw-menu-item>
+          <lw-menu-item><lw-link slot="action" href="/settings">Settings</lw-link></lw-menu-item>
+        </lw-menu>
+      </div>
+    `);
+    const menu = container.querySelector<LwMenu>('#actions-menu')!;
+    await menu.updateComplete;
+    await nextFrame();
+
+    const items = Array.from(menu.querySelectorAll<LwMenuItem>(':scope > lw-menu-item'));
+    const submenu = items[1].querySelector<LwMenu>('lw-menu')!;
+    const submenuTrigger = items[1].querySelector<LwButton>('[slot="action"]')!;
+    const richControl = items[0].querySelector<LwButton>('[slot="action"]')!;
+    const nativeLink = items[2].querySelector<HTMLAnchorElement>('[slot="action"]')!;
+    const componentLink = items[3].querySelector<LwLink>('[slot="action"]')!;
+    await richControl.updateComplete;
+    await submenuTrigger.updateComplete;
+    await submenu.updateComplete;
+    await submenuTrigger.updateComplete;
+    await componentLink.updateComplete;
+    await nextFrame();
+
+    expect(items[0].shadowRoot?.querySelector('slot[name="leading"]')).toBeTruthy();
+    expect(items[0].shadowRoot?.querySelector('slot[name="action"]')).toBeTruthy();
+    expect(items[0].shadowRoot?.querySelector('slot[name="supporting-text"]')).toBeTruthy();
+    expect(items[0].shadowRoot?.querySelector('slot[name="trailing"]')).toBeTruthy();
+    expect(items[0].querySelector('[slot="supporting-text"]')?.textContent).toBe('Ctrl+N');
+    expect(richControl.menuAction).toBe(true);
+    expect(nativeLink.getAttribute('role')).toBe('menuitem');
+    expect(componentLink.controlElement?.getAttribute('role')).toBe('menuitem');
+    expect(submenu.menuType).toBe('submenu');
+    expect(submenu.hasAttribute('popover')).toBe(true);
+    expect(submenuTrigger.popoverTarget).toBe('share-menu');
+    expect(submenuTrigger.controlElement?.getAttribute('aria-haspopup')).toBe('menu');
+    expect(submenuTrigger.controlElement?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('forwards button attributes to the native button', async () => {
@@ -280,11 +375,11 @@ describe('core components', () => {
       <lw-side-nav label="Account settings">
         <h2 slot="header">Settings</h2>
         <lw-side-nav-item collapsible>
-          <span slot="label">Account</span>
-          <ul>
+          <button type="button">Account</button>
+          <lw-side-nav-list>
             <lw-side-nav-item><a href="/profile">Profile</a></lw-side-nav-item>
             <lw-side-nav-item><a href="/security" aria-current="page">Security</a></lw-side-nav-item>
-          </ul>
+          </lw-side-nav-list>
         </lw-side-nav-item>
         <lw-side-nav-item><a href="/notifications">Notifications</a></lw-side-nav-item>
       </lw-side-nav>
@@ -292,18 +387,18 @@ describe('core components', () => {
     await sideNav.updateComplete;
     await nextFrame();
 
-    const landmark = sideNav.shadowRoot?.querySelector('nav');
-    const list = sideNav.shadowRoot?.querySelector('ul');
-    const nestedList = sideNav.querySelector('lw-side-nav-item > ul');
+    const nestedList = sideNav.querySelector<LwSideNavList>('lw-side-nav-item > lw-side-nav-list');
     const items = Array.from(sideNav.querySelectorAll<LwSideNavItem>('lw-side-nav-item'));
-    const disclosure = items[0].shadowRoot?.querySelector('button');
+    const disclosure = items[0].querySelector<HTMLButtonElement>('button:not([slot])');
     const currentLink = sideNav.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
 
-    expect(landmark?.getAttribute('aria-label')).toBe('Account settings');
-    expect(list).toBeTruthy();
+    expect(sideNav.getAttribute('role')).toBe('navigation');
+    expect(sideNav.getAttribute('aria-label')).toBe('Account settings');
     expect(nestedList?.getAttribute('role')).toBe('list');
+    expect(nestedList?.getAttribute('slot')).toBe('list');
     expect(items).toHaveLength(4);
-    expect(items.every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
+    expect(items[0].hasAttribute('role')).toBe(false);
+    expect(items.slice(1, 3).every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
     expect(items[0].hasAttribute('data-current-parent')).toBe(true);
     expect(items[0].expanded).toBe(true);
     expect(disclosure?.getAttribute('aria-expanded')).toBe('true');
@@ -324,11 +419,11 @@ describe('core components', () => {
         <lw-side-nav-category>Foundation category</lw-side-nav-category>
         <lw-side-nav-item><a href="/overview">Overview</a></lw-side-nav-item>
         <lw-side-nav-item collapsible expanded>
-          <span slot="label">Tokens</span>
-          <ul>
+          <button type="button">Tokens</button>
+          <lw-side-nav-list>
             <lw-side-nav-item><a href="/tokens/color">Color</a></lw-side-nav-item>
             <lw-side-nav-item><a href="/tokens/spacing">Spacing</a></lw-side-nav-item>
-          </ul>
+          </lw-side-nav-list>
         </lw-side-nav-item>
         <p slot="footer">Version 0.1</p>
       </lw-side-nav>
@@ -336,39 +431,197 @@ describe('core components', () => {
     await sideNav.updateComplete;
     await nextFrame();
 
-    const footer = sideNav.shadowRoot?.querySelector('footer');
+    const footerSlot = sideNav.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="footer"]');
     const category = sideNav.querySelector<LwSideNavCategory>('lw-side-nav-category');
-    const list = sideNav.shadowRoot?.querySelector('ul');
-    const nestedList = sideNav.querySelector('lw-side-nav-item > ul');
+    const nestedList = sideNav.querySelector<LwSideNavList>('lw-side-nav-item > lw-side-nav-list');
 
     expect(sideNav.footerVariant).toBe('sticky');
     expect(sideNav.sublistVariant).toBe('grouped');
-    expect(footer?.hidden).toBe(false);
-    expect(footer?.getAttribute('data-variant')).toBe('sticky');
-    expect(category?.getAttribute('role')).toBe('listitem');
+    expect(footerSlot?.assignedElements()).toHaveLength(1);
+    expect(category?.hasAttribute('role')).toBe(false);
     expect(category?.textContent).toContain('Foundation category');
-    expect(list?.getAttribute('data-sublist-variant')).toBe('grouped');
     expect(nestedList?.getAttribute('role')).toBe('list');
+    expect(nestedList?.getAttribute('slot')).toBe('list');
     expect(sideNav.querySelector('[slot="footer"]')?.textContent).toContain('Version 0.1');
   });
 
   it('supports side-nav item supporting text and action slots', async () => {
     const item = await fixture<LwSideNavItem>(`
-      <lw-side-nav-item supporting-text="Components">
+      <lw-side-nav-item>
         <button slot="leading-action" type="button" aria-label="Favorite tokens">★</button>
         <a href="/tokens">Design tokens</a>
+        <span slot="supporting-text">Components</span>
         <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
       </lw-side-nav-item>
     `);
     await item.updateComplete;
     await nextFrame();
 
-    const supportingText = item.shadowRoot?.querySelector('.supporting-text');
+    const supportingTextSlot = item.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="supporting-text"]');
 
-    expect(item.supportingText).toBe('Components');
     expect(item.querySelector('[slot="leading-action"]')?.getAttribute('aria-label')).toBe('Favorite tokens');
     expect(item.querySelector('[slot="trailing-action"]')?.getAttribute('aria-label')).toBe('More token actions');
-    expect(supportingText?.textContent).toContain('Components');
+    expect(supportingTextSlot?.assignedElements()[0]?.textContent).toBe('Components');
+  });
+
+  it('composes a labelled site navigation from consumer-owned links and disclosures', async () => {
+    const siteNav = await fixture<LwSiteNav>(`
+      <lw-site-nav label="Documentation" variant="extended">
+        <a slot="logo" href="/" aria-label="Documentation home">LW</a>
+        <strong slot="title">Documentation</strong>
+        <label slot="secondary">Search <input type="search"></label>
+        <lw-site-nav-item><a href="/overview" aria-current="page">Overview</a></lw-site-nav-item>
+        <lw-site-nav-item>
+          <span slot="label">Components</span>
+          <lw-site-nav-menu slot="submenu">
+            <lw-site-nav-item><a href="/buttons">Buttons</a></lw-site-nav-item>
+            <lw-site-nav-item><a href="/cards">Cards</a></lw-site-nav-item>
+          </lw-site-nav-menu>
+        </lw-site-nav-item>
+      </lw-site-nav>
+    `);
+    await siteNav.updateComplete;
+    await nextFrame();
+
+    const items = Array.from(siteNav.querySelectorAll<LwSiteNavItem>('lw-site-nav-item'));
+    const menu = siteNav.querySelector<LwSiteNavMenu>('lw-site-nav-menu')!;
+    const disclosure = items[1].shadowRoot?.querySelector('button');
+    const landmark = siteNav.shadowRoot?.querySelector('nav');
+
+    expect(siteNav.variant).toBe('extended');
+    expect(siteNav.position).toBe('sticky');
+    expect(siteNav.open).toBe(false);
+    expect(landmark?.getAttribute('aria-label')).toBe('Documentation');
+    expect(siteNav.shadowRoot?.querySelector('slot[name="logo"]')).toBeTruthy();
+    expect(siteNav.shadowRoot?.querySelector('slot[name="title"]')).toBeTruthy();
+    expect(siteNav.shadowRoot?.querySelector('slot[name="secondary"]')).toBeTruthy();
+    expect(items.every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
+    expect(menu.hasAttribute('popover')).toBe(true);
+    expect(menu.hasAttribute('role')).toBe(false);
+    expect(disclosure?.getAttribute('aria-controls')).toBe(menu.id);
+    expect(disclosure?.getAttribute('aria-expanded')).toBe('false');
+    expect(siteNav.querySelector('a[aria-current="page"]')?.textContent).toBe('Overview');
+  });
+
+  it('uses the same site-nav items in a controllable compact drawer with independent disclosures', async () => {
+    let resizeCallback: ResizeObserverCallback | undefined;
+    class MockResizeObserver {
+      constructor(callback: ResizeObserverCallback) {
+        resizeCallback = callback;
+      }
+      observe(target: Element) {
+        resizeCallback?.(
+          [{ target, contentRect: { width: 640 } } as unknown as ResizeObserverEntry],
+          this as unknown as ResizeObserver
+        );
+      }
+      disconnect() {}
+      unobserve() {}
+    }
+    vi.stubGlobal('ResizeObserver', MockResizeObserver);
+
+    try {
+      const siteNav = await fixture<LwSiteNav>(`
+        <lw-site-nav variant="mega">
+          <span slot="title">Library</span>
+          <lw-site-nav-item>
+            <span slot="label">Products</span>
+            <lw-site-nav-menu slot="submenu">
+              <lw-site-nav-column>
+                <h2 slot="heading">Design</h2>
+                <lw-site-nav-item><a href="/tokens">Tokens</a></lw-site-nav-item>
+              </lw-site-nav-column>
+            </lw-site-nav-menu>
+          </lw-site-nav-item>
+          <lw-site-nav-item>
+            <span slot="label">Resources</span>
+            <lw-site-nav-menu slot="submenu">
+              <lw-site-nav-column>
+                <h2 slot="heading">Learn</h2>
+                <lw-site-nav-item><a href="/guides">Guides</a></lw-site-nav-item>
+              </lw-site-nav-column>
+            </lw-site-nav-menu>
+          </lw-site-nav-item>
+        </lw-site-nav>
+      `);
+      await siteNav.updateComplete;
+      await nextFrame();
+
+      const events: boolean[] = [];
+      siteNav.addEventListener('lw-site-nav-open-change', (event) => {
+        events.push((event as CustomEvent<{ open: boolean }>).detail.open);
+      });
+
+      const topLevelItems = Array.from(
+        siteNav.querySelectorAll<LwSiteNavItem>(':scope > lw-site-nav-item')
+      );
+      const menus = Array.from(siteNav.querySelectorAll<LwSiteNavMenu>('lw-site-nav-menu'));
+
+      expect(siteNav.isCompact).toBe(true);
+      expect(siteNav.hasAttribute('data-compact')).toBe(true);
+      expect(menus.every((menu) => !menu.hasAttribute('popover'))).toBe(true);
+
+      siteNav.show();
+      await siteNav.updateComplete;
+      expect(siteNav.open).toBe(true);
+      expect(events).toEqual([true]);
+
+      topLevelItems[0].shadowRoot?.querySelector('button')?.click();
+      topLevelItems[1].shadowRoot?.querySelector('button')?.click();
+      await Promise.all(topLevelItems.map((item) => item.updateComplete));
+
+      expect(topLevelItems.every((item) => item.expanded)).toBe(true);
+      expect(menus.every((menu) => menu.hasAttribute('expanded'))).toBe(true);
+
+      siteNav.hide();
+      await siteNav.updateComplete;
+      expect(siteNav.open).toBe(false);
+      expect(topLevelItems.every((item) => !item.expanded)).toBe(true);
+      expect(events).toEqual([true, false]);
+
+      resizeCallback?.(
+        [{ target: siteNav, contentRect: { width: 900 } } as unknown as ResizeObserverEntry],
+        {} as ResizeObserver
+      );
+      await siteNav.updateComplete;
+      await nextFrame();
+
+      expect(siteNav.isCompact).toBe(false);
+      expect(menus.every((menu) => menu.hasAttribute('popover'))).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('renders semantic mega-menu columns with vertical lists', async () => {
+    const siteNav = await fixture<LwSiteNav>(`
+      <lw-site-nav variant="mega">
+        <span slot="title">Library</span>
+        <lw-site-nav-item>
+          <span slot="label">Explore</span>
+          <lw-site-nav-menu slot="submenu">
+            <lw-site-nav-column>
+              <h2 slot="heading">Foundations</h2>
+              <lw-site-nav-item><a href="/color">Color</a></lw-site-nav-item>
+              <lw-site-nav-item><a href="/type">Typography</a></lw-site-nav-item>
+            </lw-site-nav-column>
+          </lw-site-nav-menu>
+        </lw-site-nav-item>
+      </lw-site-nav>
+    `);
+    await siteNav.updateComplete;
+    await nextFrame();
+
+    const menu = siteNav.querySelector<LwSiteNavMenu>('lw-site-nav-menu')!;
+    const column = siteNav.querySelector<LwSiteNavColumn>('lw-site-nav-column')!;
+    await menu.updateComplete;
+    await column.updateComplete;
+
+    expect(menu.getAttribute('data-presentation')).toBe('mega');
+    expect(menu.shadowRoot?.querySelector('[part="columns"]')).toBeTruthy();
+    expect(column.shadowRoot?.querySelector('section')).toBeTruthy();
+    expect(column.shadowRoot?.querySelector('ul')?.getAttribute('role')).toBe('list');
+    expect(column.querySelector('[slot="heading"]')?.textContent).toBe('Foundations');
   });
 });
 

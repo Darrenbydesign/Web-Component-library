@@ -1,0 +1,62 @@
+:host {
+  align-items: center;
+  display: grid;
+  gap: var(--lw-menu-item-gap, 0.625rem);
+  grid-template-areas: "leading action supporting trailing";
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  min-inline-size: 0;
+}
+
+:host([data-simple]) {
+  border-radius: var(--lw-menu-item-border-radius, var(--lw-sys-shape-corner-small, 0.5rem));
+  box-sizing: border-box;
+  cursor: pointer;
+  min-block-size: var(--lw-menu-item-min-block-size, 2.75rem);
+  padding: var(--lw-menu-item-padding-block, 0.75rem) var(--lw-menu-item-padding-inline, 0.75rem);
+}
+
+:host([data-simple]:hover) {
+  background: var(--lw-menu-item-background-hover, var(--lw-comp-button-container-background-hover));
+}
+
+:host([data-simple]:focus-visible) {
+  outline: var(--lw-comp-control-focus-ring);
+  outline-offset: -2px;
+}
+
+:host([disabled]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+::slotted([slot="action"]) {
+  grid-area: action;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+slot:not([name]) {
+  grid-area: action;
+  min-inline-size: 0;
+}
+
+slot[name="leading"],
+slot[name="trailing"] {
+  align-items: center;
+  display: inline-flex;
+}
+
+slot[name="leading"] {
+  grid-area: leading;
+}
+
+slot[name="trailing"] {
+  grid-area: trailing;
+}
+
+slot[name="supporting-text"] {
+  color: var(--lw-comp-menu-item-supporting-text-color, var(--lw-sys-color-on-surface-variant, GrayText));
+  font-size: var(--lw-comp-menu-item-supporting-text-font-size, 0.75rem);
+  grid-area: supporting;
+  text-align: end;
+}

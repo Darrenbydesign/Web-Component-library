@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, type PropertyValues } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
@@ -7,6 +7,7 @@ import cssText from './lw-button.css?raw';
 
 export type LwButtonType = 'button' | 'submit' | 'reset';
 export type LwButtonVariant = 'default' | 'primary' | 'ghost';
+export type LwButtonPopoverTargetAction = 'toggle' | 'show' | 'hide';
 
 @customElement('lw-button')
 export class LwButton extends LitElement {
@@ -17,17 +18,100 @@ export class LwButton extends LitElement {
   @property({ reflect: true }) value = '';
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ reflect: true }) variant: LwButtonVariant = 'default';
+  @property({ reflect: true, attribute: 'popovertarget' }) popoverTarget = '';
+  @property({ reflect: true, attribute: 'popovertargetaction' })
+  popoverTargetAction: LwButtonPopoverTargetAction = 'toggle';
+  @property({ type: Boolean, reflect: true, attribute: 'lw-menu-action' }) menuAction = false;
 
   @query('button') private buttonElement?: HTMLButtonElement;
+
+  private popoverElement: HTMLElement | null = null;
+
+  get controlElement() {
+    return this.buttonElement ?? null;
+  }
+
+  disconnectedCallback() {
+    this.unwirePopoverTarget();
+    super.disconnectedCallback();
+  }
+
+  firstUpdated() {
+    this.syncPopoverTarget();
+  }
+
+  updated(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has('popoverTarget')) this.syncPopoverTarget();
+  }
 
   focus(options?: FocusOptions) {
     this.buttonElement?.focus(options);
   }
 
+  private unwirePopoverTarget() {
+    this.popoverElement?.removeEventListener('toggle', this.handlePopoverToggle as EventListener);
+    this.popoverElement = null;
+  }
+
+  private findPopoverTarget() {
+    if (!this.popoverTarget) return null;
+    const root = this.getRootNode();
+    if (!(root instanceof Document || root instanceof ShadowRoot)) return null;
+    return root.getElementById(this.popoverTarget);
+  }
+
+  private syncPopoverTarget = () => {
+    const nextTarget = this.findPopoverTarget();
+    if (nextTarget !== this.popoverElement) {
+      this.unwirePopoverTarget();
+      this.popoverElement = nextTarget;
+      this.popoverElement?.addEventListener('toggle', this.handlePopoverToggle as EventListener);
+    }
+
+    if (!this.buttonElement) return;
+    if (!this.popoverTarget) {
+      this.buttonElement.removeAttribute('aria-controls');
+      this.buttonElement.removeAttribute('aria-expanded');
+      this.buttonElement.removeAttribute('aria-haspopup');
+      return;
+    }
+
+    this.buttonElement.setAttribute('aria-controls', this.popoverTarget);
+    this.buttonElement.setAttribute('aria-haspopup', 'menu');
+    this.buttonElement.setAttribute('aria-expanded', 'false');
+  };
+
+  private handlePopoverToggle = (event: ToggleEvent) => {
+    this.buttonElement?.setAttribute('aria-expanded', String(event.newState === 'open'));
+  };
+
   private handleClick = () => {
+    if (this.disabled) return;
+
+    if (this.popoverTarget) {
+      this.syncPopoverTarget();
+      if (this.popoverElement) {
+        const popoverSource = this.menuAction ? this.closest('lw-menu-item') ?? this : this;
+
+        if (this.popoverTargetAction === 'show') {
+          const showPopover = this.popoverElement.showPopover as unknown as (
+            options: { source: HTMLElement }
+          ) => void;
+          showPopover.call(this.popoverElement, { source: popoverSource });
+        } else if (this.popoverTargetAction === 'hide') {
+          this.popoverElement.hidePopover();
+        } else {
+          const togglePopover = this.popoverElement.togglePopover as unknown as (
+            options: { source: HTMLElement }
+          ) => boolean;
+          togglePopover.call(this.popoverElement, { source: popoverSource });
+        }
+      }
+    }
+
     const form = this.closest('form');
 
-    if (!form || this.disabled) return;
+    if (!form) return;
 
     if (this.type === 'submit') {
       form.requestSubmit();

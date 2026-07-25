@@ -77,18 +77,53 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
-    "./components/navigation/lw-side-nav": {
-      "types": "./dist/components/navigation/lw-side-nav/lw-side-nav.d.ts",
+    "./components/side-navigation/lw-side-nav": {
+      "types": "./dist/components/side navigation/lw-side-nav/lw-side-nav.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
-    "./components/navigation/lw-side-nav-category": {
-      "types": "./dist/components/navigation/lw-side-nav-category/lw-side-nav-category.d.ts",
+    "./components/side-navigation/lw-side-nav-category": {
+      "types": "./dist/components/side navigation/lw-side-nav-category/lw-side-nav-category.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
-    "./components/navigation/lw-side-nav-item": {
-      "types": "./dist/components/navigation/lw-side-nav-item/lw-side-nav-item.d.ts",
+    "./components/side-navigation/lw-side-nav-item": {
+      "types": "./dist/components/side navigation/lw-side-nav-item/lw-side-nav-item.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/side-navigation/lw-side-nav-list": {
+      "types": "./dist/components/side navigation/lw-side-nav-list/lw-side-nav-list.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-site-nav": {
+      "types": "./dist/components/navigation/lw-site-nav/lw-site-nav.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-site-nav-item": {
+      "types": "./dist/components/navigation/lw-site-nav-item/lw-site-nav-item.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-site-nav-menu": {
+      "types": "./dist/components/navigation/lw-site-nav-menu/lw-site-nav-menu.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-site-nav-column": {
+      "types": "./dist/components/navigation/lw-site-nav-column/lw-site-nav-column.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/menu/lw-menu": {
+      "types": "./dist/components/menu/lw-menu/lw-menu.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/menu/lw-menu-item": {
+      "types": "./dist/components/menu/lw-menu-item/lw-menu-item.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },

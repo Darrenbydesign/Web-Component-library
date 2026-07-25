@@ -7,7 +7,8 @@ button {
   color: var(--lw-comp-button-label-color-default);
   cursor: pointer;
   gap: var(--lw-comp-button-content-gap);
-  justify-content: center;
+  inline-size: var(--lw-comp-button-container-inline-size, auto);
+  justify-content: var(--lw-comp-button-content-justify, center);
   padding: 0 var(--lw-comp-button-content-padding-inline);
 
   &:hover:not(:disabled) {
@@ -55,4 +56,37 @@ slot[name="trailing-icon"] {
   &:active:not(:disabled) {
     background: var(--lw-comp-button-ghost-container-background-active);
   }
+}
+
+:host([lw-menu-action]) {
+  display: block;
+  inline-size: 100%;
+}
+
+:host([lw-menu-action]) button {
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--lw-menu-item-border-radius, var(--lw-sys-shape-corner-small, 0.5rem));
+  display: grid;
+  gap: var(--lw-menu-item-gap, 0.625rem);
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  inline-size: 100%;
+  justify-content: stretch;
+  min-block-size: var(--lw-menu-item-min-block-size, 2.75rem);
+  padding-inline: var(--lw-menu-item-padding-inline, 0.75rem);
+  text-align: start;
+
+  &:hover:not(:disabled) {
+    background: var(--lw-menu-item-background-hover, var(--lw-comp-button-container-background-hover));
+  }
+
+  &:active:not(:disabled) {
+    background: var(--lw-menu-item-background-active, var(--lw-comp-button-container-background-active));
+  }
+}
+
+:host([lw-menu-action]) slot:not([name]) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: start;
 }

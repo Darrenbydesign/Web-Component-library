@@ -26,7 +26,7 @@ input {
 
   &:focus-visible {
     outline: var(--lw-comp-control-focus-ring);
-    outline-offset: 4px;
+    outline-offset: calc(var(--lw-comp-control-focus-ring-offset) * 2);
   }
 
   &:active:not(:disabled) {
@@ -36,7 +36,7 @@ input {
 
 :host([disabled]) input {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--lw-comp-control-state-opacity-disabled);
 }
 
 .message {
@@ -46,5 +46,5 @@ input {
 
 :host([invalid]) .message,
 :host([data-invalid]) .message {
-  color: var(--lw-sys-feedback-color-danger);
+  color: var(--lw-sys-feedback-color-danger-text);
 }

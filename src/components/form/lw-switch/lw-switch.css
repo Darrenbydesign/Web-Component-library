@@ -10,19 +10,19 @@ label {
   display: inline-flex;
   gap: var(--lw-sys-spacing-gap-control);
   padding: var(--lw-sys-spacing-gap-compact);
-  transition: background-color var(--lw-sys-motion-duration-feedback) ease;
+  transition: background-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
 }
 
 input {
   &:focus-visible {
     outline: var(--lw-comp-control-focus-ring);
-    outline-offset: 2px;
+    outline-offset: var(--lw-comp-control-focus-ring-offset);
   }
 }
 
 :host([disabled]) label {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--lw-comp-control-state-opacity-disabled);
 }
 
 :host(:not([disabled])) label:active {
@@ -31,16 +31,16 @@ input {
 
 .switch {
   appearance: none;
-  background: var(--lw-sys-border-color-subtle);
-  border: 1px solid var(--lw-sys-border-color-subtle);
+  background: var(--lw-comp-switch-track-background-default);
+  border: var(--lw-sys-border-width-subtle) solid var(--lw-sys-border-color-strong);
   border-radius: var(--lw-sys-shape-radius-pill);
   cursor: pointer;
   height: 1.5rem;
   position: relative;
   transition:
-    background-color var(--lw-sys-motion-duration-feedback) ease,
-    border-color var(--lw-sys-motion-duration-feedback) ease,
-    box-shadow var(--lw-sys-motion-duration-feedback) ease;
+    background-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    border-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    box-shadow var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
   width: 2.75rem;
 }
 
@@ -54,8 +54,8 @@ input {
   position: absolute;
   top: 0.125rem;
   transition:
-    box-shadow var(--lw-sys-motion-duration-feedback) ease,
-    transform var(--lw-sys-motion-duration-feedback) ease;
+    box-shadow var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    transform var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
   width: 1.125rem;
 }
 

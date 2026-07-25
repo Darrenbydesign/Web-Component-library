@@ -8,7 +8,7 @@
 }
 
 :host([data-simple]) {
-  border-radius: var(--lw-menu-item-border-radius, var(--lw-sys-shape-corner-small, 0.5rem));
+  border-radius: var(--lw-menu-item-border-radius, var(--lw-sys-shape-radius-control));
   box-sizing: border-box;
   cursor: pointer;
   min-block-size: var(--lw-menu-item-min-block-size, 2.75rem);
@@ -21,12 +21,12 @@
 
 :host([data-simple]:focus-visible) {
   outline: var(--lw-comp-control-focus-ring);
-  outline-offset: -2px;
+  outline-offset: var(--lw-comp-control-focus-ring-offset-inset);
 }
 
 :host([disabled]) {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: var(--lw-comp-control-state-opacity-disabled);
 }
 
 ::slotted([slot="action"]) {
@@ -55,8 +55,8 @@ slot[name="trailing"] {
 }
 
 slot[name="supporting-text"] {
-  color: var(--lw-comp-menu-item-supporting-text-color, var(--lw-sys-color-on-surface-variant, GrayText));
-  font-size: var(--lw-comp-menu-item-supporting-text-font-size, 0.75rem);
+  color: var(--lw-comp-menu-item-supporting-text-color, var(--lw-sys-text-color-muted));
+  font-size: var(--lw-comp-menu-item-supporting-text-font-size, var(--lw-sys-typography-font-size-caption));
   grid-area: supporting;
   text-align: end;
 }

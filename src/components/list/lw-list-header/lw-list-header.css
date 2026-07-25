@@ -9,9 +9,9 @@ header {
 
 ::slotted([slot="overline"]) {
   color: var(--lw-sys-action-color-primary-default);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-size: var(--lw-sys-typography-font-size-overline);
+  font-weight: var(--lw-sys-typography-font-weight-overline);
+  letter-spacing: var(--lw-sys-typography-letter-spacing-overline);
   text-transform: uppercase;
 }
 
@@ -23,8 +23,8 @@ header {
 ::slotted(h6) {
   color: var(--lw-sys-text-color-default);
   font-size: var(--lw-sys-typography-font-size-body);
-  font-weight: 700;
-  line-height: 1.3;
+  font-weight: var(--lw-ref-font-weight-bold);
+  line-height: var(--lw-sys-typography-line-height-caption);
   margin: 0;
 }
 

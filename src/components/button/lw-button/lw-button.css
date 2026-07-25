@@ -66,7 +66,7 @@ slot[name="trailing-icon"] {
 :host([lw-menu-action]) button {
   background: transparent;
   border-color: transparent;
-  border-radius: var(--lw-menu-item-border-radius, var(--lw-sys-shape-corner-small, 0.5rem));
+  border-radius: var(--lw-menu-item-border-radius, var(--lw-sys-shape-radius-control));
   display: grid;
   gap: var(--lw-menu-item-gap, 0.625rem);
   grid-template-columns: auto minmax(0, 1fr) auto auto;

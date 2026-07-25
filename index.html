@@ -923,27 +923,102 @@
         </div>
       </section>
 
-      <section class="theme-playground">
-        <h2>Custom property theming</h2>
-        <lw-card>
+      <section class="theme-playground" data-custom-theme="default">
+        <div class="theme-playground-header">
+          <div>
+            <h2>Custom property theming</h2>
+            <p>
+              Toggle a scoped visual system without changing component anatomy.
+            </p>
+          </div>
+          <button
+            class="theme-playground-toggle"
+            type="button"
+            data-holo-theme-toggle
+            aria-controls="custom-theme-card"
+            aria-pressed="false"
+          >
+            Use Holo graphic theme
+          </button>
+        </div>
+        <lw-card id="custom-theme-card">
           <lw-card-header>
-            <span slot="overline">heading</span>
-            <h2>Local theme override</h2>
+            <span slot="overline" data-custom-theme-label>Default styling</span>
+            <h3>Signal console</h3>
             <p slot="subtitle">
-              This card uses custom properties to override the header font size
-              and color.
+              One semantic structure, two sharply different visual systems.
             </p>
           </lw-card-header>
           <p>
-            This section changes component tokens on a container. Components
-            keep the same structure, but the render layer adapts.
+            The Holo graphic state scopes luminous surfaces, spectral accents,
+            and interface glow to this card. Resetting removes every override.
           </p>
           <lw-card-footer>
             <div class="demo-row">
-              <lw-button variant="primary">Themed action</lw-button>
-              <lw-switch label="Themed switch" checked></lw-switch>
+              <lw-button variant="primary">Synchronize</lw-button>
+              <lw-switch label="Project telemetry" checked></lw-switch>
             </div>
           </lw-card-footer>
+        </lw-card>
+      </section>
+
+      <section class="token-system-showcase">
+        <div>
+          <h2>Brand and accessibility token scales</h2>
+          <p>
+            Expanded ramps give brands expressive range while semantic pairs
+            preserve readable contrast in light and dark contexts.
+          </p>
+        </div>
+        <lw-card class="token-scale-card">
+          <div class="token-scale-content">
+            <div>
+              <h3>Brand ramp</h3>
+              <p>
+                Reference steps support subtle surfaces, saturated actions,
+                strong focus, and deep brand moments.
+              </p>
+              <ul class="token-swatch-grid" aria-label="Brand color reference scale">
+                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-50)">50</li>
+                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-100)">100</li>
+                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-200)">200</li>
+                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-300)">300</li>
+                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-400)">400</li>
+                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-500)">500</li>
+                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-600)">600</li>
+                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-700)">700</li>
+                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-800)">800</li>
+                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-900)">900</li>
+                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-950)">950</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>Semantic feedback pairs</h3>
+              <p>
+                Text, border, and surface roles adapt together instead of
+                relying on one saturated color for every job.
+              </p>
+              <ul class="token-pair-grid" aria-label="Accessible semantic feedback pairs">
+                <li class="token-pair token-pair-info">
+                  <strong>Info</strong>
+                  <span>Guidance and neutral updates</span>
+                </li>
+                <li class="token-pair token-pair-success">
+                  <strong>Success</strong>
+                  <span>Completed and healthy states</span>
+                </li>
+                <li class="token-pair token-pair-warning">
+                  <strong>Warning</strong>
+                  <span>Review before continuing</span>
+                </li>
+                <li class="token-pair token-pair-danger">
+                  <strong>Danger</strong>
+                  <span>Errors and destructive risk</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </lw-card>
       </section>
     </main>

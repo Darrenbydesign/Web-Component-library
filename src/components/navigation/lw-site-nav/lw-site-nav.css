@@ -104,7 +104,7 @@ nav {
 .navigation-toggle:focus-visible,
 .navigation-close:focus-visible {
   outline: var(--lw-comp-control-focus-ring);
-  outline-offset: 2px;
+  outline-offset: var(--lw-comp-control-focus-ring-offset);
 }
 
 .toggle-icon,
@@ -195,10 +195,10 @@ nav {
   position: fixed;
   transform: translateX(-100%);
   transition:
-    display var(--lw-comp-site-nav-motion-duration) allow-discrete,
-    opacity var(--lw-comp-site-nav-motion-duration),
-    overlay var(--lw-comp-site-nav-motion-duration) allow-discrete,
-    transform var(--lw-comp-site-nav-motion-duration);
+    display var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing) allow-discrete,
+    opacity var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing),
+    overlay var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing) allow-discrete,
+    transform var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing);
 }
 
 :host([data-compact]) .navigation-panel[popover]:popover-open {
@@ -211,9 +211,9 @@ nav {
   background: var(--lw-comp-site-nav-backdrop-background);
   opacity: 0;
   transition:
-    display var(--lw-comp-site-nav-motion-duration) allow-discrete,
-    opacity var(--lw-comp-site-nav-motion-duration),
-    overlay var(--lw-comp-site-nav-motion-duration) allow-discrete;
+    display var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing) allow-discrete,
+    opacity var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing),
+    overlay var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing) allow-discrete;
 }
 
 :host([data-compact]) .navigation-panel[popover]:popover-open::backdrop {

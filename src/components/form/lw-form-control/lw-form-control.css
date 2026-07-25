@@ -17,9 +17,9 @@ input {
   padding: 0 var(--lw-sys-spacing-gap-component);
   width: 100%;
   transition:
-    background-color var(--lw-sys-motion-duration-feedback) ease,
-    border-color var(--lw-sys-motion-duration-feedback) ease,
-    box-shadow var(--lw-sys-motion-duration-feedback) ease;
+    background-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    border-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    box-shadow var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
 
   &:active:not(:disabled) {
     background: var(--lw-comp-input-container-background-active);
@@ -51,5 +51,5 @@ input::placeholder {
 
 :host([invalid]) .message,
 :host([data-invalid]) .message {
-  color: var(--lw-sys-feedback-color-danger);
+  color: var(--lw-sys-feedback-color-danger-text);
 }

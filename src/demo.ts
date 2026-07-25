@@ -4,6 +4,9 @@ import './styles/demo.css';
 const demoShell = document.querySelector<HTMLElement>('.demo-shell');
 const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 const densityToggle = document.querySelector<HTMLButtonElement>('[data-density-toggle]');
+const themePlayground = document.querySelector<HTMLElement>('[data-custom-theme]');
+const holoThemeToggle = document.querySelector<HTMLButtonElement>('[data-holo-theme-toggle]');
+const customThemeLabel = document.querySelector<HTMLElement>('[data-custom-theme-label]');
 const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
 const output = document.querySelector<HTMLOutputElement>('[data-form-output]');
 
@@ -11,18 +14,25 @@ themeToggle?.addEventListener('click', () => {
   const nextTheme = demoShell?.dataset.theme === 'dark' ? 'light' : 'dark';
   demoShell?.setAttribute('data-theme', nextTheme);
   themeToggle.textContent = nextTheme === 'dark' ? 'Use light mode' : 'Use dark mode';
-
-  for (const component of document.querySelectorAll<HTMLElement>(
-    'lw-button,lw-icon,lw-link,lw-card,lw-card-footer,lw-card-group,lw-card-header,lw-card-media,lw-list,lw-list-item,lw-list-media,lw-list-header,lw-list-footer,lw-side-nav,lw-side-nav-category,lw-side-nav-item,lw-side-nav-list,lw-site-nav,lw-site-nav-item,lw-site-nav-menu,lw-site-nav-column,lw-menu,lw-menu-item,lw-tab,lw-tab-item,lw-tab-panel,lw-form-control,lw-form-group,lw-radio,lw-checkbox,lw-switch,lw-slider,lw-tag,lw-tooltip,lw-alert,lw-progress'
-  )) {
-    component.setAttribute('color-scheme', nextTheme);
-  }
 });
 
 densityToggle?.addEventListener('click', () => {
   const compact = demoShell?.dataset.density !== 'compact';
   demoShell?.setAttribute('data-density', compact ? 'compact' : 'comfortable');
   densityToggle.textContent = compact ? 'Use comfortable density' : 'Use compact density';
+});
+
+holoThemeToggle?.addEventListener('click', () => {
+  const useHoloTheme = themePlayground?.dataset.customTheme !== 'holo';
+  themePlayground?.setAttribute('data-custom-theme', useHoloTheme ? 'holo' : 'default');
+  holoThemeToggle.setAttribute('aria-pressed', String(useHoloTheme));
+  holoThemeToggle.textContent = useHoloTheme
+    ? 'Use default styling'
+    : 'Use Holo graphic theme';
+
+  if (customThemeLabel) {
+    customThemeLabel.textContent = useHoloTheme ? 'Holo graphic theme' : 'Default styling';
+  }
 });
 
 form?.addEventListener('submit', (event) => {

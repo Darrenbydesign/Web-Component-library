@@ -11,8 +11,8 @@ label {
   gap: var(--lw-sys-spacing-gap-control);
   padding: var(--lw-sys-spacing-gap-compact);
   transition:
-    background-color var(--lw-sys-motion-duration-feedback) ease,
-    box-shadow var(--lw-sys-motion-duration-feedback) ease;
+    background-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    box-shadow var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
 }
 
 input {
@@ -22,7 +22,7 @@ input {
 
   &:focus-visible {
     outline: var(--lw-comp-control-focus-ring);
-    outline-offset: 2px;
+    outline-offset: var(--lw-comp-control-focus-ring-offset);
   }
 }
 
@@ -37,5 +37,5 @@ input:active {
 
 :host([disabled]) label {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--lw-comp-control-state-opacity-disabled);
 }

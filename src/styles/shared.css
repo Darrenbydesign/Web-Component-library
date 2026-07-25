@@ -19,21 +19,21 @@
   font: inherit;
   min-height: var(--lw-comp-control-container-min-block-size);
   transition:
-    background-color var(--lw-sys-motion-duration-feedback) ease,
-    border-color var(--lw-sys-motion-duration-feedback) ease,
-    box-shadow var(--lw-sys-motion-duration-feedback) ease,
-    color var(--lw-sys-motion-duration-feedback) ease;
+    background-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    border-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    box-shadow var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+    color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
 }
 
 .control:focus-visible {
   outline: var(--lw-comp-control-focus-ring);
-  outline-offset: 2px;
+  outline-offset: var(--lw-comp-control-focus-ring-offset);
 }
 
 .is-disabled,
 .control:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--lw-comp-control-state-opacity-disabled);
 }
 
 .visually-hidden {

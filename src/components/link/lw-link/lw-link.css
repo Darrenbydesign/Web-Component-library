@@ -21,6 +21,6 @@ a {
   &:focus-visible {
     border-radius: var(--lw-ref-radius-025);
     outline: var(--lw-comp-control-focus-ring);
-    outline-offset: 2px;
+    outline-offset: var(--lw-comp-control-focus-ring-offset);
   }
 }

@@ -1,8 +1,8 @@
 :host {
-  background: var(--lw-sys-color-surface, Canvas);
-  border: 1px solid var(--lw-sys-color-outline, ButtonBorder);
-  border-radius: var(--lw-sys-shape-corner-medium, 0.75rem);
-  box-shadow: var(--lw-sys-elevation-level-3, 0 0.75rem 2rem rgb(0 0 0 / 0.18));
+  background: var(--lw-sys-surface-color-overlay);
+  border: var(--lw-sys-border-width-subtle) solid var(--lw-sys-border-color-default);
+  border-radius: var(--lw-sys-shape-radius-container);
+  box-shadow: var(--lw-sys-elevation-shadow-overlay);
   box-sizing: border-box;
   gap: var(--lw-menu-gap, var(--lw-space-1));
   inline-size: max-content;

@@ -41,8 +41,8 @@
     text-align: start;
     text-decoration: none;
     transition:
-      background-color var(--lw-sys-motion-duration-feedback),
-      color var(--lw-sys-motion-duration-feedback);
+      background-color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard),
+      color var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
   }
 
   & ::slotted(button) {
@@ -120,7 +120,7 @@
 
     &:focus-visible {
       outline: var(--lw-comp-control-focus-ring);
-      outline-offset: 2px;
+      outline-offset: var(--lw-comp-control-focus-ring-offset);
     }
   }
 
@@ -139,7 +139,7 @@
   & ::slotted(a:focus-visible),
   & ::slotted(button:focus-visible) {
     outline: var(--lw-comp-control-focus-ring);
-    outline-offset: 2px;
+    outline-offset: var(--lw-comp-control-focus-ring-offset);
   }
 
   & ::slotted(a[aria-current]) {
@@ -156,7 +156,7 @@
     flex: none;
     inline-size: var(--lw-comp-side-nav-disclosure-indicator-size);
     transform: rotate(-45deg);
-    transition: transform var(--lw-sys-motion-duration-feedback);
+    transition: transform var(--lw-sys-motion-duration-feedback) var(--lw-sys-motion-easing-standard);
 
     &[hidden] {
       display: none;

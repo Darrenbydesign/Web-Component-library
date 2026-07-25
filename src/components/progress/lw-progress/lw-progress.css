@@ -10,20 +10,24 @@
   justify-content: space-between;
 }
 progress {
-  accent-color: var(--lw-sys-action-color-primary-default);
-  block-size: 1.5rem;
-  color: var(--lw-sys-action-color-primary-default);
+  accent-color: var(--lw-comp-progress-indicator-color);
+  block-size: var(--lw-comp-progress-track-block-size);
+  color: var(--lw-comp-progress-indicator-color);
   inline-size: 100%;
 }
 
-@supports not (accent-color: auto) {
-  progress::-webkit-progress-bar {
-    background: var(--lw-sys-surface-color-raised);
-    border-radius: var(--lw-sys-shape-radius-pill);
-  }
-  progress::-webkit-progress-value,
-  progress::-moz-progress-bar {
-    background: var(--lw-sys-action-color-primary-default);
-    border-radius: var(--lw-sys-shape-radius-pill);
-  }
+progress::-webkit-progress-bar {
+  background: var(--lw-comp-progress-track-background);
+  border: var(--lw-sys-border-width-subtle) solid var(--lw-comp-progress-track-border-color);
+  border-radius: var(--lw-sys-shape-radius-pill);
+}
+
+progress::-webkit-progress-value {
+  background: var(--lw-comp-progress-indicator-color);
+  border-radius: var(--lw-sys-shape-radius-pill);
+}
+
+progress::-moz-progress-bar {
+  background: var(--lw-comp-progress-indicator-color);
+  border-radius: var(--lw-sys-shape-radius-pill);
 }

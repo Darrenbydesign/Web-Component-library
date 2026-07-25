@@ -24,8 +24,8 @@ button,
   text-align: start;
   text-decoration: none;
   transition:
-    background-color var(--lw-comp-site-nav-motion-duration),
-    color var(--lw-comp-site-nav-motion-duration);
+    background-color var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing),
+    color var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing);
 }
 
 button {
@@ -49,7 +49,7 @@ button:active,
 button:focus-visible,
 ::slotted(a:focus-visible) {
   outline: var(--lw-comp-control-focus-ring);
-  outline-offset: 2px;
+  outline-offset: var(--lw-comp-control-focus-ring-offset);
 }
 
 ::slotted(a[aria-current]) {
@@ -74,7 +74,7 @@ button:focus-visible,
   flex: none;
   inline-size: var(--lw-comp-site-nav-indicator-size);
   transform: rotate(45deg) translateY(-25%);
-  transition: transform var(--lw-comp-site-nav-motion-duration);
+  transition: transform var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing);
 }
 
 :host([expanded]) .indicator {

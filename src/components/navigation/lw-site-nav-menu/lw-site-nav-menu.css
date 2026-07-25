@@ -82,8 +82,8 @@ ul {
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows var(--lw-comp-site-nav-motion-duration),
-    opacity var(--lw-comp-site-nav-motion-duration);
+    grid-template-rows var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing),
+    opacity var(--lw-comp-site-nav-motion-duration) var(--lw-comp-site-nav-motion-easing);
 }
 
 :host([data-compact][expanded]) .reveal {

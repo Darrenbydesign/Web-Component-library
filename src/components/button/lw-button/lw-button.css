@@ -21,6 +21,25 @@ button {
   }
 }
 
+button.control {
+  border-end-end-radius: var(
+    --lw-comp-button-container-border-end-end-radius,
+    var(--lw-comp-control-container-border-radius)
+  );
+  border-end-start-radius: var(
+    --lw-comp-button-container-border-end-start-radius,
+    var(--lw-comp-control-container-border-radius)
+  );
+  border-start-end-radius: var(
+    --lw-comp-button-container-border-start-end-radius,
+    var(--lw-comp-control-container-border-radius)
+  );
+  border-start-start-radius: var(
+    --lw-comp-button-container-border-start-start-radius,
+    var(--lw-comp-control-container-border-radius)
+  );
+}
+
 slot[name="leading-icon"],
 slot[name="trailing-icon"] {
   align-items: center;
@@ -32,6 +51,14 @@ slot[name="trailing-icon"] {
 ::slotted([slot="trailing-icon"]) {
   block-size: 1em;
   inline-size: 1em;
+}
+
+:host([icon-only]) button {
+  inline-size: var(
+    --lw-comp-button-icon-only-container-size,
+    var(--lw-comp-control-container-min-block-size)
+  );
+  padding: 0;
 }
 
 :host([variant="primary"]) button {
@@ -55,6 +82,20 @@ slot[name="trailing-icon"] {
 
   &:active:not(:disabled) {
     background: var(--lw-comp-button-ghost-container-background-active);
+  }
+}
+
+:host([toggle][pressed]) button {
+  background: var(--lw-comp-button-toggle-container-background-pressed);
+  border-color: var(--lw-comp-button-toggle-container-border-color-pressed);
+  color: var(--lw-comp-button-toggle-label-color-pressed);
+
+  &:hover:not(:disabled) {
+    background: var(--lw-comp-button-toggle-container-background-pressed-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--lw-comp-button-toggle-container-background-pressed-active);
   }
 }
 

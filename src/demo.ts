@@ -7,8 +7,6 @@ const densityToggle = document.querySelector<HTMLButtonElement>('[data-density-t
 const themePlayground = document.querySelector<HTMLElement>('[data-custom-theme]');
 const holoThemeToggle = document.querySelector<HTMLButtonElement>('[data-holo-theme-toggle]');
 const customThemeLabel = document.querySelector<HTMLElement>('[data-custom-theme-label]');
-const form = document.querySelector<HTMLFormElement>('[data-demo-form]');
-const output = document.querySelector<HTMLOutputElement>('[data-form-output]');
 
 themeToggle?.addEventListener('click', () => {
   const nextTheme = demoShell?.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -35,11 +33,15 @@ holoThemeToggle?.addEventListener('click', () => {
   }
 });
 
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const values = Object.fromEntries(new FormData(form).entries());
+document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
+  const output = form.querySelector<HTMLOutputElement>('[data-form-output]');
 
-  if (output) {
-    output.value = JSON.stringify(values, null, 2);
-  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(form).entries());
+
+    if (output) {
+      output.value = JSON.stringify(values, null, 2);
+    }
+  });
 });

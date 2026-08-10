@@ -1,4 +1,5 @@
 export * from "./components/alert/lw-alert/lw-alert";
+export * from "./components/button/lw-button-group/lw-button-group";
 export * from "./components/button/lw-button/lw-button";
 export * from "./components/card/lw-card-footer/lw-card-footer";
 export * from "./components/card/lw-card-group/lw-card-group";

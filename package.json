@@ -17,6 +17,11 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
+    "./components/button/lw-button-group": {
+      "types": "./dist/components/button/lw-button-group/lw-button-group.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
     "./components/icon/lw-icon": {
       "types": "./dist/components/icon/lw-icon/lw-icon.d.ts",
       "import": "./dist/lw-components.js",

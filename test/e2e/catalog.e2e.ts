@@ -1,0 +1,95 @@
+import { expect, test } from '@playwright/test';
+
+const categories = [
+  { name: 'Actions', id: 'actions', tags: ['lw-button', 'lw-link', 'lw-menu'] },
+  {
+    name: 'Notification and feedback',
+    id: 'feedback',
+    tags: ['lw-alert', 'lw-tag', 'lw-tooltip', 'lw-progress']
+  },
+  {
+    name: 'Selection',
+    id: 'selection',
+    tags: ['lw-checkbox', 'lw-radio', 'lw-switch', 'lw-slider', 'lw-form-group']
+  },
+  {
+    name: 'Navigation',
+    id: 'navigation',
+    tags: ['lw-site-nav', 'lw-side-nav', 'lw-tab']
+  },
+  { name: 'Containers', id: 'containers', tags: ['lw-button-group', 'lw-card', 'lw-list'] },
+  { name: 'Inputs', id: 'inputs', tags: ['lw-form-control'] },
+  { name: 'Foundations', id: 'foundations', tags: ['lw-icon'] }
+];
+
+test.describe('demo component catalog', () => {
+  test('organizes every component family under an accessible category landmark', async ({ page }) => {
+    await page.goto('/');
+
+    const navigation = page.getByRole('navigation', { name: 'Component categories' });
+    await expect(navigation).toBeVisible();
+
+    await expect(page.getByRole('heading', { level: 2 }).allTextContents()).resolves.toEqual([
+      'Action components',
+      'Notification and feedback components',
+      'Selection components',
+      'Navigation components',
+      'Container components',
+      'Input components',
+      'System foundations'
+    ]);
+
+    for (const category of categories) {
+      const link = navigation.getByRole('link', { name: category.name, exact: true });
+      const section = page.locator(`#${category.id}`);
+
+      await expect(link).toHaveAttribute('href', `#${category.id}`);
+      await expect(section).toBeVisible();
+
+      for (const tag of category.tags) {
+        expect(await section.locator(tag).count(), `${tag} should appear in #${category.id}`)
+          .toBeGreaterThan(0);
+      }
+    }
+
+    await navigation.getByRole('link', { name: 'Foundations', exact: true }).click();
+    await expect(page).toHaveURL(/#foundations$/);
+  });
+
+  test('submits selection and input demonstrations independently', async ({ page }) => {
+    await page.goto('/');
+
+    const selection = page.locator('#selection');
+    await selection.getByRole('radio', { name: 'Compact' }).click();
+    await selection.getByRole('checkbox', { name: 'Receive updates' }).click();
+    await selection.getByRole('button', { name: 'Submit selection form' }).click();
+
+    await expect(selection.locator('[data-form-output]')).toContainText('"density": "compact"');
+    await expect(selection.locator('[data-form-output]')).not.toContainText('"search"');
+
+    const inputs = page.locator('#inputs');
+    await inputs.getByRole('searchbox', { name: 'Search' }).fill('tooltip');
+    await inputs.getByLabel('Password').fill('demo-password');
+    await inputs.getByRole('button', { name: 'Submit input form' }).click();
+
+    await expect(inputs.locator('[data-form-output]')).toContainText('"search": "tooltip"');
+    await expect(inputs.locator('[data-form-output]')).not.toContainText('"density"');
+  });
+
+  test('keeps the category catalog within a narrow viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/');
+
+    const layout = await page.getByRole('navigation', { name: 'Component categories' })
+      .evaluate((navigation) => ({
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+        left: navigation.getBoundingClientRect().left,
+        right: navigation.getBoundingClientRect().right
+      }));
+
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.left).toBeGreaterThanOrEqual(0);
+    expect(layout.right).toBeLessThanOrEqual(layout.viewportWidth);
+  });
+});

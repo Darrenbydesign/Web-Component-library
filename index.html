@@ -19,1007 +19,1210 @@
         </div>
       </header>
 
-      <section>
-        <h2>Action components</h2>
-        <div class="demo-grid demo-grid-compact">
-          <lw-button>
-            <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
-            Default button
-          </lw-button>
-          <lw-button variant="primary">
-            Primary button
-            <lw-icon
-              slot="trailing-icon"
-              name="arrow-right"
-              size="inherit"
-            ></lw-icon>
-          </lw-button>
-          <lw-button variant="ghost">
-            <lw-icon
-              slot="leading-icon"
-              name="download"
-              size="inherit"
-            ></lw-icon>
-            Ghost button
-          </lw-button>
-          <lw-button disabled>Disabled button</lw-button>
-          <lw-link href="https://lit.dev" target="_blank"
-            >Lit documentation</lw-link
-          >
-          <lw-link href="#" download="component-notes.txt"
-            >Download link</lw-link
-          >
-        </div>
-        <div class="state-lab">
-          <button type="button">Native hover/focus reference</button>
-          <lw-button>Hover me</lw-button>
-          <lw-button variant="primary">Focus me</lw-button>
-          <lw-button disabled>Disabled state</lw-button>
-        </div>
-      </section>
-
-      <section>
-        <h2>Icon component</h2>
-        <ul class="icon-sample-list" aria-label="Icon style examples">
-          <li>
-            <lw-icon name="check" size="large"></lw-icon>
-            <span>Solid check</span>
-          </li>
-          <li>
-            <lw-icon
-              name="calendar"
-              icon-style="regular"
-              size="large"
-            ></lw-icon>
-            <span>Regular calendar</span>
-          </li>
-          <li>
-            <lw-icon name="github" icon-style="brands" size="large"></lw-icon>
-            <span>Brands GitHub</span>
-          </li>
-          <li>
-            <lw-icon name="npm" icon-style="brands" size="large"></lw-icon>
-            <span>Brands npm</span>
-          </li>
+      <nav class="demo-category-nav" aria-label="Component categories">
+        <ul>
+          <li><a href="#actions">Actions</a></li>
+          <li><a href="#feedback">Notification and feedback</a></li>
+          <li><a href="#selection">Selection</a></li>
+          <li><a href="#navigation">Navigation</a></li>
+          <li><a href="#containers">Containers</a></li>
+          <li><a href="#inputs">Inputs</a></li>
+          <li><a href="#foundations">Foundations</a></li>
         </ul>
-        <p class="icon-accessibility-sample">
-          <lw-icon
-            name="circle-check"
-            icon-style="regular"
-            label="Complete"
-            size="large"
-          ></lw-icon>
-          <span>Labeled standalone icon</span>
-        </p>
-      </section>
+      </nav>
 
-      <section id="site-navigation">
-        <h2>Site navigation</h2>
-        <div class="site-nav-demo-intro">
-          <h3>One navigation model at every width</h3>
-          <p>
-            Native links remain consumer-owned while disclosure items use Popover on wider
-            containers and inline expansion in the compact drawer.
-          </p>
-        </div>
+      <section class="demo-category" id="actions" aria-labelledby="actions-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="actions-heading">Action components</h2>
+          <p>Controls that initiate commands, follow destinations, or reveal command-oriented choices.</p>
+        </header>
 
-        <div class="site-nav-showcase" aria-label="Site navigation variant examples">
-          <article class="site-nav-example">
-            <h3>Basic</h3>
-            <lw-site-nav label="Basic site navigation example" position="static">
-              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Lumen home">L</a>
-              <strong slot="title">Lumen</strong>
-              <input slot="secondary" type="search" aria-label="Search Lumen">
-              <lw-site-nav-item><a href="#overview">Overview</a></lw-site-nav-item>
-              <lw-site-nav-item>
-                <span slot="label">Products</span>
-                <lw-site-nav-menu slot="submenu">
-                  <lw-site-nav-item><a href="#design-system">Design system</a></lw-site-nav-item>
-                  <lw-site-nav-item><a href="#developer-tools">Developer tools</a></lw-site-nav-item>
-                </lw-site-nav-menu>
-              </lw-site-nav-item>
-              <lw-site-nav-item><a href="#pricing">Pricing</a></lw-site-nav-item>
-            </lw-site-nav>
-          </article>
+        <article class="component-demo" id="buttons-and-links">
+          <h3>Buttons and links</h3>
+          <div class="demo-grid demo-grid-compact">
+            <lw-button>
+              <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
+              Default button
+            </lw-button>
+            <lw-button variant="primary">
+              Primary button
+              <lw-icon
+                slot="trailing-icon"
+                name="arrow-right"
+                size="inherit"
+              ></lw-icon>
+            </lw-button>
+            <lw-button variant="ghost">
+              <lw-icon
+                slot="leading-icon"
+                name="download"
+                size="inherit"
+              ></lw-icon>
+              Ghost button
+            </lw-button>
+            <lw-button disabled>Disabled button</lw-button>
+            <lw-link href="https://lit.dev" target="_blank"
+              >Lit documentation</lw-link
+            >
+            <lw-link href="#" download="component-notes.txt"
+              >Download link</lw-link
+            >
+          </div>
+          <div class="state-lab">
+            <button type="button">Native hover/focus reference</button>
+            <lw-button>Hover me</lw-button>
+            <lw-button variant="primary">Focus me</lw-button>
+            <lw-button disabled>Disabled state</lw-button>
+          </div>
+          <div class="button-capability-grid">
+            <div>
+              <h4>Icon-only actions</h4>
+              <p>
+                The consumer supplies the accessible name as slotted light-DOM content and owns
+                the <code>sr-only</code> utility that visually hides it.
+              </p>
+              <div class="demo-row" aria-label="Icon-only button examples">
+                <lw-button icon-only>
+                  <lw-icon slot="leading-icon" name="search" size="inherit"></lw-icon>
+                  <span class="sr-only">Search components</span>
+                </lw-button>
+                <lw-button icon-only variant="primary">
+                  <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
+                  <span class="sr-only">Create component</span>
+                </lw-button>
+                <lw-button icon-only disabled>
+                  <lw-icon slot="leading-icon" name="trash" size="inherit"></lw-icon>
+                  <span class="sr-only">Delete component</span>
+                </lw-button>
+              </div>
+            </div>
+            <div>
+              <h4>Composable toggle actions</h4>
+              <p>
+                Each button owns its pressed state and exposes it on the host for the
+                button-group container to coordinate without reaching into shadow DOM.
+              </p>
+              <div class="demo-row" role="group" aria-label="Text formatting">
+                <lw-button toggle>
+                  <lw-icon slot="leading-icon" name="bold" size="inherit"></lw-icon>
+                  Bold
+                </lw-button>
+                <lw-button toggle pressed>
+                  <lw-icon slot="leading-icon" name="italic" size="inherit"></lw-icon>
+                  Italic
+                </lw-button>
+                <lw-button icon-only toggle>
+                  <lw-icon slot="leading-icon" name="thumbtack" size="inherit"></lw-icon>
+                  <span class="sr-only">Pin toolbar</span>
+                </lw-button>
+              </div>
+            </div>
+          </div>
+        </article>
 
-          <article class="site-nav-example">
-            <h3>Extended</h3>
-            <lw-site-nav label="Extended site navigation example" variant="extended" position="static">
-              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Northstar home">N</a>
-              <strong slot="title">Northstar</strong>
-              <button slot="secondary" type="button">Sign in</button>
-              <lw-site-nav-item><a href="#platform" aria-current="page">Platform</a></lw-site-nav-item>
-              <lw-site-nav-item>
-                <span slot="label">Solutions</span>
-                <lw-site-nav-menu slot="submenu">
-                  <lw-site-nav-item><a href="#teams">Teams</a></lw-site-nav-item>
-                  <lw-site-nav-item><a href="#enterprise">Enterprise</a></lw-site-nav-item>
-                  <lw-site-nav-item><a href="#education">Education</a></lw-site-nav-item>
-                </lw-site-nav-menu>
-              </lw-site-nav-item>
-              <lw-site-nav-item><a href="#resources">Resources</a></lw-site-nav-item>
-            </lw-site-nav>
-          </article>
+        <article class="component-demo" id="menus">
+          <div class="menu-demo-intro">
+            <div>
+              <h3>Menus</h3>
+              <p>
+                Menu items support concise text or a named action, with independent leading, supporting,
+                and trailing slots plus recursively composed submenus.
+              </p>
+            </div>
+            <div class="menu-anatomy-key" aria-label="Menu item grid anatomy">
+              <span>Leading</span>
+              <span>Action</span>
+              <span>Supporting</span>
+              <span>Trailing</span>
+            </div>
+          </div>
 
-          <article class="site-nav-example">
-            <h3>Mega menu</h3>
-            <lw-site-nav label="Mega site navigation example" variant="mega" position="static">
-              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Atlas home">A</a>
-              <strong slot="title">Atlas</strong>
-              <button slot="secondary" type="button">Contact</button>
-              <lw-site-nav-item><a href="#company">Company</a></lw-site-nav-item>
-              <lw-site-nav-item>
-                <span slot="label">Explore</span>
-                <lw-site-nav-menu slot="submenu">
-                  <lw-site-nav-column>
-                    <h4 slot="heading">Foundations</h4>
-                    <lw-site-nav-item><a href="#color">Color</a></lw-site-nav-item>
-                    <lw-site-nav-item><a href="#typography">Typography</a></lw-site-nav-item>
-                    <lw-site-nav-item><a href="#spacing">Spacing</a></lw-site-nav-item>
-                  </lw-site-nav-column>
-                  <lw-site-nav-column>
-                    <h4 slot="heading">Components</h4>
-                    <lw-site-nav-item><a href="#actions">Actions</a></lw-site-nav-item>
-                    <lw-site-nav-item><a href="#navigation">Navigation</a></lw-site-nav-item>
-                    <lw-site-nav-item><a href="#feedback">Feedback</a></lw-site-nav-item>
-                  </lw-site-nav-column>
-                  <lw-site-nav-column>
-                    <h4 slot="heading">Resources</h4>
-                    <lw-site-nav-item><a href="#guides">Guides</a></lw-site-nav-item>
-                    <lw-site-nav-item><a href="#examples">Examples</a></lw-site-nav-item>
-                    <lw-site-nav-item><a href="#releases">Releases</a></lw-site-nav-item>
-                  </lw-site-nav-column>
-                </lw-site-nav-menu>
-              </lw-site-nav-item>
-            </lw-site-nav>
-          </article>
-        </div>
+          <div class="menu-showcase">
+            <article class="menu-demo-card">
+              <h4>Text and native actions</h4>
+              <p>Use plain text for concise commands or slot a native link or button into the action region.</p>
+              <lw-button popovertarget="document-actions-menu">
+                Document actions
+                <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
+              </lw-button>
 
-        <article id="site-nav-compact-preview" class="site-nav-example site-nav-compact-example">
-          <h3>Compact drawer preview</h3>
-          <p>The 40rem host width activates the same navigation items as a left-side drawer.</p>
-          <div class="site-nav-compact-frame">
-            <lw-site-nav label="Compact site navigation example" variant="extended" position="static">
-              <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Beacon home">B</a>
-              <strong slot="title">Beacon</strong>
-              <button slot="secondary" type="button">Account</button>
-              <lw-site-nav-item><a href="#dashboard">Dashboard</a></lw-site-nav-item>
-              <lw-site-nav-item>
-                <span slot="label">Projects</span>
-                <lw-site-nav-menu slot="submenu">
-                  <lw-site-nav-item><a href="#alpha">Alpha</a></lw-site-nav-item>
-                  <lw-site-nav-item><a href="#beta">Beta</a></lw-site-nav-item>
-                </lw-site-nav-menu>
-              </lw-site-nav-item>
-              <lw-site-nav-item><a href="#settings">Settings</a></lw-site-nav-item>
-            </lw-site-nav>
+              <lw-menu id="document-actions-menu" label="Document actions" popover>
+                <span slot="menu-title">Document actions</span>
+                <lw-menu-item>Rename</lw-menu-item>
+                <lw-menu-item>
+                  <lw-icon slot="leading" name="folder-open"></lw-icon>
+                  <a slot="action" href="#open-document">Open document</a>
+                  <span slot="supporting-text">Recent</span>
+                  <lw-icon slot="trailing" name="arrow-right"></lw-icon>
+                </lw-menu-item>
+                <lw-menu-item disabled>Delete unavailable</lw-menu-item>
+              </lw-menu>
+            </article>
+
+            <article class="menu-demo-card">
+              <h4>Four-region anatomy</h4>
+              <p>CSS Grid keeps every optional region aligned while the action retains its own component behavior.</p>
+              <lw-button popovertarget="project-actions-menu" variant="primary">
+                Project actions
+                <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
+              </lw-button>
+
+              <lw-menu id="project-actions-menu" label="Project actions" popover>
+                <span slot="menu-title">Project actions</span>
+                <lw-menu-item>
+                  <lw-icon slot="leading" name="circle-plus"></lw-icon>
+                  <lw-button lw-menu-action slot="action">Create project</lw-button>
+                  <span slot="supporting-text">Ctrl+N</span>
+                  <lw-icon slot="trailing" name="arrow-right"></lw-icon>
+                </lw-menu-item>
+                <lw-menu-item>
+                  <lw-icon slot="leading" name="copy"></lw-icon>
+                  <lw-button lw-menu-action slot="action">Duplicate</lw-button>
+                  <span slot="supporting-text">Ctrl+D</span>
+                  <lw-icon slot="trailing" name="ellipsis"></lw-icon>
+                </lw-menu-item>
+              </lw-menu>
+            </article>
+
+            <article class="menu-demo-card">
+              <h4>Action-triggered submenu</h4>
+              <p>The parent action becomes the trigger, anchor, ARIA owner, and focus-return target.</p>
+              <lw-button popovertarget="sharing-actions-menu">
+                Sharing actions
+                <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
+              </lw-button>
+
+              <lw-menu id="sharing-actions-menu" label="Sharing actions" popover>
+                <span slot="menu-title">Sharing actions</span>
+                <lw-menu-item>
+                  <lw-icon slot="leading" name="share-nodes"></lw-icon>
+                  <lw-button
+                    lw-menu-action
+                    slot="action"
+                    popovertarget="share-options-menu"
+                  >
+                    Share
+                    <lw-icon slot="trailing-icon" name="chevron-right"></lw-icon>
+                  </lw-button>
+                  <span slot="supporting-text">Team</span>
+
+                  <lw-menu
+                    id="share-options-menu"
+                    label="Share options"
+                    menu-type="submenu"
+                  >
+                    <span slot="menu-title">Share options</span>
+                    <lw-menu-item>
+                      <lw-icon slot="leading" name="link"></lw-icon>
+                      <lw-button lw-menu-action slot="action">Copy link</lw-button>
+                    </lw-menu-item>
+                    <lw-menu-item>
+                      <lw-icon slot="leading" name="envelope"></lw-icon>
+                      <lw-button lw-menu-action slot="action">Send by email</lw-button>
+                    </lw-menu-item>
+                  </lw-menu>
+                </lw-menu-item>
+                <lw-menu-item>
+                  <lw-icon slot="leading" name="user-plus"></lw-icon>
+                  <lw-button lw-menu-action slot="action">Invite people</lw-button>
+                  <span slot="supporting-text">3 seats</span>
+                </lw-menu-item>
+              </lw-menu>
+            </article>
           </div>
         </article>
       </section>
 
-      <section>
-        <h2>Side navigation</h2>
-        <div class="side-nav-demo-intro">
-          <h3>Native, composable navigation</h3>
+      <section class="demo-category" id="feedback" aria-labelledby="feedback-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="feedback-heading">Notification and feedback components</h2>
+          <p>Status, guidance, urgency, and progress communicated without changing the underlying task.</p>
+        </header>
+
+        <article class="component-demo feedback-showcase" id="feedback-showcase">
+          <h3>Feedback states and messaging</h3>
+
+          <div class="feedback-example">
+            <div>
+              <h4>Tags</h4>
+              <p>Static notification tags and native-button actionable tags across semantic states.</p>
+            </div>
+            <div class="demo-row">
+              <lw-tag>New</lw-tag>
+              <lw-tag state="info">Beta</lw-tag>
+              <lw-tag state="success">Product ready</lw-tag>
+              <lw-tag state="warning">Review</lw-tag>
+              <lw-tag state="error">Blocked</lw-tag>
+            </div>
+            <div class="demo-row">
+              <lw-tag actionable>All products</lw-tag>
+              <lw-tag actionable state="info">In preview</lw-tag>
+              <lw-tag actionable state="success">Approved</lw-tag>
+              <lw-tag actionable state="warning">Needs review</lw-tag>
+              <lw-tag actionable state="error">Has errors</lw-tag>
+              <lw-tag actionable disabled>Unavailable</lw-tag>
+            </div>
+          </div>
+
+          <div class="feedback-example">
+            <div>
+              <h4>Tooltips</h4>
+              <p>Logical placement follows writing direction and flips when space is constrained.</p>
+            </div>
+            <div class="tooltip-showcase">
+              <lw-tooltip content="Shown before the trigger in the block direction." placement="block-start">
+                <button slot="tooltip-trigger" type="button">Block start</button>
+              </lw-tooltip>
+              <lw-tooltip content="Shown after the trigger in the block direction." placement="block-end">
+                <button slot="tooltip-trigger" type="button">Block end</button>
+              </lw-tooltip>
+              <lw-tooltip content="Shown before the trigger in the inline direction." placement="inline-start">
+                <button slot="tooltip-trigger" type="button">Inline start</button>
+              </lw-tooltip>
+              <lw-tooltip content="Shown after the trigger in the inline direction." placement="inline-end">
+                <button slot="tooltip-trigger" type="button">Inline end</button>
+              </lw-tooltip>
+            </div>
+          </div>
+
+          <div class="feedback-example">
+            <div>
+              <h4>Alerts</h4>
+              <p>Anchored popovers with semantic urgency, optional headers, actions, and dismissal.</p>
+            </div>
+            <div class="alert-showcase">
+              <lw-alert placement="block-end">
+                <button slot="alert-trigger" type="button">Generic alert</button>
+                A neutral update without a heading or follow-up action.
+              </lw-alert>
+              <lw-alert state="info" placement="block-start" dismissible>
+                <button slot="alert-trigger" type="button">Info alert</button>
+                <strong slot="header">A new version is available</strong>
+                Review the release notes before updating.
+                <lw-button slot="actions" variant="primary">Review release</lw-button>
+              </lw-alert>
+              <lw-alert state="success" placement="inline-end" dismissible>
+                <button slot="alert-trigger" type="button">Success alert</button>
+                <strong slot="header">Changes published</strong>
+                The updated component documentation is now live.
+              </lw-alert>
+              <lw-alert state="warning" placement="inline-start" dismissible>
+                <button slot="alert-trigger" type="button">Warning alert</button>
+                <strong slot="header">Review required</strong>
+                Confirm the token changes before continuing.
+                <lw-button slot="actions">Review changes</lw-button>
+              </lw-alert>
+              <lw-alert state="error" placement="block-end" dismissible>
+                <button slot="alert-trigger" type="button">Error alert</button>
+                <strong slot="header">Unable to publish</strong>
+                Correct the validation errors and try again.
+                <lw-button slot="actions" variant="primary">View errors</lw-button>
+                <lw-button slot="actions">Retry</lw-button>
+              </lw-alert>
+            </div>
+          </div>
+
+          <div class="feedback-example">
+            <div>
+              <h4>Progress indicators</h4>
+              <p>Native indeterminate and metered progress with default and custom ranges.</p>
+            </div>
+            <div class="progress-showcase">
+              <lw-progress label="Preparing preview"></lw-progress>
+              <lw-progress mode="metered" value="25" label="Starting upload"></lw-progress>
+              <lw-progress mode="metered" value="68" label="Upload progress"></lw-progress>
+              <lw-progress mode="metered" value="8" max="10">
+                <span slot="label">Completed steps</span>
+              </lw-progress>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="demo-category" id="selection" aria-labelledby="selection-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="selection-heading">Selection components</h2>
+          <p>Controls for choosing, toggling, or adjusting values within native form submission.</p>
+        </header>
+
+        <article class="component-demo" id="selection-controls">
+          <h3>Grouped selection controls</h3>
           <p>
-            Consumer-owned links and buttons retain native Tab, Enter, URL, and current-page semantics, while
-            <code>lw-side-nav-list</code> preserves nested hierarchy. The variants below show how footer and
-            sub-category content conforms to different container treatments.
+            Native-backed choices retain their form values, labels, disabled states, and
+            vertical or horizontal grouping.
           </p>
-        </div>
+          <form class="demo-form" data-demo-form aria-label="Selection components demo">
+            <h4>Radio group</h4>
+            <lw-form-group
+              label="Density"
+              description="Radio controls share one name and submit the checked value."
+            >
+              <lw-radio label="Compact" name="density" value="compact"></lw-radio>
+              <lw-radio
+                label="Comfortable"
+                name="density"
+                value="comfortable"
+                checked
+              ></lw-radio>
+              <lw-radio
+                label="Spacious"
+                name="density"
+                value="spacious"
+              ></lw-radio>
+            </lw-form-group>
 
-        <div class="side-nav-showcase" aria-label="Side navigation variant examples">
-          <article class="side-nav-variant-card">
-            <h3>Plain footer</h3>
-            <lw-side-nav label="Plain footer example" footer-variant="plain" sublist-variant="indented">
-              <h4 slot="header">Documentation</h4>
-              <lw-side-nav-category>Foundation category</lw-side-nav-category>
-              <lw-side-nav-item><a href="#overview">Overview</a></lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded>
-                <button slot="leading-action" type="button" aria-label="Favorite tokens">☆</button>
-                <button type="button">Tokens</button>
-                <span slot="supporting-text">Components</span>
-                <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
-                <lw-side-nav-list>
-                  <lw-side-nav-item>
-                    <a href="#tokens" aria-current="page">Design tokens</a>
-                    <span slot="supporting-text">Core</span>
-                  </lw-side-nav-item>
-                  <lw-side-nav-item>
-                    <a href="#typography">Typography</a>
-                    <span slot="supporting-text">Type</span>
-                  </lw-side-nav-item>
-                  <lw-side-nav-item>
-                    <a href="#spacing">Spacing scale</a>
-                    <span slot="supporting-text">Layout</span>
-                  </lw-side-nav-item>
-                </lw-side-nav-list>
-              </lw-side-nav-item>
-              <lw-side-nav-item><a href="#changelog">Changelog</a></lw-side-nav-item>
-              <small slot="footer">Plain footer sits quietly in the flow.</small>
-            </lw-side-nav>
-          </article>
+            <h4>Checkboxes, switches, and sliders</h4>
+            <lw-form-group
+              label="Preferences"
+              description="Checkboxes and switches contribute values through ElementInternals."
+            >
+              <lw-checkbox
+                label="Receive updates"
+                name="updates"
+                value="yes"
+                checked
+              ></lw-checkbox>
+              <lw-checkbox
+                label="Include disabled example"
+                name="disabledExample"
+                value="yes"
+                disabled
+              ></lw-checkbox>
+              <lw-switch
+                label="Enable previews"
+                name="previews"
+                checked
+              ></lw-switch>
+              <lw-switch
+                label="Disabled switch"
+                name="disabledSwitch"
+                disabled
+              ></lw-switch>
+              <lw-slider
+                label="Preview intensity"
+                name="previewIntensity"
+                value="60"
+                min="0"
+                max="100"
+                step="5"
+                message="Range input behavior lives in the dedicated slider component."
+              ></lw-slider>
+            </lw-form-group>
 
-          <article class="side-nav-variant-card">
-            <h3>Divided footer</h3>
-            <lw-side-nav label="Divided footer example" footer-variant="divided" sublist-variant="grouped">
-              <h4 slot="header">Components</h4>
-              <lw-side-nav-category>Component category</lw-side-nav-category>
-              <lw-side-nav-item>
-                <a href="#actions">Actions</a>
-                <span slot="supporting-text">Buttons</span>
-              </lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded>
-                <lw-button variant="ghost">Composition</lw-button>
-                <lw-side-nav-list>
-                  <lw-side-nav-item>
-                    <a href="#cards">Cards</a>
-                    <span slot="supporting-text">Layout</span>
-                  </lw-side-nav-item>
-                  <lw-side-nav-item>
-                    <a href="#lists">Lists</a>
-                    <span slot="supporting-text">Rows</span>
-                  </lw-side-nav-item>
-                  <lw-side-nav-item>
-                    <a href="#tabs">Tabs</a>
-                    <span slot="supporting-text">Panels</span>
-                  </lw-side-nav-item>
-                </lw-side-nav-list>
-              </lw-side-nav-item>
-              <lw-side-nav-item><a href="#forms">Forms</a></lw-side-nav-item>
-              <small slot="footer">Divided footer separates support content.</small>
-            </lw-side-nav>
-          </article>
+            <lw-form-group
+              orientation="horizontal"
+              label="Inline escape hatch"
+              description="Horizontal grouping remains available for compact contexts."
+            >
+              <lw-checkbox
+                label="Alpha"
+                name="inlineAlpha"
+                value="yes"
+              ></lw-checkbox>
+              <lw-checkbox
+                label="Beta"
+                name="inlineBeta"
+                value="yes"
+              ></lw-checkbox>
+              <lw-switch
+                label="Preview"
+                name="inlinePreview"
+                value="yes"
+              ></lw-switch>
+            </lw-form-group>
 
-          <article class="side-nav-variant-card side-nav-variant-card-tall">
-            <h3>Sticky footer</h3>
-            <lw-side-nav label="Sticky footer example" footer-variant="sticky" sublist-variant="compact">
-              <h4 slot="header">Workspace</h4>
-              <lw-side-nav-category>Project category</lw-side-nav-category>
-              <lw-side-nav-item>
-                <a href="#dashboard">Dashboard</a>
-                <span slot="supporting-text">Home</span>
-              </lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded>
-                <button type="button">Projects</button>
-                <lw-side-nav-list>
-                  <lw-side-nav-item>
-                    <a href="#alpha">Alpha</a>
-                    <span slot="supporting-text">Active</span>
-                  </lw-side-nav-item>
-                  <lw-side-nav-item>
-                    <a href="#beta">Beta</a>
-                    <span slot="supporting-text">Draft</span>
-                  </lw-side-nav-item>
-                  <lw-side-nav-item>
-                    <a href="#gamma">Gamma</a>
-                    <span slot="supporting-text">Review</span>
-                  </lw-side-nav-item>
-                </lw-side-nav-list>
-              </lw-side-nav-item>
-              <lw-side-nav-item><a href="#settings">Settings</a></lw-side-nav-item>
-              <small slot="footer">Sticky footer stays anchored inside taller containers.</small>
-            </lw-side-nav>
-          </article>
-        </div>
+            <div class="demo-row">
+              <lw-button type="submit" variant="primary">Submit selection form</lw-button>
+              <lw-button type="reset">Reset</lw-button>
+            </div>
+            <output class="form-output" data-form-output aria-live="polite">{}</output>
+          </form>
+        </article>
+      </section>
 
-        <div class="side-nav-subcategory-showcase">
-          <article class="side-nav-variant-card">
-            <h3>Indented sub-categories</h3>
-            <lw-side-nav label="Indented sub-category example" sublist-variant="indented">
-              <lw-side-nav-category>Token category</lw-side-nav-category>
-              <lw-side-nav-item><a href="#system-overview">System overview</a></lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded>
-                <button type="button">Foundations</button>
-                <lw-side-nav-list>
-                  <lw-side-nav-item><a href="#color">Color</a></lw-side-nav-item>
-                  <lw-side-nav-item><a href="#spacing">Spacing</a></lw-side-nav-item>
-                  <lw-side-nav-item><a href="#radius">Radius</a></lw-side-nav-item>
-                </lw-side-nav-list>
-              </lw-side-nav-item>
-            </lw-side-nav>
-          </article>
+      <section class="demo-category" id="navigation" aria-labelledby="navigation-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="navigation-heading">Navigation components</h2>
+          <p>Native links, lists, disclosures, and tabs that orient people and move them through content.</p>
+        </header>
 
-          <article class="side-nav-variant-card">
-            <h3>Compact sub-categories</h3>
-            <lw-side-nav label="Compact sub-category example" sublist-variant="compact">
-              <lw-side-nav-category>Writing category</lw-side-nav-category>
-              <lw-side-nav-item><a href="#guideline-overview">Guideline overview</a></lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded>
-                <button type="button">Guidelines</button>
-                <lw-side-nav-list>
-                  <lw-side-nav-item><a href="#usage">Usage</a></lw-side-nav-item>
-                  <lw-side-nav-item><a href="#patterns">Patterns</a></lw-side-nav-item>
-                  <lw-side-nav-item><a href="#voice">Voice</a></lw-side-nav-item>
-                </lw-side-nav-list>
-              </lw-side-nav-item>
-            </lw-side-nav>
-          </article>
-
-          <article class="side-nav-variant-card">
-            <h3>Grouped sub-categories</h3>
-            <lw-side-nav label="Grouped sub-category example" sublist-variant="grouped">
-              <lw-side-nav-category>Reference category</lw-side-nav-category>
-              <lw-side-nav-item><a href="#resource-home">Resource home</a></lw-side-nav-item>
-              <lw-side-nav-item collapsible expanded>
-                <button type="button">Resources</button>
-                <lw-side-nav-list>
-                  <lw-side-nav-item><a href="#storybook">Storybook</a></lw-side-nav-item>
-                  <lw-side-nav-item><a href="#releases">Releases</a></lw-side-nav-item>
-                  <lw-side-nav-item><a href="#migration">Migration notes</a></lw-side-nav-item>
-                </lw-side-nav-list>
-              </lw-side-nav-item>
-            </lw-side-nav>
-          </article>
-        </div>
-
-        <div class="side-nav-narrow-demo">
-          <article class="side-nav-variant-card">
-            <h3>Narrow container stress test</h3>
+        <article id="site-navigation" class="component-demo">
+          <h3>Site navigation</h3>
+          <div class="site-nav-demo-intro">
+            <h4>One navigation model at every width</h4>
             <p>
-              Long labels and footer content should behave like water in the glass: wrapping and conforming instead of forcing the container wider.
+              Native links remain consumer-owned while disclosure items use Popover on wider
+              containers and inline expansion in the compact drawer.
             </p>
-            <div class="side-nav-narrow-frame">
-              <lw-side-nav label="Narrow navigation example" footer-variant="sticky" sublist-variant="grouped">
-                <h4 slot="header">Very long documentation title</h4>
+          </div>
+
+          <div class="site-nav-showcase" aria-label="Site navigation variant examples">
+            <article class="site-nav-example">
+              <h4>Basic</h4>
+              <lw-site-nav label="Basic site navigation example" position="static">
+                <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Lumen home">L</a>
+                <strong slot="title">Lumen</strong>
+                <input slot="secondary" type="search" aria-label="Search Lumen">
+                <lw-site-nav-item><a href="#overview">Overview</a></lw-site-nav-item>
+                <lw-site-nav-item>
+                  <span slot="label">Products</span>
+                  <lw-site-nav-menu slot="submenu">
+                    <lw-site-nav-item><a href="#design-system">Design system</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#developer-tools">Developer tools</a></lw-site-nav-item>
+                  </lw-site-nav-menu>
+                </lw-site-nav-item>
+                <lw-site-nav-item><a href="#pricing">Pricing</a></lw-site-nav-item>
+              </lw-site-nav>
+            </article>
+
+            <article class="site-nav-example">
+              <h4>Extended</h4>
+              <lw-site-nav label="Extended site navigation example" variant="extended" position="static">
+                <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Northstar home">N</a>
+                <strong slot="title">Northstar</strong>
+                <button slot="secondary" type="button">Sign in</button>
+                <lw-site-nav-item><a href="#platform" aria-current="page">Platform</a></lw-site-nav-item>
+                <lw-site-nav-item>
+                  <span slot="label">Solutions</span>
+                  <lw-site-nav-menu slot="submenu">
+                    <lw-site-nav-item><a href="#teams">Teams</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#enterprise">Enterprise</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#education">Education</a></lw-site-nav-item>
+                  </lw-site-nav-menu>
+                </lw-site-nav-item>
+                <lw-site-nav-item><a href="#resources">Resources</a></lw-site-nav-item>
+              </lw-site-nav>
+            </article>
+
+            <article class="site-nav-example">
+              <h4>Mega menu</h4>
+              <lw-site-nav label="Mega site navigation example" variant="mega" position="static">
+                <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Atlas home">A</a>
+                <strong slot="title">Atlas</strong>
+                <button slot="secondary" type="button">Contact</button>
+                <lw-site-nav-item><a href="#company">Company</a></lw-site-nav-item>
+                <lw-site-nav-item>
+                  <span slot="label">Explore</span>
+                  <lw-site-nav-menu slot="submenu">
+                    <lw-site-nav-column>
+                      <h4 slot="heading">Foundations</h4>
+                      <lw-site-nav-item><a href="#color">Color</a></lw-site-nav-item>
+                      <lw-site-nav-item><a href="#typography">Typography</a></lw-site-nav-item>
+                      <lw-site-nav-item><a href="#spacing">Spacing</a></lw-site-nav-item>
+                    </lw-site-nav-column>
+                    <lw-site-nav-column>
+                      <h4 slot="heading">Components</h4>
+                      <lw-site-nav-item><a href="#actions">Actions</a></lw-site-nav-item>
+                      <lw-site-nav-item><a href="#navigation">Navigation</a></lw-site-nav-item>
+                      <lw-site-nav-item><a href="#feedback">Feedback</a></lw-site-nav-item>
+                    </lw-site-nav-column>
+                    <lw-site-nav-column>
+                      <h4 slot="heading">Resources</h4>
+                      <lw-site-nav-item><a href="#guides">Guides</a></lw-site-nav-item>
+                      <lw-site-nav-item><a href="#examples">Examples</a></lw-site-nav-item>
+                      <lw-site-nav-item><a href="#releases">Releases</a></lw-site-nav-item>
+                    </lw-site-nav-column>
+                  </lw-site-nav-menu>
+                </lw-site-nav-item>
+              </lw-site-nav>
+            </article>
+          </div>
+
+          <article id="site-nav-compact-preview" class="site-nav-example site-nav-compact-example">
+            <h4>Compact drawer preview</h4>
+            <p>The 40rem host width activates the same navigation items as a left-side drawer.</p>
+            <div class="site-nav-compact-frame">
+              <lw-site-nav label="Compact site navigation example" variant="extended" position="static">
+                <a class="site-nav-demo-logo" slot="logo" href="#site-navigation" aria-label="Beacon home">B</a>
+                <strong slot="title">Beacon</strong>
+                <button slot="secondary" type="button">Account</button>
+                <lw-site-nav-item><a href="#dashboard">Dashboard</a></lw-site-nav-item>
+                <lw-site-nav-item>
+                  <span slot="label">Projects</span>
+                  <lw-site-nav-menu slot="submenu">
+                    <lw-site-nav-item><a href="#alpha">Alpha</a></lw-site-nav-item>
+                    <lw-site-nav-item><a href="#beta">Beta</a></lw-site-nav-item>
+                  </lw-site-nav-menu>
+                </lw-site-nav-item>
+                <lw-site-nav-item><a href="#settings">Settings</a></lw-site-nav-item>
+              </lw-site-nav>
+            </div>
+          </article>
+        </article>
+
+        <article class="component-demo" id="side-navigation">
+          <h3>Side navigation</h3>
+          <div class="side-nav-demo-intro">
+            <h4>Native, composable navigation</h4>
+            <p>
+              Consumer-owned links and buttons retain native Tab, Enter, URL, and current-page semantics, while
+              <code>lw-side-nav-list</code> preserves nested hierarchy. The variants below show how footer and
+              sub-category content conforms to different container treatments.
+            </p>
+          </div>
+
+          <div class="side-nav-showcase" aria-label="Side navigation variant examples">
+            <article class="side-nav-variant-card">
+              <h4>Plain footer</h4>
+              <lw-side-nav label="Plain footer example" footer-variant="plain" sublist-variant="indented">
+                <h4 slot="header">Documentation</h4>
                 <lw-side-nav-category>Foundation category</lw-side-nav-category>
+                <lw-side-nav-item><a href="#overview">Overview</a></lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded>
+                  <button slot="leading-action" type="button" aria-label="Favorite tokens">☆</button>
+                  <button type="button">Tokens</button>
+                  <span slot="supporting-text">Components</span>
+                  <button slot="trailing-action" type="button" aria-label="More token actions">⋯</button>
+                  <lw-side-nav-list>
+                    <lw-side-nav-item>
+                      <a href="#tokens" aria-current="page">Design tokens</a>
+                      <span slot="supporting-text">Core</span>
+                    </lw-side-nav-item>
+                    <lw-side-nav-item>
+                      <a href="#typography">Typography</a>
+                      <span slot="supporting-text">Type</span>
+                    </lw-side-nav-item>
+                    <lw-side-nav-item>
+                      <a href="#spacing">Spacing scale</a>
+                      <span slot="supporting-text">Layout</span>
+                    </lw-side-nav-item>
+                  </lw-side-nav-list>
+                </lw-side-nav-item>
+                <lw-side-nav-item><a href="#changelog">Changelog</a></lw-side-nav-item>
+                <small slot="footer">Plain footer sits quietly in the flow.</small>
+              </lw-side-nav>
+            </article>
+
+            <article class="side-nav-variant-card">
+              <h4>Divided footer</h4>
+              <lw-side-nav label="Divided footer example" footer-variant="divided" sublist-variant="grouped">
+                <h4 slot="header">Components</h4>
+                <lw-side-nav-category>Component category</lw-side-nav-category>
                 <lw-side-nav-item>
-                  <a href="#narrow-overview">Overview</a>
+                  <a href="#actions">Actions</a>
+                  <span slot="supporting-text">Buttons</span>
+                </lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded>
+                  <lw-button variant="ghost">Composition</lw-button>
+                  <lw-side-nav-list>
+                    <lw-side-nav-item>
+                      <a href="#cards">Cards</a>
+                      <span slot="supporting-text">Layout</span>
+                    </lw-side-nav-item>
+                    <lw-side-nav-item>
+                      <a href="#lists">Lists</a>
+                      <span slot="supporting-text">Rows</span>
+                    </lw-side-nav-item>
+                    <lw-side-nav-item>
+                      <a href="#tabs">Tabs</a>
+                      <span slot="supporting-text">Panels</span>
+                    </lw-side-nav-item>
+                  </lw-side-nav-list>
+                </lw-side-nav-item>
+                <lw-side-nav-item><a href="#forms">Forms</a></lw-side-nav-item>
+                <small slot="footer">Divided footer separates support content.</small>
+              </lw-side-nav>
+            </article>
+
+            <article class="side-nav-variant-card side-nav-variant-card-tall">
+              <h4>Sticky footer</h4>
+              <lw-side-nav label="Sticky footer example" footer-variant="sticky" sublist-variant="compact">
+                <h4 slot="header">Workspace</h4>
+                <lw-side-nav-category>Project category</lw-side-nav-category>
+                <lw-side-nav-item>
+                  <a href="#dashboard">Dashboard</a>
                   <span slot="supporting-text">Home</span>
                 </lw-side-nav-item>
                 <lw-side-nav-item collapsible expanded>
-                  <button type="button">Tokens with a long label</button>
-                  <span slot="supporting-text">Components</span>
+                  <button type="button">Projects</button>
                   <lw-side-nav-list>
                     <lw-side-nav-item>
-                      <a href="#long-token">Design-token-subcategory-with-a-very-long-name</a>
-                      <span slot="supporting-text">Core</span>
+                      <a href="#alpha">Alpha</a>
+                      <span slot="supporting-text">Active</span>
                     </lw-side-nav-item>
-                    <lw-side-nav-item><a href="#short-child">Short child</a></lw-side-nav-item>
+                    <lw-side-nav-item>
+                      <a href="#beta">Beta</a>
+                      <span slot="supporting-text">Draft</span>
+                    </lw-side-nav-item>
+                    <lw-side-nav-item>
+                      <a href="#gamma">Gamma</a>
+                      <span slot="supporting-text">Review</span>
+                    </lw-side-nav-item>
                   </lw-side-nav-list>
                 </lw-side-nav-item>
-                <small slot="footer">Footer-status-content-with-a-long-name</small>
+                <lw-side-nav-item><a href="#settings">Settings</a></lw-side-nav-item>
+                <small slot="footer">Sticky footer stays anchored inside taller containers.</small>
               </lw-side-nav>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section>
-        <div class="menu-demo-intro">
-          <div>
-            <h2>Menus</h2>
-            <p>
-              Menu items support concise text or a named action, with independent leading, supporting,
-              and trailing slots plus recursively composed submenus.
-            </p>
+            </article>
           </div>
-          <div class="menu-anatomy-key" aria-label="Menu item grid anatomy">
-            <span>Leading</span>
-            <span>Action</span>
-            <span>Supporting</span>
-            <span>Trailing</span>
+
+          <div class="side-nav-subcategory-showcase">
+            <article class="side-nav-variant-card">
+              <h4>Indented sub-categories</h4>
+              <lw-side-nav label="Indented sub-category example" sublist-variant="indented">
+                <lw-side-nav-category>Token category</lw-side-nav-category>
+                <lw-side-nav-item><a href="#system-overview">System overview</a></lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded>
+                  <button type="button">Foundations</button>
+                  <lw-side-nav-list>
+                    <lw-side-nav-item><a href="#color">Color</a></lw-side-nav-item>
+                    <lw-side-nav-item><a href="#spacing">Spacing</a></lw-side-nav-item>
+                    <lw-side-nav-item><a href="#radius">Radius</a></lw-side-nav-item>
+                  </lw-side-nav-list>
+                </lw-side-nav-item>
+              </lw-side-nav>
+            </article>
+
+            <article class="side-nav-variant-card">
+              <h4>Compact sub-categories</h4>
+              <lw-side-nav label="Compact sub-category example" sublist-variant="compact">
+                <lw-side-nav-category>Writing category</lw-side-nav-category>
+                <lw-side-nav-item><a href="#guideline-overview">Guideline overview</a></lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded>
+                  <button type="button">Guidelines</button>
+                  <lw-side-nav-list>
+                    <lw-side-nav-item><a href="#usage">Usage</a></lw-side-nav-item>
+                    <lw-side-nav-item><a href="#patterns">Patterns</a></lw-side-nav-item>
+                    <lw-side-nav-item><a href="#voice">Voice</a></lw-side-nav-item>
+                  </lw-side-nav-list>
+                </lw-side-nav-item>
+              </lw-side-nav>
+            </article>
+
+            <article class="side-nav-variant-card">
+              <h4>Grouped sub-categories</h4>
+              <lw-side-nav label="Grouped sub-category example" sublist-variant="grouped">
+                <lw-side-nav-category>Reference category</lw-side-nav-category>
+                <lw-side-nav-item><a href="#resource-home">Resource home</a></lw-side-nav-item>
+                <lw-side-nav-item collapsible expanded>
+                  <button type="button">Resources</button>
+                  <lw-side-nav-list>
+                    <lw-side-nav-item><a href="#storybook">Storybook</a></lw-side-nav-item>
+                    <lw-side-nav-item><a href="#releases">Releases</a></lw-side-nav-item>
+                    <lw-side-nav-item><a href="#migration">Migration notes</a></lw-side-nav-item>
+                  </lw-side-nav-list>
+                </lw-side-nav-item>
+              </lw-side-nav>
+            </article>
           </div>
-        </div>
 
-        <div class="menu-showcase">
-          <article class="menu-demo-card">
-            <h3>Text and native actions</h3>
-            <p>Use plain text for concise commands or slot a native link or button into the action region.</p>
-            <lw-button popovertarget="document-actions-menu">
-              Document actions
-              <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
-            </lw-button>
-
-            <lw-menu id="document-actions-menu" label="Document actions" popover>
-              <span slot="menu-title">Document actions</span>
-              <lw-menu-item>Rename</lw-menu-item>
-              <lw-menu-item>
-                <lw-icon slot="leading" name="folder-open"></lw-icon>
-                <a slot="action" href="#open-document">Open document</a>
-                <span slot="supporting-text">Recent</span>
-                <lw-icon slot="trailing" name="arrow-right"></lw-icon>
-              </lw-menu-item>
-              <lw-menu-item disabled>Delete unavailable</lw-menu-item>
-            </lw-menu>
-          </article>
-
-          <article class="menu-demo-card">
-            <h3>Four-region anatomy</h3>
-            <p>CSS Grid keeps every optional region aligned while the action retains its own component behavior.</p>
-            <lw-button popovertarget="project-actions-menu" variant="primary">
-              Project actions
-              <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
-            </lw-button>
-
-            <lw-menu id="project-actions-menu" label="Project actions" popover>
-              <span slot="menu-title">Project actions</span>
-              <lw-menu-item>
-                <lw-icon slot="leading" name="circle-plus"></lw-icon>
-                <lw-button lw-menu-action slot="action">Create project</lw-button>
-                <span slot="supporting-text">Ctrl+N</span>
-                <lw-icon slot="trailing" name="arrow-right"></lw-icon>
-              </lw-menu-item>
-              <lw-menu-item>
-                <lw-icon slot="leading" name="copy"></lw-icon>
-                <lw-button lw-menu-action slot="action">Duplicate</lw-button>
-                <span slot="supporting-text">Ctrl+D</span>
-                <lw-icon slot="trailing" name="ellipsis"></lw-icon>
-              </lw-menu-item>
-            </lw-menu>
-          </article>
-
-          <article class="menu-demo-card">
-            <h3>Action-triggered submenu</h3>
-            <p>The parent action becomes the trigger, anchor, ARIA owner, and focus-return target.</p>
-            <lw-button popovertarget="sharing-actions-menu">
-              Sharing actions
-              <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
-            </lw-button>
-
-            <lw-menu id="sharing-actions-menu" label="Sharing actions" popover>
-              <span slot="menu-title">Sharing actions</span>
-              <lw-menu-item>
-                <lw-icon slot="leading" name="share-nodes"></lw-icon>
-                <lw-button
-                  lw-menu-action
-                  slot="action"
-                  popovertarget="share-options-menu"
-                >
-                  Share
-                  <lw-icon slot="trailing-icon" name="chevron-right"></lw-icon>
-                </lw-button>
-                <span slot="supporting-text">Team</span>
-
-                <lw-menu
-                  id="share-options-menu"
-                  label="Share options"
-                  menu-type="submenu"
-                >
-                  <span slot="menu-title">Share options</span>
-                  <lw-menu-item>
-                    <lw-icon slot="leading" name="link"></lw-icon>
-                    <lw-button lw-menu-action slot="action">Copy link</lw-button>
-                  </lw-menu-item>
-                  <lw-menu-item>
-                    <lw-icon slot="leading" name="envelope"></lw-icon>
-                    <lw-button lw-menu-action slot="action">Send by email</lw-button>
-                  </lw-menu-item>
-                </lw-menu>
-              </lw-menu-item>
-              <lw-menu-item>
-                <lw-icon slot="leading" name="user-plus"></lw-icon>
-                <lw-button lw-menu-action slot="action">Invite people</lw-button>
-                <span slot="supporting-text">3 seats</span>
-              </lw-menu-item>
-            </lw-menu>
-          </article>
-        </div>
-      </section>
-
-      <section>
-        <h2>Card composition</h2>
-        <lw-card-group label="Card composition examples">
-          <lw-card>
-            <lw-card-header>
-              <span slot="overline">composition</span>
-              <h3>Basic card</h3>
-              <p slot="subtitle">Title and body content.</p>
-            </lw-card-header>
-            <p>Cards start with a clear title, body, and optional footer.</p>
-          </lw-card>
-          <lw-card media-position="start">
-            <lw-card-media size="medium" shape="rounded">
-              <img
-                src="https://picsum.photos/id/1025/320/180"
-                alt="Placeholder card media"
-                loading="lazy"
-              />
-            </lw-card-media>
-            <lw-card-header>
-              <span slot="overline">media</span>
-              <h3>Media card</h3>
-              <p slot="subtitle">Native image slotted into card media.</p>
-            </lw-card-header>
-            <p>
-              Media remains slotted so the consuming page owns the visual
-              content.
-            </p>
-            <lw-card-footer>
-              <p>Footer content</p>
-            </lw-card-footer>
-          </lw-card>
-          <lw-card media-position="center">
-            <lw-card-header>
-              <span slot="overline">ordering</span>
-              <h3>Centered media</h3>
-              <p slot="subtitle">
-                Media can move visually without changing DOM order.
+          <div class="side-nav-narrow-demo">
+            <article class="side-nav-variant-card">
+              <h4>Narrow container stress test</h4>
+              <p>
+                Long labels and footer content should behave like water in the glass: wrapping and conforming instead of forcing the container wider.
               </p>
-            </lw-card-header>
-            <lw-card-media size="small" shape="square">
-              <img
-                src="https://picsum.photos/id/1025/320/180"
-                alt="Placeholder card media"
-                loading="lazy"
-              />
-            </lw-card-media>
-            <p>
-              The media renders visually between the header and body while
-              preserving DOM order.
-            </p>
-            <lw-card-footer>
-              <p>Media position: center</p>
-            </lw-card-footer>
-          </lw-card>
-          <lw-card orientation="horizontal" media-position="end">
-            <lw-card-header>
-              <span slot="overline">layout</span>
-              <h3>Horizontal card</h3>
-              <p slot="subtitle">Flexbox layout with container-aware reflow.</p>
-            </lw-card-header>
-            <lw-card-media size="large" shape="square">
-              <img
-                src="https://picsum.photos/id/1040/160/160"
-                alt="Placeholder square media"
-                decoding="async"
-              />
-            </lw-card-media>
-            <p>
-              Horizontal orientation uses flexbox and lets media move visually
-              with order.
-            </p>
-            <lw-card-footer>
-              <p>Media position: end</p>
-            </lw-card-footer>
-          </lw-card>
-          <lw-card class="themed-card">
-            <lw-card-header>
-              <span slot="overline">theme</span>
-              <h3>Themed card</h3>
-              <p slot="subtitle">Component tokens can be overridden locally.</p>
-            </lw-card-header>
-            <p>
-              This card overrides component tokens without fragmenting system
-              intent.
-            </p>
-            <lw-card-footer>
-              <lw-button variant="primary">Review</lw-button>
-            </lw-card-footer>
-          </lw-card>
-        </lw-card-group>
-      </section>
-
-      <section>
-        <h2>Application list</h2>
-        <lw-list>
-          <lw-list-item>
-            <lw-list-media>
-              <span aria-hidden="true">JS</span>
-            </lw-list-media>
-            <lw-list-header>
-              <span slot="overline">Project</span>
-              <h3>JavaScript patterns</h3>
-              <p slot="subtitle">Updated today</p>
-            </lw-list-header>
-            <p>
-              Componentized list anatomy keeps layout control inside the
-              library.
-            </p>
-            <lw-list-footer>
-              <p>3 tasks remaining</p>
-            </lw-list-footer>
-            <lw-switch slot="actions" label="Pinned"></lw-switch>
-          </lw-list-item>
-          <lw-list-item>
-            <lw-list-media>
-              <span aria-hidden="true">✓</span>
-            </lw-list-media>
-            <lw-list-header>
-              <span slot="overline">Design</span>
-              <h3>Token cleanup</h3>
-              <p slot="subtitle">Ready for review</p>
-            </lw-list-header>
-            <lw-list-footer>
-              <p>Owner: Light</p>
-            </lw-list-footer>
-            <lw-button slot="actions" variant="primary">Open</lw-button>
-          </lw-list-item>
-          <lw-list-item>
-            <lw-list-media shape="circle">
-              <span aria-hidden="true">A11Y</span>
-            </lw-list-media>
-            <lw-list-header>
-              <span slot="overline">Principle</span>
-              <h3>Accessibility first</h3>
-              <p slot="subtitle">Labels, focus, and form semantics</p>
-            </lw-list-header>
-            <lw-list-footer>
-              <p>Uses grouped controls and native-backed inputs</p>
-            </lw-list-footer>
-            <lw-checkbox slot="actions" label="Done" checked></lw-checkbox>
-          </lw-list-item>
-        </lw-list>
-      </section>
-
-      <section>
-        <h2>Tabs</h2>
-        <lw-tab>
-          <lw-tab-item panel="overview" selected>Overview</lw-tab-item>
-          <lw-tab-item panel="details">Details</lw-tab-item>
-          <lw-tab-item panel="nested">Nested content</lw-tab-item>
-          <lw-tab-item panel="archived" disabled>Archived</lw-tab-item>
-          <lw-tab-panel name="overview">
-            <h3>Overview</h3>
-            <p>
-              Arrow keys move between tabs, and each tab labels the panel it
-              controls.
-            </p>
-          </lw-tab-panel>
-          <lw-tab-panel name="details">
-            <h3>Details</h3>
-            <lw-list>
-              <lw-list-item>
-                <lw-list-header>
-                  <h3>Tabs can contain components</h3>
-                  <p slot="subtitle">Panels are normal composition space</p>
-                </lw-list-header>
-                <lw-button slot="actions">Action</lw-button>
-              </lw-list-item>
-            </lw-list>
-          </lw-tab-panel>
-          <lw-tab-panel name="nested">
-            <h3>Nested content</h3>
-            <lw-tab>
-              <lw-tab-item panel="child-one" selected>Child one</lw-tab-item>
-              <lw-tab-item panel="child-two">Child two</lw-tab-item>
-              <lw-tab-panel name="child-one"
-                >Nested tabs do not trigger the parent tab state.</lw-tab-panel
-              >
-              <lw-tab-panel name="child-two">Nested panel two.</lw-tab-panel>
-            </lw-tab>
-          </lw-tab-panel>
-          <lw-tab-panel name="archived"
-            >Archived content is unavailable in this demo.</lw-tab-panel
-          >
-        </lw-tab>
-      </section>
-
-      <section>
-        <h2>Form controls and submission</h2>
-        <form class="demo-form" data-demo-form>
-          <div class="demo-grid">
-            <lw-form-control
-              label="Search"
-              name="search"
-              type="search"
-              placeholder="Search components"
-              required
-              message="Enter a component name before submitting."
-            ></lw-form-control>
-            <lw-form-control
-              label="Password"
-              name="password"
-              type="password"
-              required
-              message="Password is required for the demo form."
-            ></lw-form-control>
-            <lw-form-control
-              label="Date"
-              name="date"
-              type="date"
-            ></lw-form-control>
-            <lw-form-control
-              label="Date and time"
-              name="datetime"
-              type="datetime-local"
-            ></lw-form-control>
-            <lw-form-control
-              label="Month"
-              name="month"
-              type="month"
-            ></lw-form-control>
-            <lw-form-control
-              label="Week"
-              name="week"
-              type="week"
-            ></lw-form-control>
-            <lw-form-control
-              label="Release year"
-              name="releaseYear"
-              type="number"
-              min="2020"
-              max="2030"
-              step="1"
-              message="Use a four-digit year from 2020 through 2030."
-            ></lw-form-control>
+              <div class="side-nav-narrow-frame">
+                <lw-side-nav label="Narrow navigation example" footer-variant="sticky" sublist-variant="grouped">
+                  <h4 slot="header">Very long documentation title</h4>
+                  <lw-side-nav-category>Foundation category</lw-side-nav-category>
+                  <lw-side-nav-item>
+                    <a href="#narrow-overview">Overview</a>
+                    <span slot="supporting-text">Home</span>
+                  </lw-side-nav-item>
+                  <lw-side-nav-item collapsible expanded>
+                    <button type="button">Tokens with a long label</button>
+                    <span slot="supporting-text">Components</span>
+                    <lw-side-nav-list>
+                      <lw-side-nav-item>
+                        <a href="#long-token">Design-token-subcategory-with-a-very-long-name</a>
+                        <span slot="supporting-text">Core</span>
+                      </lw-side-nav-item>
+                      <lw-side-nav-item><a href="#short-child">Short child</a></lw-side-nav-item>
+                    </lw-side-nav-list>
+                  </lw-side-nav-item>
+                  <small slot="footer">Footer-status-content-with-a-long-name</small>
+                </lw-side-nav>
+              </div>
+            </article>
           </div>
+        </article>
 
-          <lw-form-group
-            label="Density"
-            description="Radio controls share one name and submit the checked value."
-          >
-            <lw-radio label="Compact" name="density" value="compact"></lw-radio>
-            <lw-radio
-              label="Comfortable"
-              name="density"
-              value="comfortable"
-              checked
-            ></lw-radio>
-            <lw-radio
-              label="Spacious"
-              name="density"
-              value="spacious"
-            ></lw-radio>
-          </lw-form-group>
-
-          <lw-form-group
-            label="Preferences"
-            description="Checkboxes and switches contribute values through ElementInternals."
-          >
-            <lw-checkbox
-              label="Receive updates"
-              name="updates"
-              value="yes"
-              checked
-            ></lw-checkbox>
-            <lw-checkbox
-              label="Include disabled example"
-              name="disabledExample"
-              value="yes"
-              disabled
-            ></lw-checkbox>
-            <lw-switch
-              label="Enable previews"
-              name="previews"
-              checked
-            ></lw-switch>
-            <lw-switch
-              label="Disabled switch"
-              name="disabledSwitch"
-              disabled
-            ></lw-switch>
-            <lw-slider
-              label="Preview intensity"
-              name="previewIntensity"
-              value="60"
-              min="0"
-              max="100"
-              step="5"
-              message="Range input behavior lives in the dedicated slider component."
-            ></lw-slider>
-          </lw-form-group>
-
-          <lw-form-group
-            orientation="horizontal"
-            label="Inline escape hatch"
-            description="Horizontal grouping remains available for compact contexts."
-          >
-            <lw-checkbox
-              label="Alpha"
-              name="inlineAlpha"
-              value="yes"
-            ></lw-checkbox>
-            <lw-checkbox
-              label="Beta"
-              name="inlineBeta"
-              value="yes"
-            ></lw-checkbox>
-            <lw-switch
-              label="Preview"
-              name="inlinePreview"
-              value="yes"
-            ></lw-switch>
-          </lw-form-group>
-
-          <div class="demo-row">
-            <lw-button type="submit" variant="primary"
-              >Submit demo form</lw-button
+        <article class="component-demo" id="tabs">
+          <h3>Tabs</h3>
+          <lw-tab>
+            <lw-tab-item panel="overview" selected>Overview</lw-tab-item>
+            <lw-tab-item panel="details">Details</lw-tab-item>
+            <lw-tab-item panel="nested">Nested content</lw-tab-item>
+            <lw-tab-item panel="archived" disabled>Archived</lw-tab-item>
+            <lw-tab-panel name="overview">
+              <h4>Overview</h4>
+              <p>
+                Arrow keys move between tabs, and each tab labels the panel it
+                controls.
+              </p>
+            </lw-tab-panel>
+            <lw-tab-panel name="details">
+              <h4>Details</h4>
+              <lw-list>
+                <lw-list-item>
+                  <lw-list-header>
+                    <h4>Tabs can contain components</h4>
+                    <p slot="subtitle">Panels are normal composition space</p>
+                  </lw-list-header>
+                  <lw-button slot="actions">Action</lw-button>
+                </lw-list-item>
+              </lw-list>
+            </lw-tab-panel>
+            <lw-tab-panel name="nested">
+              <h4>Nested content</h4>
+              <lw-tab>
+                <lw-tab-item panel="child-one" selected>Child one</lw-tab-item>
+                <lw-tab-item panel="child-two">Child two</lw-tab-item>
+                <lw-tab-panel name="child-one"
+                  >Nested tabs do not trigger the parent tab state.</lw-tab-panel
+                >
+                <lw-tab-panel name="child-two">Nested panel two.</lw-tab-panel>
+              </lw-tab>
+            </lw-tab-panel>
+            <lw-tab-panel name="archived"
+              >Archived content is unavailable in this demo.</lw-tab-panel
             >
-            <lw-button type="reset">Reset</lw-button>
-          </div>
-          <output class="form-output" data-form-output aria-live="polite"
-            >{}</output
-          >
-        </form>
+          </lw-tab>
+        </article>
       </section>
 
-      <section class="feedback-showcase">
-        <h2>Status and feedback</h2>
+      <section class="demo-category" id="containers" aria-labelledby="containers-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="containers-heading">Container components</h2>
+          <p>Composable structures that organize consumer-owned headings, media, content, and actions.</p>
+        </header>
 
-        <div class="feedback-example">
-          <div>
-            <h3>Tags</h3>
-            <p>Static notification tags and native-button actionable tags across semantic states.</p>
-          </div>
-          <div class="demo-row">
-            <lw-tag>New</lw-tag>
-            <lw-tag state="info">Beta</lw-tag>
-            <lw-tag state="success">Product ready</lw-tag>
-            <lw-tag state="warning">Review</lw-tag>
-            <lw-tag state="error">Blocked</lw-tag>
-          </div>
-          <div class="demo-row">
-            <lw-tag actionable>All products</lw-tag>
-            <lw-tag actionable state="info">In preview</lw-tag>
-            <lw-tag actionable state="success">Approved</lw-tag>
-            <lw-tag actionable state="warning">Needs review</lw-tag>
-            <lw-tag actionable state="error">Has errors</lw-tag>
-            <lw-tag actionable disabled>Unavailable</lw-tag>
-          </div>
-        </div>
-
-        <div class="feedback-example">
-          <div>
-            <h3>Tooltips</h3>
-            <p>Logical placement follows writing direction and flips when space is constrained.</p>
-          </div>
-          <div class="tooltip-showcase">
-            <lw-tooltip content="Shown before the trigger in the block direction." placement="block-start">
-              <button slot="tooltip-trigger" type="button">Block start</button>
-            </lw-tooltip>
-            <lw-tooltip content="Shown after the trigger in the block direction." placement="block-end">
-              <button slot="tooltip-trigger" type="button">Block end</button>
-            </lw-tooltip>
-            <lw-tooltip content="Shown before the trigger in the inline direction." placement="inline-start">
-              <button slot="tooltip-trigger" type="button">Inline start</button>
-            </lw-tooltip>
-            <lw-tooltip content="Shown after the trigger in the inline direction." placement="inline-end">
-              <button slot="tooltip-trigger" type="button">Inline end</button>
-            </lw-tooltip>
-          </div>
-        </div>
-
-        <div class="feedback-example">
-          <div>
-            <h3>Alerts</h3>
-            <p>Anchored popovers with semantic urgency, optional headers, actions, and dismissal.</p>
-          </div>
-          <div class="alert-showcase">
-            <lw-alert placement="block-end">
-              <button slot="alert-trigger" type="button">Generic alert</button>
-              A neutral update without a heading or follow-up action.
-            </lw-alert>
-            <lw-alert state="info" placement="block-start" dismissible>
-              <button slot="alert-trigger" type="button">Info alert</button>
-              <strong slot="header">A new version is available</strong>
-              Review the release notes before updating.
-              <lw-button slot="actions" variant="primary">Review release</lw-button>
-            </lw-alert>
-            <lw-alert state="success" placement="inline-end" dismissible>
-              <button slot="alert-trigger" type="button">Success alert</button>
-              <strong slot="header">Changes published</strong>
-              The updated component documentation is now live.
-            </lw-alert>
-            <lw-alert state="warning" placement="inline-start" dismissible>
-              <button slot="alert-trigger" type="button">Warning alert</button>
-              <strong slot="header">Review required</strong>
-              Confirm the token changes before continuing.
-              <lw-button slot="actions">Review changes</lw-button>
-            </lw-alert>
-            <lw-alert state="error" placement="block-end" dismissible>
-              <button slot="alert-trigger" type="button">Error alert</button>
-              <strong slot="header">Unable to publish</strong>
-              Correct the validation errors and try again.
-              <lw-button slot="actions" variant="primary">View errors</lw-button>
-              <lw-button slot="actions">Retry</lw-button>
-            </lw-alert>
-          </div>
-        </div>
-
-        <div class="feedback-example">
-          <div>
-            <h3>Progress indicators</h3>
-            <p>Native indeterminate and metered progress with default and custom ranges.</p>
-          </div>
-          <div class="progress-showcase">
-            <lw-progress label="Preparing preview"></lw-progress>
-            <lw-progress mode="metered" value="25" label="Starting upload"></lw-progress>
-            <lw-progress mode="metered" value="68" label="Upload progress"></lw-progress>
-            <lw-progress mode="metered" value="8" max="10">
-              <span slot="label">Completed steps</span>
-            </lw-progress>
-          </div>
-        </div>
-      </section>
-
-      <section class="theme-playground" data-custom-theme="default">
-        <div class="theme-playground-header">
-          <div>
-            <h2>Custom property theming</h2>
-            <p>
-              Toggle a scoped visual system without changing component anatomy.
-            </p>
-          </div>
-          <button
-            class="theme-playground-toggle"
-            type="button"
-            data-holo-theme-toggle
-            aria-controls="custom-theme-card"
-            aria-pressed="false"
-          >
-            Use Holo graphic theme
-          </button>
-        </div>
-        <lw-card id="custom-theme-card">
-          <lw-card-header>
-            <span slot="overline" data-custom-theme-label>Default styling</span>
-            <h3>Signal console</h3>
-            <p slot="subtitle">
-              One semantic structure, two sharply different visual systems.
-            </p>
-          </lw-card-header>
+        <article class="component-demo" id="button-groups">
+          <h3>Button groups</h3>
           <p>
-            The Holo graphic state scopes luminous surfaces, spectral accents,
-            and interface glow to this card. Resetting removes every override.
+            Direct consumer-owned buttons retain their behavior while the container controls
+            spacing and segmented edge treatment.
           </p>
-          <lw-card-footer>
+          <div class="button-group-showcase">
+            <div class="button-group-example">
+              <h4>None / segmented</h4>
+              <lw-button-group gap="none" aria-label="Text formatting">
+                <lw-button icon-only toggle>
+                  <lw-icon name="bold" size="inherit"></lw-icon>
+                  <span class="sr-only">Bold</span>
+                </lw-button>
+                <lw-button icon-only toggle pressed>
+                  <lw-icon name="italic" size="inherit"></lw-icon>
+                  <span class="sr-only">Italic</span>
+                </lw-button>
+                <lw-button icon-only toggle>
+                  <lw-icon name="underline" size="inherit"></lw-icon>
+                  <span class="sr-only">Underline</span>
+                </lw-button>
+              </lw-button-group>
+            </div>
+            <div class="button-group-example">
+              <h4>Small gap</h4>
+              <lw-button-group gap="small" aria-label="Small-gap actions">
+                <lw-button>Save</lw-button>
+                <lw-button>Share</lw-button>
+              </lw-button-group>
+            </div>
+            <div class="button-group-example">
+              <h4>Medium gap</h4>
+              <lw-button-group gap="medium" aria-label="Medium-gap actions">
+                <lw-button>Save</lw-button>
+                <lw-button>Share</lw-button>
+              </lw-button-group>
+            </div>
+            <div class="button-group-example">
+              <h4>Large gap</h4>
+              <lw-button-group gap="large" aria-label="Large-gap actions">
+                <lw-button>Save</lw-button>
+                <lw-button>Share</lw-button>
+              </lw-button-group>
+            </div>
+            <div class="button-group-example">
+              <h4>Pill-shaped segments</h4>
+              <lw-button-group
+                class="pill-button-group"
+                gap="none"
+                aria-label="View selection"
+              >
+                <lw-button toggle pressed>Grid</lw-button>
+                <lw-button toggle>List</lw-button>
+                <lw-button toggle>Table</lw-button>
+              </lw-button-group>
+            </div>
+            <div class="button-group-example">
+              <h4>Reflowed buttons</h4>
+              <lw-button-group
+                class="reflowing-button-group"
+                gap="small"
+                aria-label="Reflowed actions"
+              >
+                <lw-button>
+                  <lw-icon slot="leading-icon" name="download" size="inherit"></lw-icon>
+                  Export report
+                </lw-button>
+                <lw-button>Share report</lw-button>
+              </lw-button-group>
+            </div>
+          </div>
+        </article>
+
+        <article class="component-demo" id="cards">
+          <h3>Card composition</h3>
+          <lw-card-group label="Card composition examples">
+            <lw-card>
+              <lw-card-header>
+                <span slot="overline">composition</span>
+                <h4>Basic card</h4>
+                <p slot="subtitle">Title and body content.</p>
+              </lw-card-header>
+              <p>Cards start with a clear title, body, and optional footer.</p>
+            </lw-card>
+            <lw-card media-position="start">
+              <lw-card-media size="medium" shape="rounded">
+                <img
+                  src="https://picsum.photos/id/1025/320/180"
+                  alt="Placeholder card media"
+                  loading="lazy"
+                />
+              </lw-card-media>
+              <lw-card-header>
+                <span slot="overline">media</span>
+                <h4>Media card</h4>
+                <p slot="subtitle">Native image slotted into card media.</p>
+              </lw-card-header>
+              <p>
+                Media remains slotted so the consuming page owns the visual
+                content.
+              </p>
+              <lw-card-footer>
+                <p>Footer content</p>
+              </lw-card-footer>
+            </lw-card>
+            <lw-card media-position="center">
+              <lw-card-header>
+                <span slot="overline">ordering</span>
+                <h4>Centered media</h4>
+                <p slot="subtitle">
+                  Media can move visually without changing DOM order.
+                </p>
+              </lw-card-header>
+              <lw-card-media size="small" shape="square">
+                <img
+                  src="https://picsum.photos/id/1025/320/180"
+                  alt="Placeholder card media"
+                  loading="lazy"
+                />
+              </lw-card-media>
+              <p>
+                The media renders visually between the header and body while
+                preserving DOM order.
+              </p>
+              <lw-card-footer>
+                <p>Media position: center</p>
+              </lw-card-footer>
+            </lw-card>
+            <lw-card orientation="horizontal" media-position="end">
+              <lw-card-header>
+                <span slot="overline">layout</span>
+                <h4>Horizontal card</h4>
+                <p slot="subtitle">Flexbox layout with container-aware reflow.</p>
+              </lw-card-header>
+              <lw-card-media size="large" shape="square">
+                <img
+                  src="https://picsum.photos/id/1040/160/160"
+                  alt="Placeholder square media"
+                  decoding="async"
+                />
+              </lw-card-media>
+              <p>
+                Horizontal orientation uses flexbox and lets media move visually
+                with order.
+              </p>
+              <lw-card-footer>
+                <p>Media position: end</p>
+              </lw-card-footer>
+            </lw-card>
+            <lw-card class="themed-card">
+              <lw-card-header>
+                <span slot="overline">theme</span>
+                <h4>Themed card</h4>
+                <p slot="subtitle">Component tokens can be overridden locally.</p>
+              </lw-card-header>
+              <p>
+                This card overrides component tokens without fragmenting system
+                intent.
+              </p>
+              <lw-card-footer>
+                <lw-button variant="primary">Review</lw-button>
+              </lw-card-footer>
+            </lw-card>
+          </lw-card-group>
+        </article>
+
+        <article class="component-demo" id="lists">
+          <h3>Application lists</h3>
+          <lw-list>
+            <lw-list-item>
+              <lw-list-media>
+                <span aria-hidden="true">JS</span>
+              </lw-list-media>
+              <lw-list-header>
+                <span slot="overline">Project</span>
+                <h4>JavaScript patterns</h4>
+                <p slot="subtitle">Updated today</p>
+              </lw-list-header>
+              <p>
+                Componentized list anatomy keeps layout control inside the
+                library.
+              </p>
+              <lw-list-footer>
+                <p>3 tasks remaining</p>
+              </lw-list-footer>
+              <lw-switch slot="actions" label="Pinned"></lw-switch>
+            </lw-list-item>
+            <lw-list-item>
+              <lw-list-media>
+                <span aria-hidden="true">✓</span>
+              </lw-list-media>
+              <lw-list-header>
+                <span slot="overline">Design</span>
+                <h4>Token cleanup</h4>
+                <p slot="subtitle">Ready for review</p>
+              </lw-list-header>
+              <lw-list-footer>
+                <p>Owner: Light</p>
+              </lw-list-footer>
+              <lw-button slot="actions" variant="primary">Open</lw-button>
+            </lw-list-item>
+            <lw-list-item>
+              <lw-list-media shape="circle">
+                <span aria-hidden="true">A11Y</span>
+              </lw-list-media>
+              <lw-list-header>
+                <span slot="overline">Principle</span>
+                <h4>Accessibility first</h4>
+                <p slot="subtitle">Labels, focus, and form semantics</p>
+              </lw-list-header>
+              <lw-list-footer>
+                <p>Uses grouped controls and native-backed inputs</p>
+              </lw-list-footer>
+              <lw-checkbox slot="actions" label="Done" checked></lw-checkbox>
+            </lw-list-item>
+          </lw-list>
+        </article>
+      </section>
+
+      <section class="demo-category" id="inputs" aria-labelledby="inputs-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="inputs-heading">Input components</h2>
+          <p>Native-backed controls for entering text, numbers, dates, times, and related values.</p>
+        </header>
+
+        <article class="component-demo" id="input-controls">
+          <h3>Text and date/time inputs</h3>
+          <p>
+            The form control family forwards native input types, validation constraints,
+            autocomplete, and submission values.
+          </p>
+          <form class="demo-form" data-demo-form aria-label="Input components demo">
+            <div class="demo-grid">
+              <lw-form-control
+                label="Search"
+                name="search"
+                type="search"
+                placeholder="Search components"
+                required
+                message="Enter a component name before submitting."
+              ></lw-form-control>
+              <lw-form-control
+                label="Password"
+                name="password"
+                type="password"
+                required
+                message="Password is required for the demo form."
+              ></lw-form-control>
+              <lw-form-control
+                label="Date"
+                name="date"
+                type="date"
+              ></lw-form-control>
+              <lw-form-control
+                label="Date and time"
+                name="datetime"
+                type="datetime-local"
+              ></lw-form-control>
+              <lw-form-control
+                label="Month"
+                name="month"
+                type="month"
+              ></lw-form-control>
+              <lw-form-control
+                label="Week"
+                name="week"
+                type="week"
+              ></lw-form-control>
+              <lw-form-control
+                label="Release year"
+                name="releaseYear"
+                type="number"
+                min="2020"
+                max="2030"
+                step="1"
+                message="Use a four-digit year from 2020 through 2030."
+              ></lw-form-control>
+            </div>
+
             <div class="demo-row">
-              <lw-button variant="primary">Synchronize</lw-button>
-              <lw-switch label="Project telemetry" checked></lw-switch>
+              <lw-button type="submit" variant="primary">Submit input form</lw-button>
+              <lw-button type="reset">Reset</lw-button>
             </div>
-          </lw-card-footer>
-        </lw-card>
+            <output class="form-output" data-form-output aria-live="polite">{}</output>
+          </form>
+        </article>
       </section>
 
-      <section class="token-system-showcase">
-        <div>
-          <h2>Brand and accessibility token scales</h2>
-          <p>
-            Expanded ramps give brands expressive range while semantic pairs
-            preserve readable contrast in light and dark contexts.
-          </p>
-        </div>
-        <lw-card class="token-scale-card">
-          <div class="token-scale-content">
-            <div>
-              <h3>Brand ramp</h3>
-              <p>
-                Reference steps support subtle surfaces, saturated actions,
-                strong focus, and deep brand moments.
-              </p>
-              <ul class="token-swatch-grid" aria-label="Brand color reference scale">
-                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-50)">50</li>
-                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-100)">100</li>
-                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-200)">200</li>
-                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-300)">300</li>
-                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-400)">400</li>
-                <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-500)">500</li>
-                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-600)">600</li>
-                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-700)">700</li>
-                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-800)">800</li>
-                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-900)">900</li>
-                <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-950)">950</li>
-              </ul>
-            </div>
+      <section class="demo-category" id="foundations" aria-labelledby="foundations-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="foundations-heading">System foundations</h2>
+          <p>Icons, semantic tokens, inherited themes, and scoped customization shared by every family.</p>
+        </header>
 
+        <article class="component-demo" id="icons">
+          <h3>Icons</h3>
+          <ul class="icon-sample-list" aria-label="Icon style examples">
+            <li>
+              <lw-icon name="check" size="large"></lw-icon>
+              <span>Solid check</span>
+            </li>
+            <li>
+              <lw-icon
+                name="calendar"
+                icon-style="regular"
+                size="large"
+              ></lw-icon>
+              <span>Regular calendar</span>
+            </li>
+            <li>
+              <lw-icon name="github" icon-style="brands" size="large"></lw-icon>
+              <span>Brands GitHub</span>
+            </li>
+            <li>
+              <lw-icon name="npm" icon-style="brands" size="large"></lw-icon>
+              <span>Brands npm</span>
+            </li>
+          </ul>
+          <p class="icon-accessibility-sample">
+            <lw-icon
+              name="circle-check"
+              icon-style="regular"
+              label="Complete"
+              size="large"
+            ></lw-icon>
+            <span>Labeled standalone icon</span>
+          </p>
+        </article>
+
+        <article class="component-demo theme-playground" data-custom-theme="default" id="theming">
+          <div class="theme-playground-header">
             <div>
-              <h3>Semantic feedback pairs</h3>
+              <h3>Custom property theming</h3>
               <p>
-                Text, border, and surface roles adapt together instead of
-                relying on one saturated color for every job.
+                Toggle a scoped visual system without changing component anatomy.
               </p>
-              <ul class="token-pair-grid" aria-label="Accessible semantic feedback pairs">
-                <li class="token-pair token-pair-info">
-                  <strong>Info</strong>
-                  <span>Guidance and neutral updates</span>
-                </li>
-                <li class="token-pair token-pair-success">
-                  <strong>Success</strong>
-                  <span>Completed and healthy states</span>
-                </li>
-                <li class="token-pair token-pair-warning">
-                  <strong>Warning</strong>
-                  <span>Review before continuing</span>
-                </li>
-                <li class="token-pair token-pair-danger">
-                  <strong>Danger</strong>
-                  <span>Errors and destructive risk</span>
-                </li>
-              </ul>
             </div>
+            <button
+              class="theme-playground-toggle"
+              type="button"
+              data-holo-theme-toggle
+              aria-controls="custom-theme-card"
+              aria-pressed="false"
+            >
+              Use Holo graphic theme
+            </button>
           </div>
-        </lw-card>
+          <lw-card id="custom-theme-card">
+            <lw-card-header>
+              <span slot="overline" data-custom-theme-label>Default styling</span>
+              <h4>Signal console</h4>
+              <p slot="subtitle">
+                One semantic structure, two sharply different visual systems.
+              </p>
+            </lw-card-header>
+            <p>
+              The Holo graphic state scopes luminous surfaces, spectral accents,
+              and interface glow to this card. Resetting removes every override.
+            </p>
+            <lw-card-footer>
+              <div class="demo-row">
+                <lw-button variant="primary">Synchronize</lw-button>
+                <lw-switch label="Project telemetry" checked></lw-switch>
+              </div>
+            </lw-card-footer>
+          </lw-card>
+        </article>
+
+        <article class="component-demo token-system-showcase" id="tokens">
+          <div>
+            <h3>Brand and accessibility token scales</h3>
+            <p>
+              Expanded ramps give brands expressive range while semantic pairs
+              preserve readable contrast in light and dark contexts.
+            </p>
+          </div>
+          <lw-card class="token-scale-card">
+            <div class="token-scale-content">
+              <div>
+                <h4>Brand ramp</h4>
+                <p>
+                  Reference steps support subtle surfaces, saturated actions,
+                  strong focus, and deep brand moments.
+                </p>
+                <ul class="token-swatch-grid" aria-label="Brand color reference scale">
+                  <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-50)">50</li>
+                  <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-100)">100</li>
+                  <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-200)">200</li>
+                  <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-300)">300</li>
+                  <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-400)">400</li>
+                  <li class="token-swatch token-swatch-dark" style="--token-color: var(--lw-ref-color-brand-500)">500</li>
+                  <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-600)">600</li>
+                  <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-700)">700</li>
+                  <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-800)">800</li>
+                  <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-900)">900</li>
+                  <li class="token-swatch token-swatch-light" style="--token-color: var(--lw-ref-color-brand-950)">950</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Semantic feedback pairs</h4>
+                <p>
+                  Text, border, and surface roles adapt together instead of
+                  relying on one saturated color for every job.
+                </p>
+                <ul class="token-pair-grid" aria-label="Accessible semantic feedback pairs">
+                  <li class="token-pair token-pair-info">
+                    <strong>Info</strong>
+                    <span>Guidance and neutral updates</span>
+                  </li>
+                  <li class="token-pair token-pair-success">
+                    <strong>Success</strong>
+                    <span>Completed and healthy states</span>
+                  </li>
+                  <li class="token-pair token-pair-warning">
+                    <strong>Warning</strong>
+                    <span>Review before continuing</span>
+                  </li>
+                  <li class="token-pair token-pair-danger">
+                    <strong>Danger</strong>
+                    <span>Errors and destructive risk</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </lw-card>
+        </article>
       </section>
     </main>
   </body>

@@ -8,7 +8,7 @@ test.describe('page color scheme', () => {
     const playground = page.locator('[data-custom-theme]');
     const card = page.locator('#custom-theme-card');
     const toggle = page.getByRole('button', { name: 'Use Holo graphic theme' });
-    const action = page.getByRole('button', { name: 'Synchronize' });
+    const action = page.locator('#custom-theme-card lw-button');
 
     await expect(playground).toHaveAttribute('data-custom-theme', 'default');
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
@@ -44,7 +44,7 @@ test.describe('page color scheme', () => {
     });
 
     const demoShell = page.locator('.demo-shell');
-    const defaultButton = page.getByRole('button', { name: 'Default button' });
+    const defaultButton = page.locator('lw-button').filter({ hasText: 'Default button' });
     const getComponentThemeState = () => demoShell.evaluate((shell) => {
       const components = [...shell.querySelectorAll<HTMLElement>('*')]
         .filter((element) => element.localName.startsWith('lw-'));
@@ -107,7 +107,7 @@ test.describe('page color scheme', () => {
     await mountComponent(page, `
       <div data-page-theme style="color-scheme: dark">
         <lw-card data-inherited-card>
-          <lw-button>Inherited action</lw-button>
+          <lw-button data-inherited-button>Inherited action</lw-button>
         </lw-card>
         <lw-card data-local-card color-scheme="light">
           Local light override
@@ -117,7 +117,7 @@ test.describe('page color scheme', () => {
 
     const pageTheme = page.locator('[data-page-theme]');
     const inheritedCard = page.locator('lw-card[data-inherited-card]');
-    const inheritedButton = page.getByRole('button', { name: 'Inherited action' });
+    const inheritedButton = page.locator('lw-button[data-inherited-button]');
     const localCard = page.locator('lw-card[data-local-card]');
 
     await expect(inheritedCard).not.toHaveAttribute('color-scheme');

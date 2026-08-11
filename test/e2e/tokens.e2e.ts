@@ -30,13 +30,19 @@ async function measureAccessibilityStyles(page: Page, scheme: 'light' | 'dark') 
     const primaryHost = container.querySelector('lw-button[variant="primary"]');
     const defaultButton = defaultHost?.shadowRoot?.querySelector('button');
     const primaryButton = primaryHost?.shadowRoot?.querySelector('button');
-    if (!(defaultButton instanceof HTMLButtonElement) || !(primaryButton instanceof HTMLButtonElement)) {
+    if (
+      !(defaultHost instanceof HTMLElement)
+      || !(primaryHost instanceof HTMLElement)
+      || !(defaultButton instanceof HTMLButtonElement)
+      || !(primaryButton instanceof HTMLButtonElement)
+    ) {
       throw new Error('Expected rendered button controls');
     }
 
     const containerBackground = getComputedStyle(container).backgroundColor;
-    const defaultStyle = getComputedStyle(defaultButton);
-    const primaryStyle = getComputedStyle(primaryButton);
+    const defaultHostStyle = getComputedStyle(defaultHost);
+    const defaultButtonStyle = getComputedStyle(defaultButton);
+    const primaryHostStyle = getComputedStyle(primaryHost);
     const tagContrasts = [...container.querySelectorAll('lw-tag')].map((host) => {
       const tag = host.shadowRoot?.querySelector('span, button');
       if (!(tag instanceof HTMLElement)) throw new Error('Expected rendered tag');
@@ -45,11 +51,11 @@ async function measureAccessibilityStyles(page: Page, scheme: 'light' | 'dark') 
     });
 
     return {
-      borderContrast: contrast(defaultStyle.borderColor, defaultStyle.backgroundColor),
-      focusContrast: contrast(defaultStyle.outlineColor, containerBackground),
-      primaryContrast: contrast(primaryStyle.color, primaryStyle.backgroundColor),
+      borderContrast: contrast(defaultHostStyle.borderColor, defaultHostStyle.backgroundColor),
+      focusContrast: contrast(defaultButtonStyle.outlineColor, containerBackground),
+      primaryContrast: contrast(primaryHostStyle.color, primaryHostStyle.backgroundColor),
       tagContrasts,
-      targetHeight: Number.parseFloat(defaultStyle.height)
+      targetHeight: Number.parseFloat(defaultButtonStyle.height)
     };
   });
 }

@@ -5,6 +5,16 @@ body {
   margin: 0;
 }
 
+.sr-only {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  block-size: 1px;
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
 .demo-shell {
   --demo-background: #f5f6f8;
   --demo-panel: #ffffff;
@@ -58,13 +68,148 @@ body {
   }
 }
 
-section {
+.demo-category {
+  scroll-margin-block-start: 1rem;
   background: color-mix(in srgb, var(--demo-panel) 94%, transparent);
   border: 1px solid var(--demo-border);
   border-radius: 0.75rem;
   display: grid;
   gap: 1rem;
   padding: 1rem;
+}
+
+.demo-category-nav {
+  background: color-mix(in srgb, var(--demo-panel) 94%, transparent);
+  border: 1px solid var(--demo-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  & a {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--demo-text);
+    display: inline-flex;
+    font-weight: 650;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+    text-decoration: none;
+  }
+
+  & a:hover {
+    background: var(--demo-panel);
+    border-color: var(--demo-border);
+  }
+
+  & a:focus-visible {
+    outline: 3px solid var(--demo-focus);
+    outline-offset: 2px;
+  }
+}
+
+.demo-category-header {
+  display: grid;
+  gap: 0.35rem;
+
+  & h2,
+  & p {
+    margin-block: 0;
+  }
+
+  & > p:last-child {
+    color: var(--demo-muted);
+    max-inline-size: 70ch;
+  }
+}
+
+.demo-category-kicker {
+  color: #155eef;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.component-demo {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+
+  & > h3,
+  & > p {
+    margin-block: 0;
+  }
+
+  & > p {
+    color: var(--demo-muted);
+  }
+}
+
+.button-capability-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+
+  & > div {
+    border: 1px solid var(--demo-border);
+    border-radius: 0.625rem;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  & h4,
+  & p {
+    margin-block: 0;
+  }
+
+  & p {
+    color: var(--demo-muted);
+  }
+}
+
+.button-group-showcase {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.button-group-example {
+  align-content: start;
+  border: 1px solid var(--demo-border);
+  border-radius: 0.625rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  padding: 1rem;
+
+  & h4 {
+    margin-block: 0;
+  }
+}
+
+.pill-button-group {
+  --lw-comp-button-group-segment-border-radius: var(--lw-sys-shape-radius-pill);
+}
+
+.reflowing-button-group {
+  flex-wrap: wrap;
+  inline-size: 100%;
+}
+
+.demo-category > .component-demo + .component-demo {
+  border-block-start: 1px solid var(--demo-border);
+  padding-block-start: 1.5rem;
 }
 
 .demo-actions,
@@ -104,6 +249,7 @@ section {
   gap: 0.5rem;
 
   & h3,
+  & h4,
   & p {
     margin-block: 0;
   }
@@ -125,6 +271,7 @@ section {
   padding: 1rem;
 
   & h3,
+  & h4,
   & p {
     margin-block: 0;
   }
@@ -173,6 +320,7 @@ section {
   gap: 1rem;
 
   & h3,
+  & h4,
   & p {
     margin-block: 0;
   }
@@ -201,7 +349,8 @@ section {
     margin-block: 0;
   }
 
-  & h3 {
+  & h3,
+  & h4 {
     font-size: 1rem;
   }
 
@@ -244,6 +393,7 @@ section {
 
   & h2,
   & h3,
+  & h4,
   & p {
     margin-block: 0;
   }
@@ -285,7 +435,8 @@ section {
   min-block-size: 12rem;
   padding: 1rem;
 
-  & h3 {
+  & h3,
+  & h4 {
     font-size: 1rem;
   }
 
@@ -353,6 +504,7 @@ section {
   padding-block-start: 1rem;
 
   & h3,
+  & h4,
   & p {
     margin: 0;
   }
@@ -404,6 +556,8 @@ section {
   justify-content: space-between;
 
   & h2,
+  & h3,
+  & h4,
   & p {
     margin-block: 0;
   }
@@ -518,6 +672,7 @@ section {
 .token-system-showcase {
   & h2,
   & h3,
+  & h4,
   & p {
     margin-block: 0;
   }
@@ -621,6 +776,16 @@ section {
 @media (max-width: 720px) {
   .demo-header {
     display: grid;
+  }
+
+  .demo-category-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .demo-category-nav a {
+    justify-content: center;
+    text-align: center;
   }
 
   .theme-playground-header {

@@ -248,6 +248,16 @@
   --lw-comp-button-ghost-container-background-active: var(--lw-sys-action-color-neutral-active);
   --lw-comp-button-content-gap: var(--lw-comp-control-content-gap);
   --lw-comp-button-content-padding-inline: var(--lw-comp-control-content-padding-inline);
+  --lw-comp-button-icon-only-container-size: var(--lw-comp-control-container-min-block-size);
+  --lw-comp-button-toggle-container-background-pressed: var(--lw-sys-action-color-primary-default);
+  --lw-comp-button-toggle-container-background-pressed-hover: var(--lw-sys-action-color-primary-hover);
+  --lw-comp-button-toggle-container-background-pressed-active: var(--lw-sys-action-color-primary-active);
+  --lw-comp-button-toggle-container-border-color-pressed: var(--lw-sys-action-color-primary-default);
+  --lw-comp-button-toggle-label-color-pressed: var(--lw-sys-action-color-on-primary);
+  --lw-comp-button-group-gap-none: 0;
+  --lw-comp-button-group-gap-small: var(--lw-ref-space-025);
+  --lw-comp-button-group-gap-medium: var(--lw-ref-space-050);
+  --lw-comp-button-group-gap-large: var(--lw-ref-space-075);
   --lw-comp-icon-color: currentColor;
   --lw-comp-icon-size-small: 0.875em;
   --lw-comp-icon-size-medium: 1em;

@@ -17,6 +17,9 @@ export class LwButton extends LitElement {
   @property({ reflect: true }) name = '';
   @property({ reflect: true }) value = '';
   @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ type: Boolean, reflect: true, attribute: 'icon-only' }) iconOnly = false;
+  @property({ type: Boolean, reflect: true }) toggle = false;
+  @property({ type: Boolean, reflect: true }) pressed = false;
   @property({ reflect: true }) variant: LwButtonVariant = 'default';
   @property({ reflect: true, attribute: 'popovertarget' }) popoverTarget = '';
   @property({ reflect: true, attribute: 'popovertargetaction' })
@@ -88,6 +91,10 @@ export class LwButton extends LitElement {
   private handleClick = () => {
     if (this.disabled) return;
 
+    if (this.toggle) {
+      this.pressed = !this.pressed;
+    }
+
     if (this.popoverTarget) {
       this.syncPopoverTarget();
       if (this.popoverElement) {
@@ -129,6 +136,7 @@ export class LwButton extends LitElement {
         type=${this.type}
         name=${ifDefined(this.name || undefined)}
         value=${this.value}
+        aria-pressed=${ifDefined(this.toggle ? String(this.pressed) : undefined)}
         ?disabled=${this.disabled}
         @click=${this.handleClick}
       >

@@ -5,6 +5,7 @@ import type { LwCardGroup } from '../src/components/card/lw-card-group/lw-card-g
 import type { LwCardHeader } from '../src/components/card/lw-card-header/lw-card-header';
 import type { LwCardMedia } from '../src/components/card/lw-card-media/lw-card-media';
 import type { LwButton } from '../src/components/button/lw-button/lw-button';
+import type { LwButtonGroup } from '../src/components/button/lw-button-group/lw-button-group';
 import type { LwIcon } from '../src/components/icon/lw-icon/lw-icon';
 import type { LwLink } from '../src/components/link/lw-link/lw-link';
 import type { LwFormControl } from '../src/components/form/lw-form-control/lw-form-control';
@@ -48,6 +49,7 @@ describe('core components', () => {
   it('registers the planned custom elements', () => {
     [
       'lw-button',
+      'lw-button-group',
       'lw-icon',
       'lw-link',
       'lw-card',
@@ -186,6 +188,61 @@ describe('core components', () => {
     expect(button.shadowRoot?.querySelector('slot[name="trailing-icon"]')).toBeTruthy();
     expect(button.querySelector('lw-icon[slot="leading-icon"]')).toBeTruthy();
     expect(button.querySelector('lw-icon[slot="trailing-icon"]')).toBeTruthy();
+  });
+
+  it('keeps icon-only labels consumer-owned and reflects native toggle state', async () => {
+    const button = await fixture<LwButton>(`
+      <lw-button icon-only toggle>
+        <lw-icon slot="leading-icon" name="heart" size="inherit"></lw-icon>
+        <span class="sr-only">Favorite component</span>
+      </lw-button>
+    `);
+    await button.updateComplete;
+
+    const nativeButton = button.controlElement!;
+
+    expect(button.iconOnly).toBe(true);
+    expect(button.toggle).toBe(true);
+    expect(button.pressed).toBe(false);
+    expect(button.querySelector('.sr-only')?.textContent).toBe('Favorite component');
+    expect(nativeButton.getAttribute('aria-pressed')).toBe('false');
+
+    nativeButton.click();
+    await button.updateComplete;
+
+    expect(button.pressed).toBe(true);
+    expect(button.hasAttribute('pressed')).toBe(true);
+    expect(nativeButton.getAttribute('aria-pressed')).toBe('true');
+
+    button.disabled = true;
+    await button.updateComplete;
+    nativeButton.click();
+    await button.updateComplete;
+
+    expect(button.pressed).toBe(true);
+  });
+
+  it('groups direct buttons with a reflected gap scale and native group semantics', async () => {
+    const group = await fixture<LwButtonGroup>(`
+      <lw-button-group gap="none" aria-label="Text formatting">
+        <lw-button toggle>Bold</lw-button>
+        <lw-button toggle pressed>Italic</lw-button>
+        <lw-button toggle>Underline</lw-button>
+      </lw-button-group>
+    `);
+    await group.updateComplete;
+
+    expect(group.getAttribute('role')).toBe('group');
+    expect(group.getAttribute('aria-label')).toBe('Text formatting');
+    expect(group.gap).toBe('none');
+    expect(group.shadowRoot?.querySelector('slot')).toBeTruthy();
+    expect(group.querySelectorAll(':scope > lw-button')).toHaveLength(3);
+    expect(group.querySelector<LwButton>('[pressed]')?.pressed).toBe(true);
+
+    group.gap = 'large';
+    await group.updateComplete;
+
+    expect(group.getAttribute('gap')).toBe('large');
   });
 
   it('renders icon symbols by style and supports accessible labels', async () => {

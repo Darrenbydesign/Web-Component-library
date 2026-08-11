@@ -28,13 +28,54 @@ test.describe('button actions', () => {
     const button = page.getByRole('button', { name: 'Search components' });
     await expect(button).toMatchAriaSnapshot('- button "Search components"');
 
-    const size = await button.evaluate((element) => {
-      const bounds = element.getBoundingClientRect();
-      return { height: bounds.height, width: bounds.width };
+    const geometry = await page.locator('lw-button[data-icon-action]').evaluate((host) => {
+      const button = host.shadowRoot?.querySelector('button');
+      const icon = host.querySelector('lw-icon');
+
+      if (!(button instanceof HTMLButtonElement) || !(icon instanceof HTMLElement)) {
+        throw new Error('Expected a rendered button and icon');
+      }
+
+      const hostBounds = host.getBoundingClientRect();
+      const buttonBounds = button.getBoundingClientRect();
+      const iconBounds = icon.getBoundingClientRect();
+      const buttonStyles = getComputedStyle(button);
+
+      return {
+        button: {
+          height: buttonBounds.height,
+          width: buttonBounds.width,
+          x: buttonBounds.x,
+          y: buttonBounds.y
+        },
+        buttonBorderWidth: buttonStyles.borderTopWidth,
+        buttonMinHeight: buttonStyles.minHeight,
+        host: {
+          height: hostBounds.height,
+          width: hostBounds.width,
+          x: hostBounds.x,
+          y: hostBounds.y
+        },
+        iconCenter: {
+          x: iconBounds.x + iconBounds.width / 2,
+          y: iconBounds.y + iconBounds.height / 2
+        }
+      };
     });
 
-    expect(size.height).toBeGreaterThanOrEqual(44);
-    expect(size.width).toBe(size.height);
+    expect(geometry.host.height).toBeGreaterThanOrEqual(44);
+    expect(geometry.host.width).toBe(geometry.host.height);
+    expect(geometry.button).toEqual(geometry.host);
+    expect(geometry.buttonBorderWidth).toBe('0px');
+    expect(geometry.buttonMinHeight).toBe('0px');
+    expect(geometry.iconCenter.x).toBeCloseTo(
+      geometry.button.x + geometry.button.width / 2,
+      5
+    );
+    expect(geometry.iconCenter.y).toBeCloseTo(
+      geometry.button.y + geometry.button.height / 2,
+      5
+    );
   });
 
   test('reflects pressed state for future button-group coordination', async ({ page }) => {

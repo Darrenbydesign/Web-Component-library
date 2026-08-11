@@ -61,11 +61,11 @@ test.describe('button group', () => {
     const gaps = await page.locator('lw-button-group').evaluateAll((groups) =>
       groups.map((group) => {
         const buttons = [...group.querySelectorAll('lw-button')];
-        const first = buttons[0]?.shadowRoot?.querySelector('button');
-        const second = buttons[1]?.shadowRoot?.querySelector('button');
+        const first = buttons[0];
+        const second = buttons[1];
 
-        if (!(first instanceof HTMLButtonElement) || !(second instanceof HTMLButtonElement)) {
-          throw new Error('Expected two rendered buttons');
+        if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) {
+          throw new Error('Expected two button hosts');
         }
 
         return second.getBoundingClientRect().left - first.getBoundingClientRect().right;
@@ -98,12 +98,7 @@ test.describe('button group', () => {
 
     const radii = await page.locator('lw-button').evaluateAll((hosts) =>
       hosts.map((host) => {
-        const button = host.shadowRoot?.querySelector('button');
-        if (!(button instanceof HTMLButtonElement)) {
-          throw new Error('Expected a rendered button');
-        }
-
-        const styles = getComputedStyle(button);
+        const styles = getComputedStyle(host);
         return {
           bottomLeft: styles.borderBottomLeftRadius,
           bottomRight: styles.borderBottomRightRadius,
@@ -118,5 +113,123 @@ test.describe('button group', () => {
       { bottomLeft: '0px', bottomRight: '0px', topLeft: '0px', topRight: '0px' },
       { bottomLeft: '0px', bottomRight: '999px', topLeft: '0px', topRight: '999px' }
     ]);
+  });
+
+  test('stretches each native control to the tallest grouped host', async ({ page }) => {
+    await mountComponent(
+      page,
+      `
+        <lw-button-group data-stretched gap="none" aria-label="Stretched actions">
+          <lw-button style="min-block-size: 4rem">Tall action</lw-button>
+          <lw-button>Standard action</lw-button>
+        </lw-button-group>
+      `,
+      'lw-button-group[data-stretched]'
+    );
+
+    const geometry = await page.locator('lw-button').evaluateAll((hosts) =>
+      hosts.map((host) => {
+        const button = host.shadowRoot?.querySelector('button');
+        if (!(button instanceof HTMLButtonElement)) {
+          throw new Error('Expected a native button');
+        }
+
+        const hostBounds = host.getBoundingClientRect();
+        const buttonBounds = button.getBoundingClientRect();
+
+        return {
+          button: {
+            height: buttonBounds.height,
+            width: buttonBounds.width,
+            x: buttonBounds.x,
+            y: buttonBounds.y
+          },
+          host: {
+            height: hostBounds.height,
+            width: hostBounds.width,
+            x: hostBounds.x,
+            y: hostBounds.y
+          }
+        };
+      })
+    );
+
+    expect(geometry[0]?.host.height).toBe(64);
+    expect(geometry[1]?.host.height).toBe(64);
+    expect(geometry[0]?.button).toEqual(geometry[0]?.host);
+    expect(geometry[1]?.button).toEqual(geometry[1]?.host);
+  });
+
+  test('keeps labels unwrapped while consumers reflow whole buttons', async ({ page }) => {
+    await mountComponent(
+      page,
+      `
+        <lw-button-group
+          data-responsive
+          gap="small"
+          aria-label="Reflowed actions"
+          style="display: flex; flex-wrap: wrap; inline-size: 12rem"
+        >
+          <lw-button>
+            <lw-icon slot="leading-icon" name="download" size="inherit"></lw-icon>
+            Export report
+          </lw-button>
+          <lw-button>Share report</lw-button>
+        </lw-button-group>
+      `,
+      'lw-button-group[data-responsive]'
+    );
+
+    const geometry = await page.locator('lw-button-group[data-responsive]').evaluate((group) => {
+      const hosts = [...group.querySelectorAll('lw-button')];
+
+      return {
+        group: {
+          clientWidth: group.clientWidth,
+          scrollWidth: group.scrollWidth
+        },
+        buttons: hosts.map((host) => {
+          const button = host.shadowRoot?.querySelector('button');
+          if (!(button instanceof HTMLButtonElement)) {
+            throw new Error('Expected a native button');
+          }
+
+          const hostBounds = host.getBoundingClientRect();
+          const buttonBounds = button.getBoundingClientRect();
+
+          return {
+            button: {
+              height: buttonBounds.height,
+              width: buttonBounds.width,
+              x: buttonBounds.x,
+              y: buttonBounds.y
+            },
+            clientWidth: button.clientWidth,
+            host: {
+              height: hostBounds.height,
+              width: hostBounds.width,
+              x: hostBounds.x,
+              y: hostBounds.y
+            },
+            minHeight: getComputedStyle(button).minHeight,
+            scrollHeight: button.scrollHeight,
+            scrollWidth: button.scrollWidth,
+            whiteSpace: getComputedStyle(button).whiteSpace
+          };
+        })
+      };
+    });
+
+    expect(geometry.group.scrollWidth).toBeLessThanOrEqual(geometry.group.clientWidth);
+    expect(geometry.buttons[0]?.host.height).toBe(geometry.buttons[1]?.host.height);
+    expect(geometry.buttons[1]?.host.y).toBeGreaterThan(geometry.buttons[0]?.host.y ?? 0);
+
+    for (const button of geometry.buttons) {
+      expect(button.button).toEqual(button.host);
+      expect(button.minHeight).toBe('0px');
+      expect(button.scrollHeight).toBeLessThanOrEqual(button.button.height);
+      expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+      expect(button.whiteSpace).toBe('nowrap');
+    }
   });
 });

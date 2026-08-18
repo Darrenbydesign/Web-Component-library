@@ -5,12 +5,12 @@ const categories = [
   {
     name: 'Notification and feedback',
     id: 'feedback',
-    tags: ['lw-alert', 'lw-tag', 'lw-tooltip', 'lw-progress']
+    tags: ['lw-alert', 'lw-inline-alert', 'lw-toast', 'lw-toast-region', 'lw-tag', 'lw-tooltip', 'lw-progress']
   },
   {
     name: 'Selection',
     id: 'selection',
-    tags: ['lw-checkbox', 'lw-radio', 'lw-switch', 'lw-slider', 'lw-form-group']
+    tags: ['lw-checkbox', 'lw-radio', 'lw-switch', 'lw-slider', 'lw-select', 'lw-form-group']
   },
   {
     name: 'Navigation',
@@ -59,13 +59,24 @@ test.describe('demo component catalog', () => {
   test('submits selection and input demonstrations independently', async ({ page }) => {
     await page.goto('/');
 
-    const selection = page.locator('#selection');
+    const selection = page.getByRole('form', { name: 'Selection components demo' });
     await selection.getByRole('radio', { name: 'Compact' }).click();
     await selection.getByRole('checkbox', { name: 'Receive updates' }).click();
     await selection.getByRole('button', { name: 'Submit selection form' }).click();
 
     await expect(selection.locator('[data-form-output]')).toContainText('"density": "compact"');
     await expect(selection.locator('[data-form-output]')).not.toContainText('"search"');
+
+    const selects = page.getByRole('form', { name: 'Select components demo' });
+    await selects.getByRole('combobox', { name: 'Release channel' }).selectOption('preview');
+    await selects.getByRole('combobox', { name: 'Component category' }).selectOption('selection');
+    await selects.getByRole('button', { name: 'Submit select form' }).click();
+
+    await expect(selects.locator('[data-form-output]')).toContainText('"releaseChannel": "preview"');
+    await expect(selects.locator('[data-form-output]')).toContainText(
+      '"topics": [\n    "accessibility",\n    "tokens"\n  ]'
+    );
+    await expect(selects.locator('[data-form-output]')).not.toContainText('"density"');
 
     const inputs = page.locator('#inputs');
     await inputs.getByRole('searchbox', { name: 'Search' }).fill('tooltip');

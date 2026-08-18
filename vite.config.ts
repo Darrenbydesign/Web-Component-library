@@ -15,6 +15,7 @@ export default defineConfig({
           lit: 'lit',
           'lit/decorators.js': 'litDecorators',
           'lit/directives/if-defined.js': 'litDirectivesIfDefined',
+          'lit/directives/unsafe-html.js': 'litDirectivesUnsafeHtml',
           'lit/directives/class-map.js': 'litDirectivesClassMap'
         }
       }

@@ -2,6 +2,7 @@ import { LitElement, html } from 'lit';
 import { customElement, property, query, queryAssignedElements, queryAssignedNodes, state } from 'lit/decorators.js';
 import type { LwSemanticState } from '../../tag/lw-tag/lw-tag';
 import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
+import feedbackSurfaceCss from '../feedback-surface.css?raw';
 import cssText from './lw-alert.css?raw';
 
 export type LwAlertPlacement = 'block-start' | 'block-end' | 'inline-start' | 'inline-end';
@@ -9,7 +10,7 @@ let nextId = 0;
 
 @customElement('lw-alert')
 export class LwAlert extends LitElement {
-  static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
+  static styles = [tokenStyles, sharedStyles, makeStyles(feedbackSurfaceCss), makeStyles(cssText)];
   @property({ reflect: true }) state: LwSemanticState = 'generic';
   @property({ reflect: true }) placement: LwAlertPlacement = 'block-end';
   @property({ type: Boolean, reflect: true }) dismissible = false;
@@ -67,7 +68,7 @@ export class LwAlert extends LitElement {
     const role = this.state === 'error' || this.state === 'warning' ? 'alert' : 'status';
     return html`
       <span class="trigger" style=${`anchor-name: ${this.anchorName}`} @click=${this.handleTriggerClick}><slot name="alert-trigger" @slotchange=${this.syncTrigger}></slot></span>
-      <section role=${role} popover="manual" style=${`position-anchor: ${this.anchorName}`} @toggle=${this.handleToggle}>
+      <section class="feedback-surface" role=${role} popover="manual" style=${`position-anchor: ${this.anchorName}`} @toggle=${this.handleToggle}>
         <div class="content">
           <header ?hidden=${!this.hasHeader}><slot name="header" @slotchange=${this.syncSlots}></slot></header>
           <div><slot></slot></div>

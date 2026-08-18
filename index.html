@@ -268,6 +268,64 @@
 
           <div class="feedback-example">
             <div>
+              <h4>Inline alerts and banners</h4>
+              <p>Persistent page-level messages with consumer-owned headings, content, actions, and optional dismissal.</p>
+            </div>
+            <div class="inline-alert-showcase">
+              <lw-inline-alert state="info">
+                <strong slot="header">Preview environment</strong>
+                You are viewing unpublished component changes.
+              </lw-inline-alert>
+              <lw-inline-alert state="success" dismissible>
+                <strong slot="header">Library updated</strong>
+                The latest tokens and component definitions are ready to use.
+              </lw-inline-alert>
+              <lw-inline-alert state="warning">
+                <strong slot="header">Breaking change review</strong>
+                Confirm the migration notes before publishing this version.
+                <lw-button slot="actions">Review notes</lw-button>
+              </lw-inline-alert>
+              <lw-inline-alert state="error" dismissible>
+                <strong slot="header">Build failed</strong>
+                Correct the type errors and run the release checks again.
+                <lw-button slot="actions" variant="primary">View errors</lw-button>
+              </lw-inline-alert>
+            </div>
+          </div>
+
+          <div class="feedback-example">
+            <div>
+              <h4>Toasts</h4>
+              <p>Brief notifications stack in a labelled logical-corner region; timed dismissal is opt-in and pauses during interaction.</p>
+            </div>
+            <div class="toast-showcase">
+              <div class="toast-controls">
+                <lw-button data-toast-trigger="catalog-success-toast" variant="primary">Show success toast</lw-button>
+                <lw-button data-toast-trigger="catalog-error-toast">Show error toast</lw-button>
+              </div>
+              <lw-toast-region class="toast-region-preview" aria-label="Toast anatomy preview">
+                <lw-toast state="success" open>
+                  Component changes saved.
+                </lw-toast>
+                <lw-toast state="warning" open>
+                  Two accessibility checks need review.
+                  <lw-button slot="actions" variant="ghost">Review</lw-button>
+                </lw-toast>
+              </lw-toast-region>
+            </div>
+            <lw-toast-region aria-label="Notifications">
+              <lw-toast id="catalog-success-toast" state="success" timeout="6000">
+                Component changes saved.
+              </lw-toast>
+              <lw-toast id="catalog-error-toast" state="error">
+                The component could not be published.
+                <lw-button slot="actions" variant="ghost">Retry</lw-button>
+              </lw-toast>
+            </lw-toast-region>
+          </div>
+
+          <div class="feedback-example">
+            <div>
               <h4>Tooltips</h4>
               <p>Logical placement follows writing direction and flips when space is constrained.</p>
             </div>
@@ -401,15 +459,18 @@
                 name="disabledSwitch"
                 disabled
               ></lw-switch>
-              <lw-slider
-                label="Preview intensity"
-                name="previewIntensity"
-                value="60"
-                min="0"
-                max="100"
-                step="5"
-                message="Range input behavior lives in the dedicated slider component."
-              ></lw-slider>
+              <lw-form-group for="preview-intensity">
+                <lw-label>Preview intensity</lw-label>
+                <lw-slider
+                  id="preview-intensity"
+                  name="previewIntensity"
+                  value="60"
+                  min="0"
+                  max="100"
+                  step="5"
+                ></lw-slider>
+                <lw-message>Range input behavior lives in the dedicated slider component.</lw-message>
+              </lw-form-group>
             </lw-form-group>
 
             <lw-form-group
@@ -434,8 +495,88 @@
               ></lw-switch>
             </lw-form-group>
 
-            <div class="demo-row">
+            <div class="demo-row form-actions">
               <lw-button type="submit" variant="primary">Submit selection form</lw-button>
+              <lw-button type="reset">Reset</lw-button>
+            </div>
+            <output class="form-output" data-form-output aria-live="polite">{}</output>
+          </form>
+        </article>
+
+        <article class="component-demo" id="selects">
+          <h3>Form-associated selects</h3>
+          <p>
+            <code>lw-label</code>, the selected control, and <code>lw-message</code> remain modular
+            light-DOM children while <code>lw-form-group</code> coordinates their relationships.
+          </p>
+          <form class="demo-form" data-demo-form aria-label="Select components demo">
+            <div class="demo-grid select-showcase">
+              <lw-form-group for="release-channel">
+                <lw-label>Release channel</lw-label>
+                <lw-select
+                  id="release-channel"
+                  class="customizable-select-demo"
+                  name="releaseChannel"
+                  autocomplete="off"
+                  customizable
+                >
+                  <option value="stable" selected>
+                    <span part="option-icon" data-picker-only aria-hidden="true">●</span>
+                    <span part="option-label">Stable</span>
+                    <small part="option-supporting" data-picker-only>Recommended</small>
+                  </option>
+                  <option value="preview">
+                    <span part="option-icon" data-picker-only aria-hidden="true">◐</span>
+                    <span part="option-label">Preview</span>
+                    <small part="option-supporting" data-picker-only>Early access</small>
+                  </option>
+                  <option value="experimental">
+                    <span part="option-icon" data-picker-only aria-hidden="true">◆</span>
+                    <span part="option-label">Experimental</span>
+                    <small part="option-supporting" data-picker-only>May change</small>
+                  </option>
+                </lw-select>
+                <lw-message>Choose the update channel for this project.</lw-message>
+              </lw-form-group>
+
+              <lw-form-group for="component-category">
+                <lw-label>Component category</lw-label>
+                <lw-select id="component-category" name="componentCategory" required>
+                  <option value="" selected>Choose a category</option>
+                  <optgroup label="Interactive">
+                    <option value="actions">Actions</option>
+                    <option value="selection">Selection</option>
+                    <option value="navigation">Navigation</option>
+                  </optgroup>
+                  <optgroup label="Structural">
+                    <option value="containers">Containers</option>
+                    <option value="foundations">Foundations</option>
+                  </optgroup>
+                </lw-select>
+                <lw-message>A category is required.</lw-message>
+              </lw-form-group>
+
+              <lw-form-group for="environment">
+                <lw-label>Unavailable environment</lw-label>
+                <lw-select id="environment" name="environment" disabled>
+                  <option selected>Production</option>
+                </lw-select>
+                <lw-message>Production changes are currently locked.</lw-message>
+              </lw-form-group>
+
+              <lw-form-group for="documentation-topics">
+                <lw-label>Documentation topics</lw-label>
+                <lw-select id="documentation-topics" name="topics" multiple size="4">
+                  <option value="accessibility" selected>Accessibility</option>
+                  <option value="composition">Composition</option>
+                  <option value="tokens" selected>Design tokens</option>
+                  <option value="testing">Testing</option>
+                </lw-select>
+                <lw-message>Use the platform modifier key to choose multiple topics.</lw-message>
+              </lw-form-group>
+            </div>
+            <div class="demo-row form-actions">
+              <lw-button type="submit" variant="primary">Submit select form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>
             <output class="form-output" data-form-output aria-live="polite">{}</output>
@@ -954,7 +1095,7 @@
                 intent.
               </p>
               <lw-card-footer>
-                <lw-button variant="primary">Review</lw-button>
+                <lw-button slot="actions" variant="primary">Review</lw-button>
               </lw-card-footer>
             </lw-card>
           </lw-card-group>
@@ -1023,58 +1164,67 @@
         <article class="component-demo" id="input-controls">
           <h3>Text and date/time inputs</h3>
           <p>
-            The form control family forwards native input types, validation constraints,
-            autocomplete, and submission values.
+            Modular labels and messages wrap any field control while native input types,
+            validation constraints, autocomplete, and submission values are preserved.
           </p>
           <form class="demo-form" data-demo-form aria-label="Input components demo">
             <div class="demo-grid">
-              <lw-form-control
-                label="Search"
-                name="search"
-                type="search"
-                placeholder="Search components"
-                required
-                message="Enter a component name before submitting."
-              ></lw-form-control>
-              <lw-form-control
-                label="Password"
-                name="password"
-                type="password"
-                required
-                message="Password is required for the demo form."
-              ></lw-form-control>
-              <lw-form-control
-                label="Date"
-                name="date"
-                type="date"
-              ></lw-form-control>
-              <lw-form-control
-                label="Date and time"
-                name="datetime"
-                type="datetime-local"
-              ></lw-form-control>
-              <lw-form-control
-                label="Month"
-                name="month"
-                type="month"
-              ></lw-form-control>
-              <lw-form-control
-                label="Week"
-                name="week"
-                type="week"
-              ></lw-form-control>
-              <lw-form-control
-                label="Release year"
-                name="releaseYear"
-                type="number"
-                min="2020"
-                max="2030"
-                step="1"
-                message="Use a four-digit year from 2020 through 2030."
-              ></lw-form-control>
+              <lw-form-group for="component-search">
+                <lw-label>Search</lw-label>
+                <lw-form-control
+                  id="component-search"
+                  name="search"
+                  type="search"
+                  placeholder="Search components"
+                  required
+                ></lw-form-control>
+                <lw-message>Enter a component name before submitting.</lw-message>
+              </lw-form-group>
+              <lw-form-group for="component-password">
+                <lw-label>Password</lw-label>
+                <lw-form-control
+                  id="component-password"
+                  name="password"
+                  type="password"
+                  required
+                ></lw-form-control>
+                <lw-message>Password is required for the demo form.</lw-message>
+              </lw-form-group>
+              <lw-form-group for="component-date">
+                <lw-label>Date</lw-label>
+                <lw-form-control id="component-date" name="date" type="date"></lw-form-control>
+              </lw-form-group>
+              <lw-form-group for="component-datetime">
+                <lw-label>Date and time</lw-label>
+                <lw-form-control
+                  id="component-datetime"
+                  name="datetime"
+                  type="datetime-local"
+                ></lw-form-control>
+              </lw-form-group>
+              <lw-form-group for="component-month">
+                <lw-label>Month</lw-label>
+                <lw-form-control id="component-month" name="month" type="month"></lw-form-control>
+              </lw-form-group>
+              <lw-form-group for="component-week">
+                <lw-label>Week</lw-label>
+                <lw-form-control id="component-week" name="week" type="week"></lw-form-control>
+              </lw-form-group>
+              <lw-form-group for="release-year">
+                <lw-label>Release year</lw-label>
+                <lw-form-control
+                  id="release-year"
+                  name="releaseYear"
+                  type="number"
+                  min="2020"
+                  max="2030"
+                  step="1"
+                ></lw-form-control>
+                <lw-message>Use a four-digit year from 2020 through 2030.</lw-message>
+              </lw-form-group>
             </div>
 
-            <div class="demo-row">
+            <div class="demo-row form-actions">
               <lw-button type="submit" variant="primary">Submit input form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>

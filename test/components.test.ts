@@ -10,10 +10,13 @@ import type { LwIcon } from '../src/components/icon/lw-icon/lw-icon';
 import type { LwLink } from '../src/components/link/lw-link/lw-link';
 import type { LwFormControl } from '../src/components/form/lw-form-control/lw-form-control';
 import type { LwFormGroup } from '../src/components/form/lw-form-group/lw-form-group';
+import type { LwLabel } from '../src/components/form/lw-label/lw-label';
+import type { LwMessage } from '../src/components/form/lw-message/lw-message';
 import type { LwCheckbox } from '../src/components/form/lw-checkbox/lw-checkbox';
 import type { LwRadio } from '../src/components/form/lw-radio/lw-radio';
 import type { LwSwitch } from '../src/components/form/lw-switch/lw-switch';
 import type { LwSlider } from '../src/components/form/lw-slider/lw-slider';
+import type { LwSelect } from '../src/components/form/lw-select/lw-select';
 import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
 import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
@@ -27,6 +30,9 @@ import type { LwSiteNavMenu } from '../src/components/navigation/lw-site-nav-men
 import type { LwSiteNavColumn } from '../src/components/navigation/lw-site-nav-column/lw-site-nav-column';
 import type { LwMenu } from '../src/components/menu/lw-menu/lw-menu';
 import type { LwMenuItem } from '../src/components/menu/lw-menu-item/lw-menu-item';
+import type { LwInlineAlert } from '../src/components/alert/lw-inline-alert/lw-inline-alert';
+import type { LwToast } from '../src/components/toast/lw-toast/lw-toast';
+import type { LwToastRegion } from '../src/components/toast/lw-toast-region/lw-toast-region';
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
@@ -77,13 +83,19 @@ describe('core components', () => {
       'lw-tab-panel',
       'lw-form-control',
       'lw-form-group',
+      'lw-label',
+      'lw-message',
       'lw-radio',
       'lw-checkbox',
       'lw-switch',
       'lw-slider',
+      'lw-select',
       'lw-tag',
       'lw-tooltip',
       'lw-alert',
+      'lw-inline-alert',
+      'lw-toast',
+      'lw-toast-region',
       'lw-progress'
     ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
   });
@@ -725,6 +737,81 @@ describe('status and feedback components', () => {
     expect(listener).toHaveBeenCalledOnce();
   });
 
+  it('keeps inline alerts persistent with consumer-owned structure', async () => {
+    const alert = await fixture<LwInlineAlert>(`
+      <lw-inline-alert state="warning" dismissible>
+        <strong slot="header">Review required</strong>
+        Confirm the changes.
+        <button slot="actions">Review</button>
+      </lw-inline-alert>
+    `);
+    await alert.updateComplete;
+    await nextFrame();
+
+    const dismissListener = vi.fn();
+    alert.addEventListener('lw-inline-alert-dismiss', dismissListener);
+
+    expect(alert.shadowRoot?.querySelector('section')?.getAttribute('role')).toBe('alert');
+    expect(alert.shadowRoot?.querySelector('section')?.getAttribute('aria-atomic')).toBe('true');
+    expect(alert.querySelector('[slot="header"]')?.textContent).toBe('Review required');
+    expect(alert.querySelector('[slot="actions"]')?.textContent).toBe('Review');
+
+    (alert.shadowRoot?.querySelector('.dismiss') as HTMLButtonElement).click();
+    await alert.updateComplete;
+
+    expect(alert.dismissed).toBe(true);
+    expect(dismissListener).toHaveBeenCalledOnce();
+  });
+
+  it('stacks labelled toasts and reports why a toast closed', async () => {
+    const region = await fixture<LwToastRegion>(`
+      <lw-toast-region aria-label="Notifications" placement="block-start-inline-end">
+        <lw-toast state="success" open>
+          Changes saved.
+          <button slot="actions">Undo</button>
+        </lw-toast>
+      </lw-toast-region>
+    `);
+    const toast = region.querySelector<LwToast>('lw-toast')!;
+    await Promise.all([region.updateComplete, toast.updateComplete]);
+    await nextFrame();
+
+    const closeListener = vi.fn();
+    toast.addEventListener('lw-toast-close', closeListener);
+
+    expect(region.getAttribute('role')).toBe('region');
+    expect(region.getAttribute('aria-label')).toBe('Notifications');
+    expect(toast.shadowRoot?.querySelector('section')?.getAttribute('role')).toBe('status');
+    expect(toast.shadowRoot?.querySelector('.actions')?.hasAttribute('hidden')).toBe(false);
+
+    (toast.shadowRoot?.querySelector('.dismiss') as HTMLButtonElement).click();
+    await toast.updateComplete;
+
+    expect(toast.open).toBe(false);
+    expect(closeListener).toHaveBeenCalledOnce();
+    expect(closeListener.mock.calls[0][0].detail).toEqual({ reason: 'dismiss' });
+  });
+
+  it('enforces the minimum toast reading time', async () => {
+    const toast = await fixture<LwToast>('<lw-toast timeout="1">Changes saved.</lw-toast>');
+    await toast.updateComplete;
+
+    vi.useFakeTimers();
+    try {
+      toast.show();
+      await toast.updateComplete;
+
+      vi.advanceTimersByTime(5999);
+      expect(toast.open).toBe(true);
+
+      vi.advanceTimersByTime(1);
+      await toast.updateComplete;
+      expect(toast.open).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('uses native progress for indeterminate and metered states', async () => {
     const busy = await fixture<HTMLElement>('<lw-progress label="Loading"></lw-progress>');
     expect(busy.shadowRoot?.querySelector('progress')?.hasAttribute('value')).toBe(false);
@@ -846,6 +933,129 @@ describe('tabs', () => {
 });
 
 describe('form controls', () => {
+  it('coordinates slotted options through an internal native select', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="channel">
+        <lw-label>Release channel</lw-label>
+        <lw-select id="channel" name="channel" required>
+          <option value="">Choose a channel</option>
+          <optgroup label="Available channels">
+            <option value="stable">Stable</option>
+            <option value="preview">Preview</option>
+          </optgroup>
+        </lw-select>
+        <lw-message>Choose one channel.</lw-message>
+      </lw-form-group>
+    `);
+    const wrapper = group.querySelector<LwSelect>('lw-select')!;
+    await Promise.all([group.updateComplete, wrapper.updateComplete]);
+    await nextFrame();
+
+    const select = wrapper.shadowRoot?.querySelector('select')!;
+    const label = group.querySelector<LwLabel>('lw-label')!;
+    const message = group.querySelector<LwMessage>('lw-message')!;
+
+    expect(select.id).toBeTruthy();
+    expect(label.slot).toBe('label');
+    expect(message.slot).toBe('message');
+    expect(label.htmlFor).toBe(wrapper.id);
+    expect(label.id).toBeTruthy();
+    expect(message.id).toBeTruthy();
+    expect(wrapper.hasAttribute('aria-labelledby')).toBe(false);
+    expect(wrapper.getAttribute('aria-describedby')).toBe(message.id);
+    expect(select.getAttribute('aria-label')).toBe('Release channel');
+    expect(select.getAttribute('aria-description')).toBe('Choose one channel.');
+    expect(select.querySelector('optgroup')?.label).toBe('Available channels');
+    expect(Array.from(select.options, (option) => option.value)).toEqual(['', 'stable', 'preview']);
+    expect(wrapper.options).toHaveLength(3);
+
+    select.value = 'preview';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+
+    expect(wrapper.value).toBe('preview');
+    expect(wrapper.selectedOptions[0].value).toBe('preview');
+    expect(wrapper.hasAttribute('data-invalid')).toBe(false);
+  });
+
+  it('delegates value, focus, and required validity to the internal select', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="density">
+        <lw-label>Density</lw-label>
+        <lw-select id="density" name="density" required>
+          <option value="">Choose density</option>
+          <option value="compact">Compact</option>
+        </lw-select>
+        <lw-message>Choose one value.</lw-message>
+      </lw-form-group>
+    `);
+    const wrapper = group.querySelector<LwSelect>('lw-select')!;
+    await Promise.all([group.updateComplete, wrapper.updateComplete]);
+    await nextFrame();
+
+    const select = wrapper.shadowRoot?.querySelector('select')!;
+    expect(select.required).toBe(true);
+    expect(select.checkValidity()).toBe(false);
+
+    wrapper.focus();
+    expect(wrapper.shadowRoot?.activeElement).toBe(select);
+
+    wrapper.value = 'compact';
+    expect(select.value).toBe('compact');
+    expect(wrapper.selectedOptions[0].value).toBe('compact');
+    expect(wrapper.hasAttribute('data-invalid')).toBe(false);
+  });
+
+  it('builds the platform customizable-select anatomy from rich slotted options', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="custom-channel">
+        <lw-label>Release channel</lw-label>
+        <lw-select id="custom-channel" name="channel" customizable>
+          <option value="stable" selected>
+            <span part="option-icon" data-picker-only>✓</span>
+            <span part="option-label">Stable</span>
+          </option>
+          <option value="preview">
+            <span part="option-icon" data-picker-only>◐</span>
+            <span part="option-label">Preview</span>
+          </option>
+        </lw-select>
+      </lw-form-group>
+    `);
+    const wrapper = group.querySelector<LwSelect>('lw-select')!;
+    await Promise.all([group.updateComplete, wrapper.updateComplete]);
+    await nextFrame();
+
+    const select = wrapper.shadowRoot?.querySelector('select')!;
+    expect(select.classList.contains('customizable')).toBe(true);
+    expect(select.firstElementChild?.localName).toBe('button');
+    expect(select.querySelector('selectedcontent')).toBeTruthy();
+    expect(select.querySelector('option [part="option-icon"]')?.textContent).toBe('✓');
+    expect(select.querySelector('option')?.getAttribute('part')).toContain('option');
+  });
+
+  it('reuses modular label and message anatomy with a text form control', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="email-address">
+        <lw-label>Email address</lw-label>
+        <lw-form-control id="email-address" name="email" type="email"></lw-form-control>
+        <lw-message>Use your work email.</lw-message>
+      </lw-form-group>
+    `);
+    const wrapper = group.querySelector<LwFormControl>('lw-form-control')!;
+    const label = group.querySelector<LwLabel>('lw-label')!;
+    const message = group.querySelector<LwMessage>('lw-message')!;
+    await Promise.all([group.updateComplete, wrapper.updateComplete]);
+    await nextFrame();
+
+    const input = wrapper.shadowRoot?.querySelector('input')!;
+
+    expect(label.htmlFor).toBe(wrapper.id);
+    expect(wrapper.hasAttribute('aria-labelledby')).toBe(false);
+    expect(wrapper.getAttribute('aria-describedby')).toBe(message.id);
+    expect(input.getAttribute('aria-label')).toBe('Email address');
+    expect(input.getAttribute('aria-description')).toBe('Use your work email.');
+  });
+
   it('stacks grouped controls vertically by default', async () => {
     const group = await fixture<LwFormGroup>(`
       <lw-form-group label="Options">
@@ -903,14 +1113,20 @@ describe('form controls', () => {
   });
 
   it('provides a dedicated slider component for range input behavior', async () => {
-    const slider = await fixture<LwSlider>(
-      '<lw-slider label="Intensity" name="intensity" value="40" min="0" max="100" step="5" message="Choose an intensity."></lw-slider>'
-    );
-    await slider.updateComplete;
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="intensity">
+        <lw-label>Intensity</lw-label>
+        <lw-slider id="intensity" name="intensity" value="40" min="0" max="100" step="5"></lw-slider>
+        <lw-message>Choose an intensity.</lw-message>
+      </lw-form-group>
+    `);
+    const slider = group.querySelector<LwSlider>('lw-slider')!;
+    const message = group.querySelector<LwMessage>('lw-message')!;
+    await Promise.all([group.updateComplete, slider.updateComplete]);
+    await nextFrame();
 
     const input = slider.shadowRoot?.querySelector('input') as HTMLInputElement;
     const output = slider.shadowRoot?.querySelector('output') as HTMLOutputElement;
-    const message = slider.shadowRoot?.querySelector('.message') as HTMLElement;
 
     expect(input.type).toBe('range');
     expect(input.name).toBe('intensity');
@@ -918,7 +1134,9 @@ describe('form controls', () => {
     expect(input.min).toBe('0');
     expect(input.max).toBe('100');
     expect(input.step).toBe('5');
-    expect(input.getAttribute('aria-describedby')).toBe(message.id);
+    expect(slider.getAttribute('aria-describedby')).toBe(message.id);
+    expect(input.getAttribute('aria-label')).toBe('Intensity');
+    expect(input.getAttribute('aria-description')).toBe('Choose an intensity.');
     expect(output.value).toBe('40');
 
     input.value = '65';

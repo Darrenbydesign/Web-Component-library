@@ -2,6 +2,15 @@
   display: block;
 }
 
+.field {
+  display: grid;
+  gap: var(--lw-sys-spacing-gap-control);
+}
+
+::slotted(lw-message[slot="message"]) {
+  --lw-message-color: var(--lw-sys-text-color-muted);
+}
+
 fieldset {
   border: var(--lw-sys-border-width-subtle) solid var(--lw-comp-form-group-container-border-color);
   border-radius: var(--lw-comp-form-group-container-border-radius);
@@ -20,6 +29,14 @@ legend {
 .description {
   color: var(--lw-sys-text-color-muted);
   font-size: var(--lw-sys-typography-font-size-supporting);
+}
+
+:host(:has([data-invalid])) .description {
+  color: var(--lw-sys-feedback-color-danger-text);
+}
+
+:host(:has([data-invalid])) ::slotted(lw-message[slot="message"]) {
+  --lw-message-color: var(--lw-sys-feedback-color-danger-text);
 }
 
 .controls {

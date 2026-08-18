@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lw-comp-toast-region-gap);
+  inline-size: min(
+    var(--lw-comp-toast-container-max-inline-size),
+    calc(100dvi - (2 * var(--lw-comp-toast-region-inset)))
+  );
+  max-block-size: calc(100dvb - (2 * var(--lw-comp-toast-region-inset)));
+  pointer-events: none;
+  position: fixed;
+  z-index: var(--lw-comp-toast-region-z-index);
+}
+
+:host([placement="block-start-inline-start"]) {
+  inset-block-start: var(--lw-comp-toast-region-inset);
+  inset-inline-start: var(--lw-comp-toast-region-inset);
+}
+
+:host([placement="block-start-inline-end"]) {
+  inset-block-start: var(--lw-comp-toast-region-inset);
+  inset-inline-end: var(--lw-comp-toast-region-inset);
+}
+
+:host([placement="block-end-inline-start"]) {
+  inset-block-end: var(--lw-comp-toast-region-inset);
+  inset-inline-start: var(--lw-comp-toast-region-inset);
+}
+
+:host([placement="block-end-inline-end"]) {
+  inset-block-end: var(--lw-comp-toast-region-inset);
+  inset-inline-end: var(--lw-comp-toast-region-inset);
+}
+
+::slotted(lw-toast) {
+  pointer-events: auto;
+}

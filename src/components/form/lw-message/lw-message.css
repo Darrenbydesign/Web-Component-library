@@ -1,0 +1,9 @@
+:host {
+  color: var(--lw-message-color, var(--lw-sys-text-color-muted));
+  display: block;
+  font-size: var(--lw-message-font-size, var(--lw-sys-typography-font-size-supporting));
+}
+
+div {
+  color: inherit;
+}

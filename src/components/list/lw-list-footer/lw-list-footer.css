@@ -15,5 +15,6 @@ footer {
   align-items: center;
   display: inline-flex;
   gap: var(--lw-sys-spacing-gap-control);
+  justify-content: var(--lw-comp-action-container-justify-content);
   margin-inline-start: auto;
 }

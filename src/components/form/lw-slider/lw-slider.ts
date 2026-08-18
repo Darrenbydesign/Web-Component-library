@@ -1,9 +1,10 @@
 import { LitElement, html } from 'lit';
-import { customElement, property, query } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import { FormAssociatedController, redispatchNativeEvent } from '../utils/form-utils';
+import type { LwFormFieldContext } from '../lw-form-group/lw-form-group';
 import cssText from './lw-slider.css?raw';
 
 @customElement('lw-slider')
@@ -17,6 +18,8 @@ export class LwSlider extends LitElement {
   private readonly controlId = `lw-slider-${++LwSlider.nextId}`;
   private readonly messageId = `${this.controlId}-message`;
   private readonly outputId = `${this.controlId}-value`;
+  @state() private fieldLabel = '';
+  @state() private fieldMessage = '';
 
   @property({ reflect: true }) name = '';
   @property({ reflect: true }) value = '50';
@@ -59,6 +62,11 @@ export class LwSlider extends LitElement {
     this.inputElement?.focus(options);
   }
 
+  setFormFieldContext({ label, message }: LwFormFieldContext) {
+    this.fieldLabel = label?.textContent?.trim() ?? '';
+    this.fieldMessage = message?.textContent?.trim() ?? '';
+  }
+
   private handleInput = (event: Event) => {
     this.value = (event.currentTarget as HTMLInputElement).value;
     this.syncFormValue();
@@ -89,8 +97,8 @@ export class LwSlider extends LitElement {
 
   render() {
     return html`
-      <label for=${this.controlId}>
-        ${this.label ? html`<span>${this.label}</span>` : null}
+      <label for=${this.controlId} class=${this.fieldLabel ? 'value-only' : ''}>
+        ${this.label && !this.fieldLabel ? html`<span>${this.label}</span>` : null}
         <output id=${this.outputId} for=${this.controlId}>${this.value}</output>
       </label>
       <input
@@ -101,6 +109,8 @@ export class LwSlider extends LitElement {
         min=${ifDefined(this.min || undefined)}
         max=${ifDefined(this.max || undefined)}
         step=${ifDefined(this.step || undefined)}
+        aria-label=${ifDefined(this.fieldLabel || undefined)}
+        aria-description=${ifDefined(this.fieldMessage || undefined)}
         aria-describedby=${ifDefined(this.message ? this.messageId : undefined)}
         aria-invalid=${ifDefined(this.invalid ? 'true' : undefined)}
         ?disabled=${this.disabled}

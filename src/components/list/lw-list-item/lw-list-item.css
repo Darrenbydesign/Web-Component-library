@@ -22,7 +22,7 @@
   align-items: center;
   display: inline-flex;
   gap: var(--lw-sys-spacing-gap-control);
-  justify-content: end;
+  justify-content: var(--lw-comp-action-container-justify-content);
 }
 
 ::slotted([slot="media"]) {
@@ -42,6 +42,6 @@
 
   .actions {
     grid-column: 2;
-    justify-content: start;
+    justify-content: var(--lw-comp-action-container-justify-content);
   }
 }

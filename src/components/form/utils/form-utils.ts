@@ -29,11 +29,11 @@ export class FormAssociatedController {
     this.internals = getElementInternals(host);
   }
 
-  setValue(value: FormData | File | string | null) {
-    this.internals.setFormValue(value);
+  setValue(value: FormData | File | string | null, state?: FormData | File | string | null) {
+    this.internals.setFormValue(value, state);
   }
 
-  setValidity(control?: HTMLInputElement) {
+  setValidity(control?: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
     if (!control) return false;
 
     this.internals.setValidity(control.validity, control.validationMessage, control);

@@ -19,8 +19,8 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 | Category | Existing families |
 | --- | --- |
 | Actions | Button with icon-only and toggle states, link, command menu |
-| Notification and feedback | Alert popover, tag, tooltip, progress |
-| Selection | Checkbox, radio, switch, slider, form group |
+| Notification and feedback | Alert popover, inline alert, toast and toast region, tag, tooltip, progress |
+| Selection | Checkbox, radio, switch, slider, select, form group |
 | Navigation | Site navigation, side navigation, tabs |
 | Containers | Button group, card, list |
 | Inputs | Single-line, number, search, and date/time form control |
@@ -30,9 +30,6 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 
 | Category | Candidate | Disposition | Why it is a system primitive |
 | --- | --- | --- | --- |
-| Notification and feedback | Inline alert/banner | Extend `lw-alert` or share an alert foundation | The current alert is trigger-anchored, leaving no persistent page-level message presentation. |
-| Notification and feedback | Toast and toast region | Add | Brief post-action notifications need consistent announcement, stacking, dismissal, action, and minimum reading-time behavior. |
-| Selection | Select | Add, native-backed | Choosing one value from a fixed set is foundational form behavior not covered by the current input wrapper. |
 | Navigation | Breadcrumbs | Add | Hierarchical location recurs across content, settings, documentation, and administration surfaces. |
 | Containers | Dialog | Add, native `<dialog>` foundation | Modal content needs consistent labeling, focus placement, focus return, dismissal, and consumer-owned actions. |
 | Containers | Accordion/disclosure | Add only where native `<details>` plus tokens is insufficient | Repeated reveal/hide sections are broadly reusable; the component must earn its API through grouping or coordinated state. |

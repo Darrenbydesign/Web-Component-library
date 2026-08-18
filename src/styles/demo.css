@@ -538,6 +538,53 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 
+.select-showcase {
+  inline-size: 100%;
+}
+
+.customizable-select-demo {
+  --lw-select-checkmark-color: var(--lw-sys-brand-color-primary);
+  --lw-select-option-background-hover: var(--lw-sys-surface-color-muted);
+  --lw-select-option-background-selected: var(--lw-sys-feedback-color-info-surface);
+  --lw-select-picker-border-color: var(--lw-sys-brand-color-primary);
+  --lw-select-picker-shadow: 0 0.75rem 2rem rgb(15 23 42 / 18%);
+}
+
+.customizable-select-demo::part(option-icon) {
+  color: var(--lw-sys-brand-color-primary);
+  inline-size: 1.25rem;
+  text-align: center;
+}
+
+.customizable-select-demo::part(option-supporting) {
+  color: var(--lw-sys-text-color-muted);
+  margin-inline-start: auto;
+}
+
+.inline-alert-showcase,
+.toast-showcase {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-actions {
+  inline-size: 100%;
+  justify-content: end;
+}
+
+.toast-region-preview {
+  inline-size: 100%;
+  max-block-size: none;
+  position: static;
+}
+
+.toast-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .themed-card {
   --lw-comp-card-container-background: #eff6ff;
   --lw-comp-card-container-border-color: #2563eb;

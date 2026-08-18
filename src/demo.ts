@@ -38,10 +38,28 @@ document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) =>
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const values = Object.fromEntries(new FormData(form).entries());
+    const values: Record<string, FormDataEntryValue | FormDataEntryValue[]> = {};
+
+    for (const [name, value] of new FormData(form)) {
+      const existingValue = values[name];
+      if (existingValue === undefined) values[name] = value;
+      else if (Array.isArray(existingValue)) existingValue.push(value);
+      else values[name] = [existingValue, value];
+    }
 
     if (output) {
       output.value = JSON.stringify(values, null, 2);
     }
+  });
+});
+
+document.querySelectorAll<HTMLElement>('[data-toast-trigger]').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const targetId = trigger.dataset.toastTrigger;
+    const toast = targetId
+      ? document.getElementById(targetId) as (HTMLElement & { show?: () => void }) | null
+      : null;
+
+    toast?.show?.();
   });
 });

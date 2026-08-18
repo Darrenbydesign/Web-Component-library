@@ -1,5 +1,5 @@
 import { LitElement, html } from "lit";
-import { customElement, property, query } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 
 import {
@@ -8,6 +8,7 @@ import {
   tokenStyles,
 } from "../../../styles/style-utils";
 import { FormAssociatedController, redispatchNativeEvent } from "../utils/form-utils";
+import type { LwFormFieldContext } from "../lw-form-group/lw-form-group";
 import cssText from "./lw-form-control.css?raw";
 
 // Dedicated elements cover button, checkbox, radio, range, and image use cases.
@@ -35,6 +36,8 @@ export class LwFormControl extends LitElement {
   private initialValue = "";
   private readonly controlId = `lw-form-control-${++LwFormControl.nextId}`;
   private readonly messageId = `${this.controlId}-message`;
+  @state() private fieldLabel = "";
+  @state() private fieldMessage = "";
 
   @property({ reflect: true }) type: LwFormControlType = "text";
   @property({ reflect: true }) name = "";
@@ -81,6 +84,11 @@ export class LwFormControl extends LitElement {
     this.inputElement?.focus(options);
   }
 
+  setFormFieldContext({ label, message }: LwFormFieldContext) {
+    this.fieldLabel = label?.textContent?.trim() ?? "";
+    this.fieldMessage = message?.textContent?.trim() ?? "";
+  }
+
   private handleInput = (event: Event) => {
     this.value = (event.currentTarget as HTMLInputElement).value;
     this.syncFormValue();
@@ -112,7 +120,7 @@ export class LwFormControl extends LitElement {
   render() {
     return html`
       <label>
-        ${this.label ? html`<span>${this.label}</span>` : null}
+        ${this.label && !this.fieldLabel ? html`<span>${this.label}</span>` : null}
         <input
           class="control"
           id=${this.controlId}
@@ -120,6 +128,8 @@ export class LwFormControl extends LitElement {
           name=${ifDefined(this.name || undefined)}
           .value=${this.value}
           placeholder=${ifDefined(this.placeholder || undefined)}
+          aria-label=${ifDefined(this.fieldLabel || undefined)}
+          aria-description=${ifDefined(this.fieldMessage || undefined)}
           aria-describedby=${ifDefined(this.message ? this.messageId : undefined)}
           aria-invalid=${ifDefined(this.invalid ? "true" : undefined)}
           min=${ifDefined(this.min || undefined)}

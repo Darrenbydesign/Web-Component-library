@@ -13,6 +13,10 @@ label {
   justify-content: space-between;
 }
 
+.value-only {
+  justify-content: flex-end;
+}
+
 output {
   color: var(--lw-sys-text-color-muted);
   font-size: var(--lw-sys-typography-font-size-supporting);

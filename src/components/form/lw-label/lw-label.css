@@ -1,0 +1,11 @@
+:host {
+  color: var(--lw-label-color, var(--lw-sys-text-color-default));
+  cursor: pointer;
+  display: block;
+  font-weight: var(--lw-label-font-weight, var(--lw-ref-font-weight-semibold));
+}
+
+label {
+  color: inherit;
+  cursor: inherit;
+}

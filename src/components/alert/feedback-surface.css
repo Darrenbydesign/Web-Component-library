@@ -1,0 +1,36 @@
+:host {
+  --feedback-surface-accent: var(--lw-sys-border-color-strong);
+  --feedback-surface-background: var(--lw-sys-surface-color-muted);
+  --feedback-surface-text: var(--lw-sys-text-color-default);
+}
+
+:host([state="info"]) {
+  --feedback-surface-accent: var(--lw-sys-feedback-color-info);
+  --feedback-surface-background: var(--lw-sys-feedback-color-info-surface);
+  --feedback-surface-text: var(--lw-sys-feedback-color-info-text);
+}
+
+:host([state="success"]) {
+  --feedback-surface-accent: var(--lw-sys-feedback-color-success);
+  --feedback-surface-background: var(--lw-sys-feedback-color-success-surface);
+  --feedback-surface-text: var(--lw-sys-feedback-color-success-text);
+}
+
+:host([state="warning"]) {
+  --feedback-surface-accent: var(--lw-sys-feedback-color-warning);
+  --feedback-surface-background: var(--lw-sys-feedback-color-warning-surface);
+  --feedback-surface-text: var(--lw-sys-feedback-color-warning-text);
+}
+
+:host([state="error"]) {
+  --feedback-surface-accent: var(--lw-sys-feedback-color-danger);
+  --feedback-surface-background: var(--lw-sys-feedback-color-danger-surface);
+  --feedback-surface-text: var(--lw-sys-feedback-color-danger-text);
+}
+
+.feedback-surface {
+  background: var(--feedback-surface-background);
+  border: var(--lw-sys-border-width-default) solid var(--feedback-surface-accent);
+  color: var(--feedback-surface-text);
+  font-family: inherit;
+}

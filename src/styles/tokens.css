@@ -235,6 +235,7 @@
   --lw-comp-control-state-opacity-disabled: var(--lw-sys-state-opacity-disabled);
   --lw-comp-control-content-gap: var(--lw-sys-spacing-gap-control);
   --lw-comp-control-content-padding-inline: var(--lw-sys-spacing-inline-control);
+  --lw-comp-action-container-justify-content: end;
   --lw-comp-button-container-background-default: var(--lw-sys-surface-color-default);
   --lw-comp-button-container-background-hover: var(--lw-sys-surface-color-muted);
   --lw-comp-button-container-background-active: var(--lw-comp-control-container-background-active);
@@ -264,6 +265,10 @@
   --lw-comp-icon-size-large: 1.25em;
   --lw-comp-link-label-color-active: var(--lw-sys-action-color-primary-active);
   --lw-comp-tag-container-min-block-size: var(--lw-ref-size-175);
+  --lw-comp-toast-container-max-inline-size: 28rem;
+  --lw-comp-toast-region-gap: var(--lw-sys-spacing-gap-component);
+  --lw-comp-toast-region-inset: var(--lw-sys-spacing-inset-component);
+  --lw-comp-toast-region-z-index: 1000;
   --lw-comp-progress-indicator-color: var(--lw-sys-action-color-primary-default);
   --lw-comp-progress-track-background: var(--lw-sys-surface-color-muted);
   --lw-comp-progress-track-border-color: var(--lw-sys-border-color-strong);
@@ -276,6 +281,7 @@
   --lw-comp-card-content-gap: var(--lw-sys-spacing-gap-component);
   --lw-comp-card-content-padding: var(--lw-sys-spacing-inset-component);
   --lw-comp-card-footer-border-color: var(--lw-sys-border-color-subtle);
+  --lw-comp-card-footer-action-gap: var(--lw-sys-spacing-gap-control);
   --lw-comp-card-group-layout-gap: var(--lw-sys-spacing-gap-component);
   --lw-comp-card-group-item-min-inline-size: 16rem;
   --lw-comp-card-media-container-background: var(--lw-sys-surface-color-muted);

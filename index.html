@@ -591,6 +591,29 @@
           <p>Native links, lists, disclosures, and tabs that orient people and move them through content.</p>
         </header>
 
+        <article class="component-demo" id="breadcrumbs">
+          <h3>Breadcrumbs</h3>
+          <p>
+            The container owns the navigation landmark and ordered-list structure while consumers
+            keep link destinations, text, and the current-page state in light DOM.
+          </p>
+          <div class="breadcrumb-showcase">
+            <lw-breadcrumbs>
+              <lw-breadcrumb-item><a href="#navigation">Components</a></lw-breadcrumb-item>
+              <lw-breadcrumb-item><a href="#site-navigation">Navigation</a></lw-breadcrumb-item>
+              <lw-breadcrumb-item current><span>Breadcrumbs</span></lw-breadcrumb-item>
+            </lw-breadcrumbs>
+            <lw-breadcrumbs
+              label="Project location"
+              style="--lw-breadcrumbs-separator: '›'; --lw-breadcrumbs-item-gap: 0.75rem"
+            >
+              <lw-breadcrumb-item><a href="#containers">Projects</a></lw-breadcrumb-item>
+              <lw-breadcrumb-item><a href="#cards">Component library</a></lw-breadcrumb-item>
+              <lw-breadcrumb-item current><span>Release review</span></lw-breadcrumb-item>
+            </lw-breadcrumbs>
+          </div>
+        </article>
+
         <article id="site-navigation" class="component-demo">
           <h3>Site navigation</h3>
           <div class="site-nav-demo-intro">
@@ -934,6 +957,59 @@
           <p>Composable structures that organize consumer-owned headings, media, content, and actions.</p>
         </header>
 
+        <article class="component-demo" id="dialogs">
+          <h3>Dialog</h3>
+          <p>
+            A native modal dialog coordinates focus, Escape dismissal, focus return, and
+            consumer-owned heading, body, close control, and actions.
+          </p>
+          <div class="demo-row">
+            <lw-button variant="primary" data-dialog-trigger="publish-dialog">Review release</lw-button>
+          </div>
+          <lw-dialog id="publish-dialog">
+            <h2 slot="heading">Publish this component release?</h2>
+            <lw-button slot="close" icon-only data-dialog-close>
+              <span aria-hidden="true">×</span>
+              <span class="sr-only">Close publish dialog</span>
+            </lw-button>
+            <p>
+              Publishing makes the new navigation and input components available to every
+              consuming project.
+            </p>
+            <lw-button slot="actions" data-dialog-close>Cancel</lw-button>
+            <lw-button
+              slot="actions"
+              variant="primary"
+              data-dialog-close
+              data-dialog-value="publish"
+              data-dialog-initial-focus
+            >Publish release</lw-button>
+          </lw-dialog>
+        </article>
+
+        <article class="component-demo" id="disclosures">
+          <h3>Native accordion disclosure</h3>
+          <p>
+            Grouped native <code>&lt;details name="…"&gt;</code> already supplies exclusive
+            accordion state, keyboard behavior, and consumer-owned summary/content semantics,
+            so the roadmap does not add a redundant custom element.
+          </p>
+          <div class="native-accordion">
+            <details name="component-anatomy" open>
+              <summary>Consumer-owned summary</summary>
+              <p>The summary remains a native control and exposes its platform behavior directly.</p>
+            </details>
+            <details name="component-anatomy">
+              <summary>Exclusive group state</summary>
+              <p>Opening this disclosure closes the other member with the same name.</p>
+            </details>
+            <details name="component-anatomy">
+              <summary>Library tokens, native markup</summary>
+              <p>Consumers can style the native pattern without adopting another component API.</p>
+            </details>
+          </div>
+        </article>
+
         <article class="component-demo" id="button-groups">
           <h3>Button groups</h3>
           <p>
@@ -1226,6 +1302,48 @@
 
             <div class="demo-row form-actions">
               <lw-button type="submit" variant="primary">Submit input form</lw-button>
+              <lw-button type="reset">Reset</lw-button>
+            </div>
+            <output class="form-output" data-form-output aria-live="polite">{}</output>
+          </form>
+        </article>
+
+        <article class="component-demo" id="textareas">
+          <h3>Textarea</h3>
+          <p>
+            Multi-line input uses the same modular form-group, label, and message composition as
+            other controls while preserving native validation, reset, resize, and submission behavior.
+          </p>
+          <form class="demo-form" data-demo-form aria-label="Textarea component demo">
+            <div class="demo-grid">
+              <lw-form-group for="release-notes">
+                <lw-label>Release notes</lw-label>
+                <lw-textarea
+                  id="release-notes"
+                  name="releaseNotes"
+                  placeholder="Describe the component changes"
+                  rows="5"
+                  minlength="12"
+                  maxlength="500"
+                  required
+                ></lw-textarea>
+                <lw-message>Use at least 12 characters; up to 500 characters are accepted.</lw-message>
+              </lw-form-group>
+              <lw-form-group for="readonly-summary">
+                <lw-label>Generated summary</lw-label>
+                <lw-textarea
+                  id="readonly-summary"
+                  name="summary"
+                  rows="5"
+                  resize="none"
+                  readonly
+                  value="Breadcrumbs, dialog, and textarea are ready for review."
+                ></lw-textarea>
+                <lw-message>This generated value is read-only and cannot be resized.</lw-message>
+              </lw-form-group>
+            </div>
+            <div class="demo-row form-actions">
+              <lw-button type="submit" variant="primary">Submit textarea form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>
             <output class="form-output" data-form-output aria-live="polite">{}</output>

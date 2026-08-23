@@ -21,19 +21,19 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 | Actions | Button with icon-only and toggle states, link, command menu |
 | Notification and feedback | Alert popover, inline alert, toast and toast region, tag, tooltip, progress |
 | Selection | Checkbox, radio, switch, slider, select, form group |
-| Navigation | Site navigation, side navigation, tabs |
-| Containers | Button group, card, list |
-| Inputs | Single-line, number, search, and date/time form control |
+| Navigation | Site navigation, side navigation, tabs, breadcrumbs |
+| Containers | Button group, card, list, dialog; native grouped disclosure pattern |
+| Inputs | Single-line, multi-line, number, search, and date/time form controls |
 | Foundations | Icon, inherited themes, semantic and component tokens |
 
-## Priority 1: core coverage gaps
+## Priority 1: completed core coverage
 
 | Category | Candidate | Disposition | Why it is a system primitive |
 | --- | --- | --- | --- |
-| Navigation | Breadcrumbs | Add | Hierarchical location recurs across content, settings, documentation, and administration surfaces. |
-| Containers | Dialog | Add, native `<dialog>` foundation | Modal content needs consistent labeling, focus placement, focus return, dismissal, and consumer-owned actions. |
-| Containers | Accordion/disclosure | Add only where native `<details>` plus tokens is insufficient | Repeated reveal/hide sections are broadly reusable; the component must earn its API through grouping or coordinated state. |
-| Inputs | Textarea | Add, native-backed | Multi-line entry has distinct sizing, validation, resize, and form behavior from the current internal `<input>`. |
+| Navigation | Breadcrumbs | Added | `lw-breadcrumbs` and `lw-breadcrumb-item` provide landmark, ordered-list, separator, and current-item coordination around consumer-owned destinations and content. |
+| Containers | Dialog | Added, native `<dialog>` foundation | `lw-dialog` coordinates modal display, visible-title naming, focus placement and return, Escape dismissal, and consumer-owned close controls and actions. |
+| Containers | Accordion/disclosure | Use native HTML | Grouped `<details name="…">` now supplies exclusive state without replacing native summary, keyboard, and content semantics; the demo and browser test document this pattern. |
+| Inputs | Textarea | Added, native-backed | `lw-textarea` supplies multi-line sizing, validation, resize, reset, form association, and the shared `lw-form-group` label/message contract. |
 
 ## Priority 2: investigate after core coverage
 
@@ -53,6 +53,7 @@ The current taxonomy lacks a home for compact read-only representations. Start w
 ## Deliberate non-components
 
 - Keep dividers, spacers, stacks, grids, skip links, and plain popovers as semantic HTML, CSS utilities, or documented composition.
+- Keep accordion/disclosure as native `<details>` and `<summary>` markup, using a shared `name` for exclusive groups, until a recurring requirement exceeds the platform contract.
 - Keep steppers, wizards, timelines, empty states, dashboards, and date-range pickers as product patterns until multiple unrelated consumers establish a stable contract.
 - Do not add a custom date picker while the existing native date and time input coverage satisfies the requirement.
 

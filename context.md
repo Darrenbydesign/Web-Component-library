@@ -34,6 +34,10 @@ Most importantly, success means the components feel like dependable extensions o
 - Tests that inspect only internal implementation details and miss what users or assistive technologies experience.
 - Premature abstractions based on a single use case.
 
+## Detailed authoring context
+
+Use [`component-structure/INDEX.md`](component-structure/INDEX.md) to load the specific guidance needed for CSS styling, custom-element boundaries, subcomponents, slots and light DOM, composition, or properties and variants. These files record the library's current structural decisions. [`references.md`](references.md) records sources of inspiration, not architectural authority.
+
 ## Our decision rule
 
 A new component belongs in the library when it solves a recurring problem, adds meaningful accessibility or interaction behavior, has a stable composition model, and provides more value than native HTML with the existing design tokens.

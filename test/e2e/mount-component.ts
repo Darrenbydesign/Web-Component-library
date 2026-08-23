@@ -9,7 +9,9 @@ export async function mountComponent(page: Page, markup: string, selector: strin
   }, markup);
 
   await page.locator(selector).evaluate(async (element) => {
-    await customElements.whenDefined(element.localName);
+    if (element.localName.includes('-')) {
+      await customElements.whenDefined(element.localName);
+    }
 
     const component = element as HTMLElement & { updateComplete?: Promise<unknown> };
     await component.updateComplete;

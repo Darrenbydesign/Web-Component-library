@@ -122,6 +122,16 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
+    "./components/navigation/lw-breadcrumbs": {
+      "types": "./dist/components/navigation/lw-breadcrumbs/lw-breadcrumbs.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-breadcrumb-item": {
+      "types": "./dist/components/navigation/lw-breadcrumb-item/lw-breadcrumb-item.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
     "./components/menu/lw-menu": {
       "types": "./dist/components/menu/lw-menu/lw-menu.d.ts",
       "import": "./dist/lw-components.js",
@@ -192,6 +202,11 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
+    "./components/form/lw-textarea": {
+      "types": "./dist/components/form/lw-textarea/lw-textarea.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
     "./components/tag/lw-tag": {
       "types": "./dist/components/tag/lw-tag/lw-tag.d.ts",
       "import": "./dist/lw-components.js",
@@ -224,6 +239,11 @@
     },
     "./components/progress/lw-progress": {
       "types": "./dist/components/progress/lw-progress/lw-progress.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/dialog/lw-dialog": {
+      "types": "./dist/components/dialog/lw-dialog/lw-dialog.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     }

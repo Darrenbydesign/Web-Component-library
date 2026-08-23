@@ -83,8 +83,11 @@ test.describe('demo component catalog', () => {
     await inputs.getByLabel('Password').fill('demo-password');
     await inputs.getByRole('button', { name: 'Submit input form' }).click();
 
-    await expect(inputs.locator('[data-form-output]')).toContainText('"search": "tooltip"');
-    await expect(inputs.locator('[data-form-output]')).not.toContainText('"density"');
+    const inputOutput = inputs
+      .locator('form[aria-label="Input components demo"]')
+      .locator('[data-form-output]');
+    await expect(inputOutput).toContainText('"search": "tooltip"');
+    await expect(inputOutput).not.toContainText('"density"');
   });
 
   test('keeps the category catalog within a narrow viewport', async ({ page }) => {

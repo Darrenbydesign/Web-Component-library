@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+ol {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lw-breadcrumbs-row-gap, var(--lw-sys-spacing-gap-control));
+  list-style: none;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}

@@ -63,3 +63,14 @@ document.querySelectorAll<HTMLElement>('[data-toast-trigger]').forEach((trigger)
     toast?.show?.();
   });
 });
+
+document.querySelectorAll<HTMLElement>('[data-dialog-trigger]').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const targetId = trigger.dataset.dialogTrigger;
+    const dialog = targetId
+      ? document.getElementById(targetId) as (HTMLElement & { showModal?: (invoker?: HTMLElement) => void }) | null
+      : null;
+
+    dialog?.showModal?.(trigger);
+  });
+});

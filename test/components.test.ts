@@ -17,6 +17,7 @@ import type { LwRadio } from '../src/components/form/lw-radio/lw-radio';
 import type { LwSwitch } from '../src/components/form/lw-switch/lw-switch';
 import type { LwSlider } from '../src/components/form/lw-slider/lw-slider';
 import type { LwSelect } from '../src/components/form/lw-select/lw-select';
+import type { LwTextarea } from '../src/components/form/lw-textarea/lw-textarea';
 import type { LwTab } from '../src/components/tabs/lw-tab/lw-tab';
 import type { LwTabItem } from '../src/components/tabs/lw-tab-item/lw-tab-item';
 import type { LwTabPanel } from '../src/components/tabs/lw-tab-panel/lw-tab-panel';
@@ -28,6 +29,9 @@ import type { LwSiteNav } from '../src/components/navigation/lw-site-nav/lw-site
 import type { LwSiteNavItem } from '../src/components/navigation/lw-site-nav-item/lw-site-nav-item';
 import type { LwSiteNavMenu } from '../src/components/navigation/lw-site-nav-menu/lw-site-nav-menu';
 import type { LwSiteNavColumn } from '../src/components/navigation/lw-site-nav-column/lw-site-nav-column';
+import type { LwBreadcrumbItem } from '../src/components/navigation/lw-breadcrumb-item/lw-breadcrumb-item';
+import type { LwBreadcrumbs } from '../src/components/navigation/lw-breadcrumbs/lw-breadcrumbs';
+import type { LwDialog } from '../src/components/dialog/lw-dialog/lw-dialog';
 import type { LwMenu } from '../src/components/menu/lw-menu/lw-menu';
 import type { LwMenuItem } from '../src/components/menu/lw-menu-item/lw-menu-item';
 import type { LwInlineAlert } from '../src/components/alert/lw-inline-alert/lw-inline-alert';
@@ -76,6 +80,8 @@ describe('core components', () => {
       'lw-site-nav-item',
       'lw-site-nav-menu',
       'lw-site-nav-column',
+      'lw-breadcrumbs',
+      'lw-breadcrumb-item',
       'lw-menu',
       'lw-menu-item',
       'lw-tab',
@@ -90,13 +96,15 @@ describe('core components', () => {
       'lw-switch',
       'lw-slider',
       'lw-select',
+      'lw-textarea',
       'lw-tag',
       'lw-tooltip',
       'lw-alert',
       'lw-inline-alert',
       'lw-toast',
       'lw-toast-region',
-      'lw-progress'
+      'lw-progress',
+      'lw-dialog'
     ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
   });
 
@@ -1221,5 +1229,63 @@ describe('form controls', () => {
 
     expect(toggle.checked).toBe(true);
     expect(switchInput.getAttribute('role')).toBe('switch');
+  });
+
+  it('composes breadcrumbs as a labelled ordered list and manages the current item', async () => {
+    const breadcrumbs = await fixture<LwBreadcrumbs>(`
+      <lw-breadcrumbs label="Project location">
+        <lw-breadcrumb-item><a href="/projects">Projects</a></lw-breadcrumb-item>
+        <lw-breadcrumb-item current><span>Component library</span></lw-breadcrumb-item>
+      </lw-breadcrumbs>
+    `);
+    const items = Array.from(breadcrumbs.querySelectorAll<LwBreadcrumbItem>('lw-breadcrumb-item'));
+    await Promise.all([breadcrumbs.updateComplete, ...items.map((item) => item.updateComplete)]);
+
+    expect(breadcrumbs.shadowRoot?.querySelector('nav')?.getAttribute('aria-label')).toBe('Project location');
+    expect(breadcrumbs.shadowRoot?.querySelector('ol')).toBeTruthy();
+    expect(items.every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
+    expect(items[1].querySelector('span')?.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('derives the dialog name from consumer-owned heading content', async () => {
+    const dialog = await fixture<LwDialog>(`
+      <lw-dialog>
+        <h2 slot="heading">Delete component?</h2>
+        <p>This action cannot be undone.</p>
+        <button slot="actions" data-dialog-close>Cancel</button>
+      </lw-dialog>
+    `);
+    await dialog.updateComplete;
+    await nextFrame();
+
+    const nativeDialog = dialog.shadowRoot?.querySelector('dialog');
+    expect(nativeDialog?.getAttribute('aria-label')).toBe('Delete component?');
+    expect(dialog.shadowRoot?.querySelector('slot[name="heading"]')).toBeTruthy();
+    expect(dialog.shadowRoot?.querySelector('slot[name="actions"]')).toBeTruthy();
+  });
+
+  it('coordinates textarea value, form context, and native constraints', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="notes">
+        <lw-label>Release notes</lw-label>
+        <lw-textarea id="notes" name="notes" rows="6" minlength="4" maxlength="80" required></lw-textarea>
+        <lw-message>Enter at least four characters.</lw-message>
+      </lw-form-group>
+    `);
+    const textarea = group.querySelector<LwTextarea>('lw-textarea')!;
+    await Promise.all([group.updateComplete, textarea.updateComplete]);
+    await nextFrame();
+
+    const control = textarea.shadowRoot?.querySelector('textarea') as HTMLTextAreaElement;
+    expect(control.getAttribute('aria-label')).toBe('Release notes');
+    expect(control.getAttribute('aria-description')).toBe('Enter at least four characters.');
+    expect(control.rows).toBe(6);
+    expect(control.minLength).toBe(4);
+    expect(control.maxLength).toBe(80);
+
+    control.value = 'Ready for review';
+    control.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await textarea.updateComplete;
+    expect(textarea.value).toBe('Ready for review');
   });
 });

@@ -1,0 +1,22 @@
+:host {
+  align-items: center;
+  color: var(--lw-sys-text-color-muted);
+  display: inline-flex;
+  gap: var(--lw-breadcrumbs-item-gap, var(--lw-sys-spacing-gap-control));
+  min-inline-size: 0;
+}
+
+:host(:not(:last-child))::after {
+  color: var(--lw-breadcrumbs-separator-color, var(--lw-sys-text-color-muted));
+  content: var(--lw-breadcrumbs-separator, "/");
+}
+
+::slotted(a) {
+  color: var(--lw-breadcrumbs-link-color, var(--lw-sys-text-color-default));
+}
+
+::slotted([aria-current="page"]) {
+  color: var(--lw-sys-text-color-default);
+  font-weight: var(--lw-ref-font-weight-semibold);
+  text-decoration: none;
+}

@@ -177,6 +177,41 @@ body {
   }
 }
 
+.breadcrumb-showcase {
+  border: 1px solid var(--demo-border);
+  border-radius: 0.625rem;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.native-accordion {
+  border: 1px solid var(--demo-border);
+  border-radius: 0.625rem;
+  overflow: clip;
+
+  & details + details {
+    border-block-start: 1px solid var(--demo-border);
+  }
+
+  & summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 1rem;
+  }
+
+  & summary:focus-visible {
+    outline: 3px solid var(--demo-focus);
+    outline-offset: -3px;
+  }
+
+  & p {
+    color: var(--demo-muted);
+    margin: 0;
+    padding: 0 1rem 1rem;
+  }
+}
+
 .button-group-showcase {
   display: grid;
   gap: 1rem;

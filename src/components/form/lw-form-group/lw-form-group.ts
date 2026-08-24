@@ -1,7 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { classMap } from 'lit/directives/class-map.js';
 
 import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-form-group.css?raw';
@@ -14,6 +13,7 @@ export interface LwFormFieldContext {
 }
 
 interface LwFormFieldControl extends HTMLElement {
+  activateFromLabel?: () => void;
   setFormFieldContext?: (context: LwFormFieldContext) => void;
 }
 
@@ -51,8 +51,13 @@ export class LwFormGroup extends LitElement {
     ) ?? null;
   }
 
-  private handleLabelClick = () => {
-    this.getFieldControl()?.focus();
+  private handleLabelClick = (event: MouseEvent) => {
+    if (event.defaultPrevented) return;
+
+    const control = this.getFieldControl();
+    if (control?.activateFromLabel) control.activateFromLabel();
+    else control?.focus();
+    event.preventDefault();
   };
 
   connectedCallback() {
@@ -87,11 +92,11 @@ export class LwFormGroup extends LitElement {
 
     const label = Array.from(this.children).find(
       (element): element is HTMLElement =>
-        element instanceof HTMLElement && element.localName === 'lw-label'
+        element instanceof HTMLElement && element.slot === 'label'
     ) ?? null;
     const message = Array.from(this.children).find(
       (element): element is HTMLElement =>
-        element instanceof HTMLElement && element.localName === 'lw-message'
+        element instanceof HTMLElement && element.slot === 'message'
     ) ?? null;
 
     const labelledBy = new Set(
@@ -101,7 +106,9 @@ export class LwFormGroup extends LitElement {
 
     if (label) {
       if (!label.id) label.id = this.labelId;
-      label.setAttribute('for', this.htmlFor);
+      if ('htmlFor' in label && !(label as HTMLLabelElement).htmlFor) {
+        (label as HTMLLabelElement).htmlFor = this.htmlFor;
+      }
       if (!control.setFormFieldContext) labelledBy.add(label.id);
       this.connectedLabelId = label.id;
     } else {
@@ -131,36 +138,27 @@ export class LwFormGroup extends LitElement {
   };
 
   render() {
-    const controlsClasses = {
-      controls: true,
-      'controls-horizontal': this.orientation === 'horizontal'
-    };
-
     if (this.htmlFor) {
       return html`
-        <div class="field">
-          <div class="field-label" @click=${this.handleLabelClick}>
-            <slot name="label" @slotchange=${this.syncFieldContext}></slot>
-          </div>
-          <div class="controls" data-orientation="vertical">
-            <slot @slotchange=${this.syncFieldContext}></slot>
-          </div>
-          <div class="field-message">
-            <slot name="message" @slotchange=${this.syncFieldContext}></slot>
-          </div>
-        </div>
+        <slot
+          name="label"
+          @click=${this.handleLabelClick}
+          @slotchange=${this.syncFieldContext}
+        ></slot>
+        <slot @slotchange=${this.syncFieldContext}></slot>
+        <slot name="message" @slotchange=${this.syncFieldContext}></slot>
       `;
     }
 
     return html`
       <fieldset aria-describedby=${ifDefined(this.hasDescription ? this.descriptionId : undefined)}>
         <legend><slot name="label">${this.label || nothing}</slot></legend>
-        <div class="description" id=${this.descriptionId}>
-          <slot name="description" @slotchange=${this.handleDescriptionSlotChange}>${this.description || nothing}</slot>
-        </div>
-        <div class=${classMap(controlsClasses)} data-orientation=${this.orientation}>
-          <slot></slot>
-        </div>
+        <slot
+          name="description"
+          id=${this.descriptionId}
+          @slotchange=${this.handleDescriptionSlotChange}
+        >${this.description || nothing}</slot>
+        <slot></slot>
       </fieldset>
     `;
   }

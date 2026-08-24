@@ -19,11 +19,11 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 | Category | Existing families |
 | --- | --- |
 | Actions | Button with icon-only and toggle states, link, command menu |
-| Notification and feedback | Alert popover, inline alert, toast and toast region, tag, tooltip, progress |
+| Notification and feedback | Alert popover, inline alert, toast and toast region, tag/badge, tooltip, progress |
 | Selection | Checkbox, radio, switch, slider, select, form group |
 | Navigation | Site navigation, side navigation, tabs, breadcrumbs |
 | Containers | Button group, card, list, dialog; native grouped disclosure pattern |
-| Inputs | Single-line, multi-line, number, search, and date/time form controls |
+| Inputs | Single-line, multi-line, number, search, date/time, file, and color form controls |
 | Foundations | Icon, inherited themes, semantic and component tokens |
 
 ## Priority 1: completed core coverage
@@ -44,11 +44,15 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 | Navigation | Pagination | Prefer a container around native links; add only when responsive and current-page behavior needs a shared contract. |
 | Containers | Drawer | Investigate a generic overlay container after dialog; do not extract the site-navigation drawer prematurely. |
 | Notification and feedback | Skeleton or alternate loading indicator | Investigate alongside existing indeterminate progress so each presentation has clear semantics. |
-| Inputs | File input | Add only if native-backed labeling, status, and validation can remain separate from an upload workflow. |
+| Inputs | File input | Implemented as a native-backed `lw-form-control` type; upload workflow remains consumer-owned. |
 
 ## Missing category to validate: data display
 
-The current taxonomy lacks a home for compact read-only representations. Start with a badge/status indicator because count and state semantics recur broadly. Treat avatars as a later candidate. Keep tables as consumer-owned native `<table>` markup with a styling/composition contract until sorting, selection, or virtualization requirements justify component behavior.
+The current taxonomy lacks a home for compact read-only representations. The existing `lw-tag` now covers badge/status presentation through a `variant="badge"` mode because count and state semantics recur broadly. Treat avatars as a later candidate. Keep tables as consumer-owned native `<table>` markup with a styling/composition contract until sorting, selection, or virtualization requirements justify component behavior.
+
+### Table decision
+
+Do not add `lw-table` yet. A wrapper around a slotted native table cannot style its cells through the component boundary or improve table semantics, and a custom row/cell anatomy would duplicate native markup while making caption, header association, and responsive behavior less reliable. Revisit the component when unrelated consumers establish a shared behavior contract for sorting, selection, column visibility, virtualization, or equivalent coordination; until then, document and style native table composition at the consumer boundary.
 
 ## Deliberate non-components
 

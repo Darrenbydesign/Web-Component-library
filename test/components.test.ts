@@ -711,6 +711,13 @@ describe('status and feedback components', () => {
     expect(action.shadowRoot?.querySelector('button')?.type).toBe('button');
   });
 
+  it('supports compact badge presentation without adding implicit roles', async () => {
+    const badge = await fixture<HTMLElement>('<lw-tag variant="badge" state="info">7</lw-tag>');
+    expect(badge.getAttribute('variant')).toBe('badge');
+    expect(badge.shadowRoot?.querySelector('span')).toBeTruthy();
+    expect(badge.shadowRoot?.querySelector('[role]')).toBeFalsy();
+  });
+
   it('connects tooltips to consumer-owned triggers', async () => {
     const tooltip = await fixture<HTMLElement>('<lw-tooltip content="Helpful detail" placement="inline-end"><button slot="tooltip-trigger">Help</button></lw-tooltip>');
     await nextFrame();
@@ -1064,6 +1071,31 @@ describe('form controls', () => {
     expect(input.getAttribute('aria-description')).toBe('Use your work email.');
   });
 
+  it('coordinates native slotted labels and messages without wrapper elements', async () => {
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="native-email">
+        <label slot="label">Native email</label>
+        <lw-form-control id="native-email" type="email"></lw-form-control>
+        <small slot="message">Use a valid address.</small>
+      </lw-form-group>
+    `);
+    const control = group.querySelector<LwFormControl>('lw-form-control')!;
+    const label = group.querySelector('label')!;
+    const message = group.querySelector('small')!;
+    await Promise.all([group.updateComplete, control.updateComplete]);
+    await nextFrame();
+
+    const input = control.shadowRoot?.querySelector('input')!;
+    expect(label.htmlFor).toBe(control.id);
+    expect(control.getAttribute('aria-describedby')).toBe(message.id);
+    expect(input.getAttribute('aria-label')).toBe('Native email');
+    expect(input.getAttribute('aria-description')).toBe('Use a valid address.');
+    expect(group.shadowRoot?.querySelectorAll('div')).toHaveLength(0);
+
+    label.click();
+    expect(control.shadowRoot?.activeElement).toBe(input);
+  });
+
   it('stacks grouped controls vertically by default', async () => {
     const group = await fixture<LwFormGroup>(`
       <lw-form-group label="Options">
@@ -1073,12 +1105,11 @@ describe('form controls', () => {
     `);
     await group.updateComplete;
 
-    const controls = group.shadowRoot?.querySelector('.controls');
+    const controls = group.shadowRoot?.querySelector('fieldset > slot:not([name])');
 
     expect(group.orientation).toBe('vertical');
     expect(group.getAttribute('orientation')).toBe('vertical');
-    expect(controls?.getAttribute('data-orientation')).toBe('vertical');
-    expect(controls?.classList.contains('controls-horizontal')).toBe(false);
+    expect(controls).toBeTruthy();
   });
 
   it('supports horizontal grouped controls as an explicit escape hatch', async () => {
@@ -1090,15 +1121,14 @@ describe('form controls', () => {
     `);
     await group.updateComplete;
 
-    const controls = group.shadowRoot?.querySelector('.controls');
+    const controls = group.shadowRoot?.querySelector('fieldset > slot:not([name])');
 
     expect(group.orientation).toBe('horizontal');
-    expect(controls?.getAttribute('data-orientation')).toBe('horizontal');
-    expect(controls?.classList.contains('controls-horizontal')).toBe(true);
+    expect(controls).toBeTruthy();
   });
 
   it('keeps form-control value in sync with the native input', async () => {
-    const control = await fixture<LwFormControl>('<lw-form-control name="query" label="Search" type="search"></lw-form-control>');
+    const control = await fixture<LwFormControl>('<lw-form-control name="query" type="search"></lw-form-control>');
     await control.updateComplete;
     const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
 
@@ -1111,7 +1141,7 @@ describe('form controls', () => {
 
   it('passes supported date and time input types through to the native input', async () => {
     for (const type of ['date', 'datetime-local', 'month', 'time', 'week'] as const) {
-      const control = await fixture<LwFormControl>(`<lw-form-control label="${type}" type="${type}"></lw-form-control>`);
+      const control = await fixture<LwFormControl>(`<lw-form-control type="${type}"></lw-form-control>`);
       await control.updateComplete;
 
       const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
@@ -1156,17 +1186,24 @@ describe('form controls', () => {
   });
 
   it('exposes form-control messages and invalid state to the native input', async () => {
-    const control = await fixture<LwFormControl>(
-      '<lw-form-control name="email" label="Email" required message="Email is required"></lw-form-control>'
-    );
-    await control.updateComplete;
+    const group = await fixture<LwFormGroup>(`
+      <lw-form-group for="required-email">
+        <lw-label>Email</lw-label>
+        <lw-form-control id="required-email" name="email" required></lw-form-control>
+        <lw-message>Email is required</lw-message>
+      </lw-form-group>
+    `);
+    const control = group.querySelector<LwFormControl>('lw-form-control')!;
+    const message = group.querySelector<LwMessage>('lw-message')!;
+    await Promise.all([group.updateComplete, control.updateComplete]);
+    await nextFrame();
 
     const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
-    const message = control.shadowRoot?.querySelector('.message') as HTMLElement;
 
     expect(input.id).toBeTruthy();
     expect(message.id).toBeTruthy();
-    expect(input.getAttribute('aria-describedby')).toBe(message.id);
+    expect(control.getAttribute('aria-describedby')).toBe(message.id);
+    expect(input.getAttribute('aria-description')).toBe('Email is required');
     expect(input.getAttribute('aria-invalid')).toBe('true');
   });
 
@@ -1179,7 +1216,7 @@ describe('form controls', () => {
     await group.updateComplete;
 
     const fieldset = group.shadowRoot?.querySelector('fieldset');
-    const description = group.shadowRoot?.querySelector('.description') as HTMLElement;
+    const description = group.shadowRoot?.querySelector('slot[name="description"]') as HTMLElement;
 
     expect(fieldset?.getAttribute('aria-describedby')).toBe(description.id);
 
@@ -1193,7 +1230,7 @@ describe('form controls', () => {
     await slottedGroup.updateComplete;
 
     const slottedFieldset = slottedGroup.shadowRoot?.querySelector('fieldset');
-    const slottedDescription = slottedGroup.shadowRoot?.querySelector('.description') as HTMLElement;
+    const slottedDescription = slottedGroup.shadowRoot?.querySelector('slot[name="description"]') as HTMLElement;
 
     expect(slottedFieldset?.getAttribute('aria-describedby')).toBe(slottedDescription.id);
   });
@@ -1229,6 +1266,45 @@ describe('form controls', () => {
 
     expect(toggle.checked).toBe(true);
     expect(switchInput.getAttribute('role')).toBe('switch');
+  });
+
+  it('passes file and color input options through to native inputs', async () => {
+    const file = await fixture<LwFormControl>(
+      '<lw-form-control type="file" accept="image/*" multiple></lw-form-control>',
+    );
+    const fileInput = file.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(fileInput.type).toBe('file');
+    expect(fileInput.accept).toBe('image/*');
+    expect(fileInput.multiple).toBe(true);
+    expect(fileInput.value).toBe('');
+
+    const color = await fixture<LwFormControl>('<lw-form-control type="color"></lw-form-control>');
+    const colorInput = color.shadowRoot?.querySelector('input') as HTMLInputElement;
+    expect(colorInput.type).toBe('color');
+    expect(colorInput.value).toBe('#000000');
+  });
+
+  it('activates file and color inputs once when their modular labels are selected', async () => {
+    for (const type of ['file', 'color'] as const) {
+      const group = await fixture<LwFormGroup>(`
+        <lw-form-group for="${type}-control">
+          <lw-label>${type} control</lw-label>
+          <lw-form-control id="${type}-control" type="${type}"></lw-form-control>
+        </lw-form-group>
+      `);
+      const control = group.querySelector<LwFormControl>('lw-form-control')!;
+      const label = group.querySelector<LwLabel>('lw-label')!;
+      await Promise.all([group.updateComplete, control.updateComplete, label.updateComplete]);
+      await nextFrame();
+
+      const input = control.shadowRoot?.querySelector('input') as HTMLInputElement;
+      const activation = vi.fn();
+      input.addEventListener('click', activation);
+      label.shadowRoot?.querySelector('label')?.click();
+
+      expect(activation).toHaveBeenCalledTimes(1);
+      expect(control.shadowRoot?.activeElement).toBe(input);
+    }
   });
 
   it('composes breadcrumbs as a labelled ordered list and manages the current item', async () => {

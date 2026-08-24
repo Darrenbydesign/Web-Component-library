@@ -247,7 +247,7 @@
           <div class="feedback-example">
             <div>
               <h4>Tags</h4>
-              <p>Static notification tags and native-button actionable tags across semantic states.</p>
+              <p>Static notification tags, applied count badges, and native-button actionable tags across semantic states.</p>
             </div>
             <div class="demo-row">
               <lw-tag>New</lw-tag>
@@ -255,6 +255,11 @@
               <lw-tag state="success">Product ready</lw-tag>
               <lw-tag state="warning">Review</lw-tag>
               <lw-tag state="error">Blocked</lw-tag>
+            </div>
+            <div class="demo-row">
+              <lw-tag variant="badge" state="info">7</lw-tag>
+              <lw-tag variant="badge" state="success">Ready</lw-tag>
+              <lw-tag variant="badge" state="warning">Review</lw-tag>
             </div>
             <div class="demo-row">
               <lw-tag actionable>All products</lw-tag>
@@ -756,7 +761,10 @@
                     </lw-side-nav-item>
                   </lw-side-nav-list>
                 </lw-side-nav-item>
-                <lw-side-nav-item><a href="#changelog">Changelog</a></lw-side-nav-item>
+                <lw-side-nav-item>
+                  <a href="#changelog">Changelog</a>
+                  <lw-tag slot="supporting-text" variant="badge" state="info">3</lw-tag>
+                </lw-side-nav-item>
                 <small slot="footer">Plain footer sits quietly in the flow.</small>
               </lw-side-nav>
             </article>
@@ -1238,10 +1246,11 @@
         </header>
 
         <article class="component-demo" id="input-controls">
-          <h3>Text and date/time inputs</h3>
+          <h3>Text, date/time, file, and color inputs</h3>
           <p>
-            Modular labels and messages wrap any field control while native input types,
-            validation constraints, autocomplete, and submission values are preserved.
+            Native or <code>lw-*</code> labels and messages remain consumer-owned slotted siblings while
+            input types, validation constraints, autocomplete, file selection, color values, and submission
+            values are preserved.
           </p>
           <form class="demo-form" data-demo-form aria-label="Input components demo">
             <div class="demo-grid">
@@ -1297,6 +1306,26 @@
                   step="1"
                 ></lw-form-control>
                 <lw-message>Use a four-digit year from 2020 through 2030.</lw-message>
+              </lw-form-group>
+              <lw-form-group for="reference-image">
+                <lw-label>Reference image</lw-label>
+                <lw-form-control
+                  id="reference-image"
+                  name="referenceImage"
+                  type="file"
+                  accept="image/*"
+                ></lw-form-control>
+                <lw-message>Choose an image to include with the form submission.</lw-message>
+              </lw-form-group>
+              <lw-form-group for="accent-color">
+                <label slot="label">Accent color</label>
+                <lw-form-control
+                  id="accent-color"
+                  name="accentColor"
+                  type="color"
+                  value="#6750a4"
+                ></lw-form-control>
+                <small slot="message">Native label and message elements use the same slot contract.</small>
               </lw-form-group>
             </div>
 

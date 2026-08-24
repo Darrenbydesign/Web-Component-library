@@ -35,6 +35,25 @@ Examples:
 - Card and list families combine named anatomy subcomponents with default body content.
 - `lw-form-group` composes a slotted label, control, and message rather than making field content properties of the control.
 
+## Field-container composition
+
+Form fields use a compositional field-container pattern:
+
+- The input component owns its native control, value, validity, focus, disabled state, and form participation.
+- `lw-form-group` owns layout and the label/message relationships that must cross a shadow boundary.
+- The consumer owns visible field content as slotted siblings. A label or message may be an `lw-label`/`lw-message` component or an appropriate native element with `slot="label"`/`slot="message"`.
+- Input components do not duplicate that content with `label` or `message` string properties or render internal field-content wrappers.
+
+```html
+<lw-form-group for="email">
+  <label slot="label">Email</label>
+  <lw-form-control id="email" name="email" type="email"></lw-form-control>
+  <small slot="message">Use your work email.</small>
+</lw-form-group>
+```
+
+This is also a separation-of-concerns rule: the control remains usable behavior, the group provides composition and communication, and the content remains consumer-authored.
+
 ## Accessible content
 
 - Slotted visible text should supply the accessible name whenever possible.

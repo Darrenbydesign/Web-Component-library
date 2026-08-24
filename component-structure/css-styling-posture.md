@@ -27,6 +27,16 @@ Use private custom properties such as `--_lw-*` only for calculations or state p
 
 The `lw-button` and `lw-button-group` relationship is the model: the button host owns its shape, its native button fills that shape like water, and the group changes the hosts' contextual corners and border overlap without restyling separate internal boxes.
 
+## Avoid redundant internal containers
+
+- Do not render an internal wrapper when the custom-element host can own the same layout, surface, spacing, or container responsibility.
+- Add an internal element only when it contributes native semantics, behavior, clipping, positioning, or a distinct stable part that the host cannot provide.
+- Prefer direct slots over wrappers whose only job is to name or space a slotted region. The host can lay out label, control, and message slots directly.
+- Keep semantic native containers when they add meaning. For example, a true multi-control `lw-form-group` may retain a `<fieldset>` and `<legend>`, while a single-field group should not render `.field`, `.field-label`, `.controls`, or `.field-message` divs.
+- Apply the same test to every family: prefer `lw-card` as the card container over `lw-card > div.card-container`, unless the inner element has a responsibility the host cannot fulfill.
+
+An internal wrapper must have an explainable responsibility beyond making the stylesheet easier to write.
+
 ## Layout and responsive behavior
 
 - Use logical properties such as `inline-size`, `block-size`, `margin-inline`, and `inset-block-end` so direction and writing mode are not hard-coded.
@@ -60,6 +70,7 @@ The `lw-button` and `lw-button-group` relationship is the model: the button host
 - Physical-direction names such as `left` and `right` when `start` and `end` express the intent.
 - Raw color values for reusable states when semantic tokens exist.
 - Duplicate borders, radii, or backgrounds on both host and internal control.
+- Internal container elements that duplicate the host's box or exist only as styling hooks.
 - Text truncation or hidden overflow as the default answer to a component that should reflow.
 - Theme classes or attributes copied into every shadow tree by JavaScript.
 - CSS selectors that depend on undocumented consumer DOM depth.

@@ -2,9 +2,19 @@
   display: block;
 }
 
-.field {
+:host([for]) {
   display: grid;
   gap: var(--lw-sys-spacing-gap-control);
+}
+
+::slotted([slot="label"]) {
+  color: var(--lw-sys-text-color-default);
+  font-weight: var(--lw-ref-font-weight-semibold);
+}
+
+::slotted([slot="message"]) {
+  color: var(--lw-sys-text-color-muted);
+  font-size: var(--lw-sys-typography-font-size-supporting);
 }
 
 ::slotted(lw-message[slot="message"]) {
@@ -26,12 +36,14 @@ legend {
   padding: 0 var(--lw-sys-spacing-gap-control);
 }
 
-.description {
+slot[name="description"] {
   color: var(--lw-sys-text-color-muted);
+  display: block;
   font-size: var(--lw-sys-typography-font-size-supporting);
 }
 
-:host(:has([data-invalid])) .description {
+:host(:has([data-invalid])) slot[name="description"],
+:host(:has([data-invalid])) ::slotted([slot="message"]) {
   color: var(--lw-sys-feedback-color-danger-text);
 }
 
@@ -39,13 +51,13 @@ legend {
   --lw-message-color: var(--lw-sys-feedback-color-danger-text);
 }
 
-.controls {
+fieldset > slot:not([name]) {
   align-items: var(--lw-comp-form-group-control-list-alignment);
   display: grid;
   gap: var(--lw-comp-form-group-control-list-gap);
 }
 
-.controls-horizontal {
+:host([orientation="horizontal"]) fieldset > slot:not([name]) {
   align-items: start;
   display: flex;
   flex-wrap: wrap;

@@ -52,6 +52,7 @@ String label properties are appropriate only when a semantic container truly nee
 
 - Keep implementation-only state private or reactive state rather than expanding public properties.
 - Render the smallest internal structure that preserves native semantics and supports the layout contract.
+- Let the host serve as the container when it already owns the component box; do not add an internal `div` solely for layout or styling.
 - Observe light-DOM changes only when the component must coordinate direct children, labels, current state, or native control sources.
 - Avoid deep ownership of arbitrary descendants. Coordinate direct family members and let nested components own themselves.
 - Treat browser support fallbacks as progressive enhancement. Do not replace a sound native baseline solely to make every browser's presentation identical.

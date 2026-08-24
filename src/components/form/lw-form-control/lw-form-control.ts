@@ -24,7 +24,9 @@ export type LwFormControlType =
   | "tel"
   | "url"
   | "number"
-  | "time";
+  | "time"
+  | "file"
+  | "color";
 
 @customElement("lw-form-control")
 export class LwFormControl extends LitElement {
@@ -35,20 +37,20 @@ export class LwFormControl extends LitElement {
   private formController: FormAssociatedController;
   private initialValue = "";
   private readonly controlId = `lw-form-control-${++LwFormControl.nextId}`;
-  private readonly messageId = `${this.controlId}-message`;
   @state() private fieldLabel = "";
   @state() private fieldMessage = "";
 
   @property({ reflect: true }) type: LwFormControlType = "text";
   @property({ reflect: true }) name = "";
   @property({ reflect: true }) value = "";
-  @property({ reflect: true }) label = "";
   @property({ reflect: true }) placeholder = "";
   @property({ reflect: true }) min = "";
   @property({ reflect: true }) max = "";
   @property({ reflect: true }) step = "";
   @property({ reflect: true }) autocomplete = "";
-  @property({ reflect: true }) message = "";
+  @property({ reflect: true }) accept = "";
+  @property({ reflect: true }) capture = "";
+  @property({ type: Boolean, reflect: true }) multiple = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) required = false;
   @property({ type: Boolean, reflect: true }) readonly = false;
@@ -73,6 +75,7 @@ export class LwFormControl extends LitElement {
 
   formResetCallback() {
     this.value = this.initialValue;
+    if (this.type === "file" && this.inputElement) this.inputElement.value = "";
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -84,24 +87,60 @@ export class LwFormControl extends LitElement {
     this.inputElement?.focus(options);
   }
 
+  activateFromLabel() {
+    const input = this.inputElement;
+    if (!input || input.disabled) return;
+
+    input.focus();
+    if (this.type !== "file" && this.type !== "color") return;
+
+    if (typeof input.showPicker === "function") {
+      try {
+        input.showPicker();
+        return;
+      } catch {
+        // Fall through when the browser exposes showPicker but cannot use it here.
+      }
+    }
+
+    input.click();
+  }
+
   setFormFieldContext({ label, message }: LwFormFieldContext) {
     this.fieldLabel = label?.textContent?.trim() ?? "";
     this.fieldMessage = message?.textContent?.trim() ?? "";
   }
 
   private handleInput = (event: Event) => {
-    this.value = (event.currentTarget as HTMLInputElement).value;
+    const input = event.currentTarget as HTMLInputElement;
+    this.value = this.type === "file" ? "" : input.value;
     this.syncFormValue();
     redispatchNativeEvent(this, "input");
   };
 
   private handleChange = () => {
     this.syncValidity();
+    this.syncFormValue();
     redispatchNativeEvent(this, "change");
   };
 
   private syncFormValue() {
-    this.formController.setValue(this.value);
+    if (this.type === "file") {
+      const files = this.inputElement?.files;
+      if (!this.name || !files?.length) {
+        this.formController.setValue(null);
+        return;
+      }
+
+      const formData = new FormData();
+      for (const file of Array.from(files)) formData.append(this.name, file, file.name);
+      this.formController.setValue(formData, formData);
+      return;
+    }
+
+    this.formController.setValue(
+      this.type === "color" ? this.value || this.inputElement?.value || "#000000" : this.value,
+    );
   }
 
   private syncValidity() {
@@ -119,31 +158,29 @@ export class LwFormControl extends LitElement {
 
   render() {
     return html`
-      <label>
-        ${this.label && !this.fieldLabel ? html`<span>${this.label}</span>` : null}
-        <input
-          class="control"
-          id=${this.controlId}
-          type=${this.type}
-          name=${ifDefined(this.name || undefined)}
-          .value=${this.value}
-          placeholder=${ifDefined(this.placeholder || undefined)}
-          aria-label=${ifDefined(this.fieldLabel || undefined)}
-          aria-description=${ifDefined(this.fieldMessage || undefined)}
-          aria-describedby=${ifDefined(this.message ? this.messageId : undefined)}
-          aria-invalid=${ifDefined(this.invalid ? "true" : undefined)}
-          min=${ifDefined(this.min || undefined)}
-          max=${ifDefined(this.max || undefined)}
-          step=${ifDefined(this.step || undefined)}
-          autocomplete=${ifDefined(this.autocomplete || undefined)}
-          ?disabled=${this.disabled}
-          ?required=${this.required}
-          ?readonly=${this.readonly}
-          @input=${this.handleInput}
-          @change=${this.handleChange}
-        />
-      </label>
-      ${this.message ? html`<div class="message" id=${this.messageId}>${this.message}</div>` : null}
+      <input
+        class="control"
+        id=${this.controlId}
+        type=${this.type}
+        name=${ifDefined(this.name || undefined)}
+        .value=${this.type === "file" ? "" : this.type === "color" ? this.value || "#000000" : this.value}
+        placeholder=${ifDefined(this.placeholder || undefined)}
+        aria-label=${ifDefined(this.fieldLabel || undefined)}
+        aria-description=${ifDefined(this.fieldMessage || undefined)}
+        aria-invalid=${ifDefined(this.invalid ? "true" : undefined)}
+        min=${ifDefined(this.min || undefined)}
+        max=${ifDefined(this.max || undefined)}
+        step=${ifDefined(this.step || undefined)}
+        autocomplete=${ifDefined(this.autocomplete || undefined)}
+        accept=${ifDefined(this.accept || undefined)}
+        capture=${ifDefined(this.capture || undefined)}
+        ?disabled=${this.disabled}
+        ?required=${this.required}
+        ?multiple=${this.multiple}
+        ?readonly=${this.readonly}
+        @input=${this.handleInput}
+        @change=${this.handleChange}
+      />
     `;
   }
 }

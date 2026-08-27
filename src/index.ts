@@ -8,6 +8,7 @@ export * from "./components/card/lw-card-header/lw-card-header";
 export * from "./components/card/lw-card-media/lw-card-media";
 export * from "./components/card/lw-card/lw-card";
 export * from "./components/dialog/lw-dialog/lw-dialog";
+export * from "./components/data/lw-table/lw-table";
 export * from "./components/form/lw-checkbox/lw-checkbox";
 export * from "./components/form/lw-form-control/lw-form-control";
 export * from "./components/form/lw-form-group/lw-form-group";

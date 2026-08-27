@@ -15,6 +15,12 @@
 - [Naming Tokens in Design Systems — Nathan Curtis](https://medium.com/eightshapes-llc/naming-tokens-in-design-systems-9e86c7444676)
 - [Authoring Component Documentation — Nathan Curtis](https://medium.com/eightshapes-llc/authoring-component-documentation-6f894b498b88)
 
+## Responsive table accessibility
+
+- [Responsive data tables that are both accessible and easy to use — Kevin Powell](https://www.youtube.com/watch?v=czZ1PvNW5hk)
+- [A Responsive Accessible Table — Adrian Roselli](https://adrianroselli.com/2017/11/a-responsive-accessible-table.html)
+- [Functions to Add ARIA to Tables and Lists — Adrian Roselli](https://adrianroselli.com/2018/05/functions-to-add-aria-to-tables-and-lists.html)
+
 ## Notes
 
 These sources serve as inspiration, not as direct architectural references. Their visual design, accessibility guidance, and interaction-state options are useful inputs, but some of their compositional decisions conflict with this library's own philosophy.

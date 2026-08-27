@@ -32,6 +32,8 @@ import type { LwSiteNavColumn } from '../src/components/navigation/lw-site-nav-c
 import type { LwBreadcrumbItem } from '../src/components/navigation/lw-breadcrumb-item/lw-breadcrumb-item';
 import type { LwBreadcrumbs } from '../src/components/navigation/lw-breadcrumbs/lw-breadcrumbs';
 import type { LwDialog } from '../src/components/dialog/lw-dialog/lw-dialog';
+import type { LwTable } from '../src/components/data/lw-table/lw-table';
+import type { LwTag } from '../src/components/tag/lw-tag/lw-tag';
 import type { LwMenu } from '../src/components/menu/lw-menu/lw-menu';
 import type { LwMenuItem } from '../src/components/menu/lw-menu-item/lw-menu-item';
 import type { LwInlineAlert } from '../src/components/alert/lw-inline-alert/lw-inline-alert';
@@ -104,7 +106,8 @@ describe('core components', () => {
       'lw-toast',
       'lw-toast-region',
       'lw-progress',
-      'lw-dialog'
+      'lw-dialog',
+      'lw-table'
     ].forEach((tagName) => expect(customElements.get(tagName)).toBeTruthy());
   });
 
@@ -709,6 +712,195 @@ describe('status and feedback components', () => {
     expect(tag.shadowRoot?.querySelector('button')).toBeFalsy();
     const action = await fixture<HTMLElement>('<lw-tag actionable>Filter</lw-tag>');
     expect(action.shadowRoot?.querySelector('button')?.type).toBe('button');
+  });
+
+  it('exposes pressed state when an actionable tag is used as a toggle filter', async () => {
+    const tag = await fixture<LwTag>('<lw-tag actionable toggle>Ready</lw-tag>');
+    await tag.updateComplete;
+
+    expect(tag.controlElement?.getAttribute('aria-pressed')).toBe('false');
+    tag.controlElement?.click();
+    await tag.updateComplete;
+
+    expect(tag.pressed).toBe(true);
+    expect(tag.hasAttribute('pressed')).toBe(true);
+    expect(tag.controlElement?.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('coordinates native table context without replacing consumer-owned semantics', async () => {
+    const table = await fixture<LwTable>(`
+      <lw-table striped responsive density="compact">
+        <table>
+          <caption>Release inventory</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button data-lw-table-sort>Component</button></th>
+              <th scope="col" data-type="number"><button data-lw-table-sort>Tests</button></th>
+              <th scope="col" data-type="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Beta</th><td>12</td><td><button>Open</button></td></tr>
+            <tr><th scope="row">Alpha</th><td data-label="Verified tests">4</td><td><button>Open</button></td></tr>
+          </tbody>
+        </table>
+      </lw-table>
+    `);
+    await table.updateComplete;
+    await nextFrame();
+
+    const nativeTable = table.querySelector(':scope > table')!;
+    const firstRow = nativeTable.tBodies[0].rows[0];
+
+    expect(table.shadowRoot).toBeNull();
+    expect(table.tableElement).toBe(nativeTable);
+    expect(nativeTable.caption?.textContent).toBe('Release inventory');
+    expect(nativeTable.getAttribute('role')).toBe('table');
+    expect(nativeTable.caption?.getAttribute('role')).toBe('caption');
+    expect(nativeTable.tHead?.getAttribute('role')).toBe('rowgroup');
+    expect(firstRow.getAttribute('role')).toBe('row');
+    expect(firstRow.cells[0].getAttribute('role')).toBe('rowheader');
+    expect(firstRow.cells[1].getAttribute('role')).toBe('cell');
+    expect(firstRow.cells[0].dataset.label).toBe('Component');
+    expect(firstRow.cells[1].dataset.type).toBe('number');
+    expect(firstRow.cells[2].dataset.type).toBe('actions');
+    expect(nativeTable.tBodies[0].rows[1].cells[1].dataset.label).toBe('Verified tests');
+    expect(document.head.querySelector('style[data-lw-table-styles]')).toBeTruthy();
+  });
+
+  it('treats data table presentation as a variant without enabling data behaviors implicitly', async () => {
+    const table = await fixture<LwTable>(`
+      <lw-table variant="data">
+        <table>
+          <thead><tr><th scope="col">Component</th></tr></thead>
+          <tbody><tr><th scope="row">Button</th></tr></tbody>
+        </table>
+      </lw-table>
+    `);
+    await table.updateComplete;
+
+    expect(table.variant).toBe('data');
+    expect(table.sortable).toBe(false);
+    expect(table.filterable).toBe(false);
+    expect(table.selection).toBe('none');
+    expect(table.requestSort(0)).toBe(false);
+  });
+
+  it('exposes controlled sort and filter requests without mutating consumer data', async () => {
+    const table = await fixture<LwTable>(`
+      <lw-table variant="data" sortable filterable>
+        <input data-lw-table-filter />
+        <lw-tag
+          actionable
+          toggle
+          data-lw-table-filter
+          data-filter-key="status"
+          data-filter-value="ready"
+        >Ready</lw-tag>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button data-lw-table-sort data-sort-key="component">Component</button></th>
+              <th scope="col" data-type="number"><button data-lw-table-sort data-sort-key="tests">Tests</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Beta</th><td>12</td></tr>
+            <tr><th scope="row">Alpha</th><td>4</td></tr>
+            <tr><th scope="row">Gamma</th><td>8</td></tr>
+          </tbody>
+        </table>
+      </lw-table>
+    `);
+    await table.updateComplete;
+    await nextFrame();
+
+    const sortListener = vi.fn();
+    const filterListener = vi.fn();
+    table.addEventListener('lw-table-sort-request', sortListener);
+    table.addEventListener('lw-table-filter-request', filterListener);
+
+    table.querySelectorAll<HTMLButtonElement>('[data-lw-table-sort]')[1].click();
+    const body = table.tableElement!.tBodies[0];
+
+    expect([...body.rows].map((row) => row.cells[0].textContent)).toEqual(['Beta', 'Alpha', 'Gamma']);
+    expect(table.tableElement!.tHead!.rows[0].cells[1].getAttribute('aria-sort')).toBe('ascending');
+    expect(sortListener).toHaveBeenCalledOnce();
+    expect((sortListener.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
+      column: 1,
+      key: 'tests',
+      direction: 'ascending'
+    });
+
+    const filter = table.querySelector<HTMLInputElement>('[data-lw-table-filter]')!;
+    filter.value = 'gamma';
+    filter.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await table.updateComplete;
+
+    expect([...body.rows].every((row) => !row.hidden)).toBe(true);
+    expect(table.filter).toBe('gamma');
+    expect(filterListener).toHaveBeenCalledOnce();
+    expect((filterListener.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
+      key: 'query',
+      query: 'gamma',
+      control: filter
+    });
+
+    const tagFilter = table.querySelector<LwTag>('lw-tag[data-lw-table-filter]')!;
+    tagFilter.controlElement?.click();
+    await tagFilter.updateComplete;
+
+    expect(table.filter).toBe('ready');
+    expect(filterListener).toHaveBeenCalledTimes(2);
+    expect((filterListener.mock.calls[1][0] as CustomEvent).detail).toMatchObject({
+      key: 'status',
+      query: 'ready',
+      control: tagFilter
+    });
+  });
+
+  it('coordinates native multi-select controls and selection state', async () => {
+    const table = await fixture<LwTable>(`
+      <lw-table variant="data" selection="multiple">
+        <div data-lw-table-toolbar><output data-lw-table-selection-status>0 selected</output></div>
+        <table>
+          <thead><tr><th data-type="selection"><input type="checkbox" data-lw-table-select-all /></th><th>Component</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox" data-lw-table-select-row value="alpha" /></td><th scope="row">Alpha</th></tr>
+            <tr><td><input type="checkbox" data-lw-table-select-row value="beta" /></td><th scope="row">Beta</th></tr>
+          </tbody>
+        </table>
+      </lw-table>
+    `);
+    await table.updateComplete;
+    await nextFrame();
+
+    const listener = vi.fn();
+    table.addEventListener('lw-table-selection-change', listener);
+    const selectAll = table.querySelector<HTMLInputElement>('[data-lw-table-select-all]')!;
+    const rowControls = [...table.querySelectorAll<HTMLInputElement>('[data-lw-table-select-row]')];
+
+    rowControls[0].checked = true;
+    rowControls[0].dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+
+    expect(selectAll.indeterminate).toBe(true);
+    expect(table.tableElement!.tBodies[0].rows[0].hasAttribute('data-lw-table-selected')).toBe(true);
+    expect(table.querySelector('[data-lw-table-selection-status]')?.textContent).toBe('1 selected');
+    expect((listener.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
+      source: 'row',
+      selectedValues: ['alpha']
+    });
+
+    selectAll.checked = true;
+    selectAll.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+
+    expect(rowControls.every((control) => control.checked)).toBe(true);
+    expect(selectAll.indeterminate).toBe(false);
+    expect(table.querySelector('[data-lw-table-selection-status]')?.textContent).toBe('2 selected');
+    expect((listener.mock.calls[1][0] as CustomEvent).detail).toMatchObject({
+      source: 'all',
+      selectedValues: ['alpha', 'beta']
+    });
   });
 
   it('supports compact badge presentation without adding implicit roles', async () => {

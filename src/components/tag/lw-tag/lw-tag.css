@@ -45,6 +45,10 @@ button {
   min-block-size: var(--lw-ref-size-150);
   padding-inline: var(--lw-sys-spacing-gap-control);
 }
+:host([actionable][toggle][pressed]) button {
+  box-shadow: inset 0 0 0 var(--lw-sys-border-width-control) currentColor;
+  filter: brightness(0.94);
+}
 button {
   cursor: pointer;
   &:hover:not(:disabled) {

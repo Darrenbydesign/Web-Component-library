@@ -18,6 +18,7 @@ const categories = [
     tags: ['lw-site-nav', 'lw-side-nav', 'lw-tab']
   },
   { name: 'Containers', id: 'containers', tags: ['lw-button-group', 'lw-card', 'lw-list'] },
+  { name: 'Data display', id: 'data-display', tags: ['lw-table'] },
   { name: 'Inputs', id: 'inputs', tags: ['lw-form-control'] },
   { name: 'Foundations', id: 'foundations', tags: ['lw-icon'] }
 ];
@@ -35,6 +36,7 @@ test.describe('demo component catalog', () => {
       'Selection components',
       'Navigation components',
       'Container components',
+      'Data display components',
       'Input components',
       'System foundations'
     ]);

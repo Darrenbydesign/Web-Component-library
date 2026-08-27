@@ -26,6 +26,7 @@
           <li><a href="#selection">Selection</a></li>
           <li><a href="#navigation">Navigation</a></li>
           <li><a href="#containers">Containers</a></li>
+          <li><a href="#data-display">Data display</a></li>
           <li><a href="#inputs">Inputs</a></li>
           <li><a href="#foundations">Foundations</a></li>
         </ul>
@@ -1235,6 +1236,253 @@
               <lw-checkbox slot="actions" label="Done" checked></lw-checkbox>
             </lw-list-item>
           </lw-list>
+        </article>
+      </section>
+
+      <section class="demo-category" id="data-display" aria-labelledby="data-display-heading">
+        <header class="demo-category-header">
+          <p class="demo-category-kicker">Component category</p>
+          <h2 id="data-display-heading">Data display components</h2>
+          <p>
+            Native table semantics with coordinated sorting, filtering, responsive layout,
+            density, striping, and data-aware alignment.
+          </p>
+        </header>
+
+        <article class="component-demo" id="tables">
+          <h3>Sortable, filterable, multi-select table</h3>
+          <p>
+            The <code>data</code> variant provides the coordinated toolbar and data-table
+            presentation. Every data-bearing column has its own sort control; selection and action
+            utility columns remain unsorted. Text and tag filters can work together while
+            multi-select enables bulk actions. The consumer owns the data and performs the actual
+            filtering, row ordering, and actions in response to component events.
+          </p>
+
+          <lw-table
+            id="component-inventory"
+            variant="data"
+            striped
+            responsive
+            sortable
+            filterable
+            selection="multiple"
+            density="comfortable"
+          >
+            <div data-lw-table-toolbar aria-label="Component inventory controls">
+              <lw-form-group for="component-table-filter">
+                <lw-label>Filter component inventory</lw-label>
+                <lw-form-control
+                  id="component-table-filter"
+                  type="search"
+                  placeholder="Try form, navigation, or ready"
+                  data-lw-table-filter
+                  data-filter-key="query"
+                  aria-controls="component-inventory-table"
+                ></lw-form-control>
+                <lw-message>Consumer code matches this query against the available rows.</lw-message>
+              </lw-form-group>
+              <lw-form-group for="component-table-sort">
+                <lw-label>Sort component inventory</lw-label>
+                <select
+                  id="component-table-sort"
+                  data-lw-table-sort-control
+                  aria-controls="component-inventory-table"
+                >
+                  <option value="">Choose a sort order</option>
+                  <option value="1:ascending">Component, A to Z</option>
+                  <option value="1:descending">Component, Z to A</option>
+                  <option value="2:ascending">Family, A to Z</option>
+                  <option value="2:descending">Family, Z to A</option>
+                  <option value="3:ascending">Tests, low to high</option>
+                  <option value="3:descending">Tests, high to low</option>
+                  <option value="4:ascending">Monthly value, low to high</option>
+                  <option value="4:descending">Monthly value, high to low</option>
+                  <option value="5:ascending">Status, A to Z</option>
+                  <option value="5:descending">Status, Z to A</option>
+                </select>
+                <lw-message>Available alongside sortable column headers.</lw-message>
+              </lw-form-group>
+              <fieldset data-lw-table-filter-group>
+                <legend>Filter by status</legend>
+                <div data-lw-table-filter-options>
+                  <lw-tag
+                    actionable
+                    toggle
+                    pressed
+                    data-lw-table-filter
+                    data-filter-key="status"
+                    data-filter-value=""
+                  >All</lw-tag>
+                  <lw-tag
+                    actionable
+                    toggle
+                    state="success"
+                    data-lw-table-filter
+                    data-filter-key="status"
+                    data-filter-value="ready"
+                  >Ready</lw-tag>
+                  <lw-tag
+                    actionable
+                    toggle
+                    state="info"
+                    data-lw-table-filter
+                    data-filter-key="status"
+                    data-filter-value="preview"
+                  >Preview</lw-tag>
+                  <lw-tag
+                    actionable
+                    toggle
+                    state="warning"
+                    data-lw-table-filter
+                    data-filter-key="status"
+                    data-filter-value="review"
+                  >Review</lw-tag>
+                </div>
+              </fieldset>
+              <div data-lw-table-toolbar-actions>
+                <output data-lw-table-filter-status aria-live="polite">4 of 4 rows shown.</output>
+                <output data-lw-table-selection-status aria-live="polite">0 selected</output>
+                <lw-button data-lw-table-bulk-action="export" disabled>Export selected</lw-button>
+                <lw-button data-lw-table-bulk-action="archive" variant="primary" disabled>
+                  Archive selected
+                </lw-button>
+                <output data-lw-table-action-status aria-live="polite"></output>
+              </div>
+            </div>
+
+            <table id="component-inventory-table">
+              <caption>Component release inventory</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="selection" data-label="Select">
+                    <input
+                      type="checkbox"
+                      data-lw-table-select-all
+                      aria-label="Select all components"
+                    />
+                  </th>
+                  <th scope="col">
+                    <button type="button" data-lw-table-sort data-sort-key="component">Component</button>
+                  </th>
+                  <th scope="col">
+                    <button type="button" data-lw-table-sort data-sort-key="family">Family</button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" data-lw-table-sort data-sort-key="tests">Tests</button>
+                  </th>
+                  <th scope="col" data-type="currency">
+                    <button type="button" data-lw-table-sort data-sort-key="value">Monthly value</button>
+                  </th>
+                  <th scope="col" data-type="status">
+                    <button type="button" data-lw-table-sort data-sort-key="status">Status</button>
+                  </th>
+                  <th scope="col" data-type="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-status="ready">
+                  <td><input type="checkbox" data-lw-table-select-row value="button-group" aria-label="Select Button group" /></td>
+                  <th scope="row">Button group</th>
+                  <td>Actions</td>
+                  <td>12</td>
+                  <td data-sort-value="18400">$18,400</td>
+                  <td><lw-tag variant="badge" state="success">Ready</lw-tag></td>
+                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                </tr>
+                <tr data-status="preview">
+                  <td><input type="checkbox" data-lw-table-select-row value="form-group" aria-label="Select Form group" /></td>
+                  <th scope="row">Form group</th>
+                  <td>Inputs</td>
+                  <td>18</td>
+                  <td data-sort-value="24600">$24,600</td>
+                  <td><lw-tag variant="badge" state="info">Preview</lw-tag></td>
+                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                </tr>
+                <tr data-status="ready">
+                  <td><input type="checkbox" data-lw-table-select-row value="site-navigation" aria-label="Select Site navigation" /></td>
+                  <th scope="row">Site navigation</th>
+                  <td>Navigation</td>
+                  <td>14</td>
+                  <td data-sort-value="31200">$31,200</td>
+                  <td><lw-tag variant="badge" state="success">Ready</lw-tag></td>
+                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                </tr>
+                <tr data-status="review">
+                  <td><input type="checkbox" data-lw-table-select-row value="toast-region" aria-label="Select Toast region" /></td>
+                  <th scope="row">Toast region</th>
+                  <td>Feedback</td>
+                  <td>8</td>
+                  <td data-sort-value="12750">$12,750</td>
+                  <td><lw-tag variant="badge" state="warning">Review</lw-tag></td>
+                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                </tr>
+              </tbody>
+            </table>
+          </lw-table>
+
+          <div class="table-variant-showcase">
+            <article class="table-variant-card">
+              <h4>Minimal, compact density</h4>
+              <p>Reduced surface treatment keeps dense supporting data quiet.</p>
+              <lw-table variant="minimal" density="compact">
+                <table>
+                  <caption>Package checks</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Check</th>
+                      <th scope="col" data-type="number">Count</th>
+                      <th scope="col" data-type="status">Result</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Unit tests</th>
+                      <td>50</td>
+                      <td><lw-tag variant="badge" state="success">Pass</lw-tag></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Browser tests</th>
+                      <td>52</td>
+                      <td><lw-tag variant="badge" state="success">Pass</lw-tag></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </lw-table>
+            </article>
+
+            <article class="table-variant-card table-responsive-preview">
+              <h4>Responsive shift, spacious density</h4>
+              <p>The same native rows become labeled records inside a narrow container.</p>
+              <lw-table responsive striped density="spacious">
+                <table>
+                  <caption>Release owners</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Component</th>
+                      <th scope="col">Owner</th>
+                      <th scope="col" data-type="status">State</th>
+                      <th scope="col" data-type="actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Table</th>
+                      <td>Design systems</td>
+                      <td><lw-tag variant="badge" state="info">Building</lw-tag></td>
+                      <td><lw-button>Open</lw-button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Select</th>
+                      <td>Forms</td>
+                      <td><lw-tag variant="badge" state="success">Ready</lw-tag></td>
+                      <td><lw-button>Open</lw-button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </lw-table>
+            </article>
+          </div>
         </article>
       </section>
 

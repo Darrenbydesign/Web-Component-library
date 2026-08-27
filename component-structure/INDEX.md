@@ -25,3 +25,9 @@ This folder records stable component-authoring decisions for the LW Web Componen
 ## Maintenance rule
 
 Keep these files stable across many component tasks. Record a principle here only after it is intentional and reusable. When a lasting decision changes, update the relevant guide, the affected component examples, and verification together.
+
+## Core capability demonstration rule
+
+Catalog examples must demonstrate every documented core capability of a component across the example set, including its primary variants, states, actions, coordinated behaviors, and responsive presentation when applicable. Tests must exercise the behavior behind those demonstrations. Core coverage does not require every possible combination.
+
+Unconventional, rare, or escape-hatch uses are optional unless they are explicitly requested or needed to explain a platform constraint. This keeps the catalog complete without turning it into an inventory of speculative combinations.

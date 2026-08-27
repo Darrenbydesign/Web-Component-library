@@ -24,6 +24,7 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 | Navigation | Site navigation, side navigation, tabs, breadcrumbs |
 | Containers | Button group, card, list, dialog; native grouped disclosure pattern |
 | Inputs | Single-line, multi-line, number, search, date/time, file, and color form controls |
+| Data display | Native-backed table with responsive, controlled sorting/filtering, multi-select, density, and presentation coordination |
 | Foundations | Icon, inherited themes, semantic and component tokens |
 
 ## Priority 1: completed core coverage
@@ -48,11 +49,11 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 
 ## Missing category to validate: data display
 
-The current taxonomy lacks a home for compact read-only representations. The existing `lw-tag` now covers badge/status presentation through a `variant="badge"` mode because count and state semantics recur broadly. Treat avatars as a later candidate. Keep tables as consumer-owned native `<table>` markup with a styling/composition contract until sorting, selection, or virtualization requirements justify component behavior.
+The taxonomy now includes reusable data display. The existing `lw-tag` covers badge/status presentation through a `variant="badge"` mode because count and state semantics recur broadly. Treat avatars as a later candidate.
 
 ### Table decision
 
-Do not add `lw-table` yet. A wrapper around a slotted native table cannot style its cells through the component boundary or improve table semantics, and a custom row/cell anatomy would duplicate native markup while making caption, header association, and responsive behavior less reliable. Revisit the component when unrelated consumers establish a shared behavior contract for sorting, selection, column visibility, virtualization, or equivalent coordination; until then, document and style native table composition at the consumer boundary.
+Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-child `<table>`. The recurring responsive transformation, controlled sorting and filtering affordances, multi-select coordination, density, striping, and data-type alignment contract now exceeds native HTML plus tokens. Native caption, header, row-group, row, cell, sort, filter, and selection controls remain authoritative; the family does not add row or cell subcomponents. `variant="data"` identifies the richer data-table presentation and toolbar composition, while `default` and `minimal` serve simpler semantic tables. Sorting, filtering, and multi-select remain independent table-level capabilities rather than implied data operations; filter and sort request events leave querying and row ordering to the consumer. Responsive mode derives visible, accessibility-hidden cell labels from column headers and restores explicit native-equivalent roles when grid styling changes table display values. Consumer-authored roles take precedence. Root-scoped component CSS is an explicit exception because shadow `::slotted()` styling cannot reach native table descendants. Column visibility and virtualization remain future admission decisions rather than implicit data-table behavior.
 
 ## Deliberate non-components
 

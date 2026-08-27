@@ -30,6 +30,8 @@ When a custom element is admitted, keep native HTML as its behavioral foundation
 
 The custom element should coordinate and style the native element, not recreate the platform with generic elements and hand-authored ARIA.
 
+`lw-table` is a light-DOM native-backed exception. Consumers author one direct-child `<table>` so captions, headers, row groups, cells, links, and actions remain native. The host coordinates sorting, filtering, responsive labels, density, and presentation. Use `variant="data"` for the richer toolbar and data-table surface while keeping sort, filter, and selection behavior explicit. Its stylesheet is root-scoped to `lw-table` instead of using shadow DOM because shadow `::slotted()` selectors cannot style descendants of the slotted table. Do not use this exception for components whose meaningful anatomy can be styled through ordinary slots or family subcomponents.
+
 ## Public boundary
 
 - Use the `lw-` prefix and a name based on the reusable UI concept, not a product term.

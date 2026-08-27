@@ -246,6 +246,11 @@
       "types": "./dist/components/dialog/lw-dialog/lw-dialog.d.ts",
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/data/lw-table": {
+      "types": "./dist/components/data/lw-table/lw-table.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
     }
   },
   "files": [

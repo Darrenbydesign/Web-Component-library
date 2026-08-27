@@ -58,6 +58,10 @@ Composition should make the normal HTML easier to understand, not require consum
 
 Cards and lists use named family subcomponents for recurring media, header, footer, and action anatomy. The parent controls region layout; consumers continue to author headings, paragraphs, images, and controls.
 
+### Native data tables
+
+`lw-table` coordinates one consumer-authored direct-child `<table>`. The native table owns its caption, header associations, row groups, cells, and embedded actions. The `variant="data"` presentation opts into the richer data-table composition, including the coordinated toolbar and control surface; `default` and `minimal` remain simpler semantic table presentations. Table-level `sortable`, `filterable`, and `selection="multiple"` options independently activate behavior, so choosing the data variant never implies consumer data logic or selection state. The host owns the filter-toolbar layout, sort affordances and ARIA state, multi-select coordination, density, striping, data-type alignment, and the responsive transformation of that same semantic tree. It emits keyed filter and sort request events; consumers remain responsible for combining text or actionable-tag filters, querying their data, hiding or replacing rows, and ordering results. Every comparable data column may expose its own sort control, while selection and action utility columns remain unsorted. A consumer-authored table-level sort control uses the same request contract so sorting remains available when responsive presentation visually clips the column-header controls. Selection controls remain native and consumer-authored while the host coordinates select-all, indeterminate, selected-row, and status states; bulk and cell actions remain consumer-authored controls. Header alignment follows the corresponding column data: text starts, numeric values end, and selection, status, icon, and action content centers. In responsive mode, the host derives visible cell labels from the column headers and restores explicit table, caption, row-group, row, header, and cell roles as a cross-browser safeguard when CSS changes native table display values. Consumer-authored roles take precedence. Table row and cell subcomponents are intentionally omitted because they would duplicate native table anatomy.
+
 ### Navigation families
 
 Navigation containers coordinate landmarks, list relationships, current state, disclosure, and responsive presentation around consumer-owned links and labels. The same navigation content serves desktop and narrow layouts.
@@ -91,6 +95,8 @@ When native HTML already coordinates the interaction, keep it native. The groupe
 ## Composition exceptions
 
 An exception is acceptable when a browser content model or accessibility boundary prevents the preferred direct composition. Document the reason, keep the consumer source authoritative, and add browser tests. The internal select mirroring slotted options is an example.
+
+The table family uses a different documented exception: the native table remains in light DOM and the component installs root-scoped styles because a shadow slot cannot reach the table's descendant cells. This preserves the consumer-authored table model while allowing the host to coordinate responsive and interactive behavior.
 
 ## Avoid
 

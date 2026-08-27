@@ -607,6 +607,38 @@ body {
   justify-content: end;
 }
 
+.table-variant-showcase,
+.table-variant-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.table-variant-showcase {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin-block-start: 1rem;
+}
+
+.table-variant-card {
+  align-content: start;
+  background: color-mix(in srgb, var(--demo-panel) 96%, var(--demo-text) 4%);
+  border: 1px solid var(--demo-border);
+  border-radius: 0.75rem;
+  min-inline-size: 0;
+  padding: 0.75rem;
+}
+
+.table-variant-card :is(h4, p) {
+  margin-block: 0;
+}
+
+.table-variant-card p {
+  color: var(--demo-muted);
+}
+
+.table-responsive-preview lw-table {
+  inline-size: min(100%, 30rem);
+}
+
 .toast-region-preview {
   inline-size: 100%;
   max-block-size: none;

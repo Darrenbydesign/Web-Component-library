@@ -90,6 +90,13 @@ For example, `gap="small"` is a supported button-group layout choice; the exact 
 - Prefer a new focused component only when the concept has a distinct semantic and interaction contract.
 - Document invalid or unsupported combinations when the type system cannot prevent them.
 
+## Demonstrating the public contract
+
+- Demonstrate every core property, variant, state, action, and coordinated behavior somewhere in the catalog examples for that component.
+- Exercise those core capabilities through public-boundary tests; do not rely on markup presence alone for interactive behavior.
+- Show realistic combinations that clarify how orthogonal capabilities work together, without attempting every combinatorial permutation.
+- Do not require unconventional or escape-hatch examples unless the consumer asks for them or the example is necessary to document a platform limitation.
+
 ## Naming
 
 - TypeScript properties use `camelCase`; HTML attributes use `kebab-case`.
@@ -107,3 +114,4 @@ For example, `gap="small"` is a supported button-group layout choice; the exact 
 - Are variant axes small and independent?
 - Does the container own context that would otherwise be duplicated on children?
 - Have realistic combinations, disabled states, responsive layout, and accessibility behavior been demonstrated and tested?
+- Does the example set visibly cover every core capability without implying that uncommon combinations are required?

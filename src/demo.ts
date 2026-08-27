@@ -1,6 +1,14 @@
 import './index';
 import './styles/demo.css';
 
+import type {
+  LwTable,
+  LwTableFilterRequestDetail,
+  LwTableSelectionChangeDetail,
+  LwTableSortRequestDetail
+} from './components/data/lw-table/lw-table';
+import type { LwTag } from './components/tag/lw-tag/lw-tag';
+
 const demoShell = document.querySelector<HTMLElement>('.demo-shell');
 const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 const densityToggle = document.querySelector<HTMLButtonElement>('[data-density-toggle]');
@@ -72,5 +80,118 @@ document.querySelectorAll<HTMLElement>('[data-dialog-trigger]').forEach((trigger
       : null;
 
     dialog?.showModal?.(trigger);
+  });
+});
+
+const tableCellText = (cell?: HTMLTableCellElement) => (
+  cell?.dataset.sortValue ?? cell?.textContent ?? ''
+).trim();
+
+const compareTableCells = (
+  first: HTMLTableCellElement | undefined,
+  second: HTMLTableCellElement | undefined,
+  dataType: string
+) => {
+  const firstValue = tableCellText(first);
+  const secondValue = tableCellText(second);
+
+  if (dataType === 'number' || dataType === 'currency') {
+    const numericValue = (value: string) => Number(value.replace(/[^\d+\-.]/g, ''));
+    return numericValue(firstValue) - numericValue(secondValue);
+  }
+
+  if (dataType === 'date') return Date.parse(firstValue) - Date.parse(secondValue);
+  return new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare(firstValue, secondValue);
+};
+
+const tableFilterState = new WeakMap<LwTable, Map<string, string>>();
+
+const tableRowLabel = (row: HTMLTableRowElement) => {
+  const source = row.querySelector<HTMLTableCellElement>('th[scope="row"]');
+  if (!source) return 'row';
+
+  const label = source.cloneNode(true) as HTMLTableCellElement;
+  label.querySelectorAll('[data-lw-table-label]').forEach((element) => element.remove());
+  return label.textContent?.trim() || 'row';
+};
+
+document.querySelectorAll<LwTable>('lw-table').forEach((table) => {
+  table.addEventListener('lw-table-filter-request', (event) => {
+    const { control, key, query } = (event as CustomEvent<LwTableFilterRequestDetail>).detail;
+    const rows = [...(table.tableElement?.tBodies ?? [])]
+      .flatMap((body) => [...body.rows]);
+    const filters = tableFilterState.get(table) ?? new Map<string, string>();
+    filters.set(key, query.trim().toLocaleLowerCase());
+    tableFilterState.set(table, filters);
+
+    if (control.matches('lw-tag[toggle]')) {
+      control.closest('[data-lw-table-filter-group]')
+        ?.querySelectorAll<LwTag>(`lw-tag[data-filter-key="${key}"]`)
+        .forEach((tag) => { tag.pressed = tag === control; });
+    }
+
+    for (const row of rows) {
+      row.hidden = [...filters].some(([filterKey, filterValue]) => {
+        if (!filterValue) return false;
+        const source = filterKey === 'query'
+          ? row.textContent
+          : row.dataset[filterKey];
+        return !source?.toLocaleLowerCase().includes(filterValue);
+      });
+    }
+
+    table.refresh();
+    const visibleRows = rows.filter((row) => !row.hidden).length;
+    const status = table.querySelector<HTMLOutputElement>('[data-lw-table-filter-status]');
+    if (status) status.value = `${visibleRows} of ${rows.length} rows shown.`;
+  });
+
+  table.addEventListener('lw-table-sort-request', (event) => {
+    const { column, direction, header } = (event as CustomEvent<LwTableSortRequestDetail>).detail;
+    const multiplier = direction === 'ascending' ? 1 : -1;
+    const dataType = header.dataset.type ?? 'text';
+
+    for (const body of table.tableElement?.tBodies ?? []) {
+      const rows = [...body.rows];
+      rows.sort((first, second) => (
+        compareTableCells(first.cells[column], second.cells[column], dataType) * multiplier
+      ));
+      body.append(...rows);
+    }
+
+    table.refresh();
+  });
+
+  table.addEventListener('lw-table-selection-change', (event) => {
+    const { selectedRows } = (event as CustomEvent<LwTableSelectionChangeDetail>).detail;
+    table.querySelectorAll<HTMLElement>('[data-lw-table-bulk-action]')
+      .forEach((action) => action.toggleAttribute('disabled', selectedRows.length === 0));
+  });
+
+  table.querySelectorAll<HTMLElement>('[data-lw-table-bulk-action]').forEach((action) => {
+    action.addEventListener('click', () => {
+      const selectedRows = [...table.querySelectorAll<HTMLInputElement>('[data-lw-table-select-row]:checked')]
+        .map((control) => control.closest('tr'))
+        .filter((row): row is HTMLTableRowElement => row instanceof HTMLTableRowElement);
+      if (!selectedRows.length) return;
+
+      const actionName = action.dataset.lwTableBulkAction ?? 'action';
+      const target = selectedRows.length === 1
+        ? tableRowLabel(selectedRows[0])
+        : `${selectedRows.length} components`;
+      const status = table.querySelector<HTMLOutputElement>('[data-lw-table-action-status]');
+      if (status) status.value = `${actionName[0].toLocaleUpperCase()}${actionName.slice(1)} requested for ${target}.`;
+    });
+  });
+
+  table.querySelectorAll<HTMLElement>('[data-lw-table-row-action]').forEach((action) => {
+    action.addEventListener('click', () => {
+      const row = action.closest('tr');
+      if (!(row instanceof HTMLTableRowElement)) return;
+
+      const actionName = action.dataset.lwTableRowAction ?? 'action';
+      const status = table.querySelector<HTMLOutputElement>('[data-lw-table-action-status]');
+      if (status) status.value = `${actionName[0].toLocaleUpperCase()}${actionName.slice(1)} requested for ${tableRowLabel(row)}.`;
+    });
   });
 });

@@ -108,4 +108,30 @@ test.describe('demo component catalog', () => {
     expect(layout.left).toBeGreaterThanOrEqual(0);
     expect(layout.right).toBeLessThanOrEqual(layout.viewportWidth);
   });
+
+  test('documents every foundation with navigable responsive specimens', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/#foundations');
+
+    const foundations = page.locator('#foundations');
+    const navigation = foundations.getByRole('navigation', { name: 'Foundation specifications' });
+    const specifications = ['Spacing', 'Color', 'Sizing', 'Density', 'Typography'];
+
+    for (const name of specifications) {
+      const id = `foundation-${name.toLowerCase()}`;
+      await expect(navigation.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
+      await expect(foundations.locator(`#${id}`).getByRole('heading', { name, exact: true })).toBeVisible();
+    }
+
+    const layout = await foundations.locator('#foundation-spacing').evaluate((specification) => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+      left: specification.getBoundingClientRect().left,
+      right: specification.getBoundingClientRect().right
+    }));
+
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.left).toBeGreaterThanOrEqual(0);
+    expect(layout.right).toBeLessThanOrEqual(layout.viewportWidth);
+  });
 });

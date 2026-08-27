@@ -1635,6 +1635,15 @@
           <p>Icons, semantic tokens, inherited themes, and scoped customization shared by every family.</p>
         </header>
 
+        <nav class="foundation-spec-nav" aria-label="Foundation specifications">
+          <strong>Specifications</strong>
+          <a href="#foundation-spacing">Spacing</a>
+          <a href="#foundation-color">Color</a>
+          <a href="#foundation-sizing">Sizing</a>
+          <a href="#foundation-density">Density</a>
+          <a href="#foundation-typography">Typography</a>
+        </nav>
+
         <article class="component-demo" id="icons">
           <h3>Icons</h3>
           <ul class="icon-sample-list" aria-label="Icon style examples">
@@ -1767,6 +1776,127 @@
               </div>
             </div>
           </lw-card>
+        </article>
+
+        <article class="component-demo foundation-docs" id="foundation-specifications">
+          <header class="foundation-docs-header">
+            <p class="demo-category-kicker">Foundation documentation</p>
+            <h3>Decisions teams can reuse</h3>
+            <p>
+              Each specification pairs intent with current tokens, a concrete example,
+              and an annotated callout. Reference tokens hold raw values, system tokens
+              name their purpose, and component tokens apply that purpose to a rendering role.
+            </p>
+          </header>
+
+          <section class="foundation-spec" id="foundation-spacing" aria-labelledby="foundation-spacing-heading">
+            <header class="foundation-spec-header">
+              <span aria-hidden="true">01</span>
+              <div>
+                <p class="demo-category-kicker">Rhythm between decisions</p>
+                <h4 id="foundation-spacing-heading">Spacing</h4>
+              </div>
+              <p>Use a small shared scale to describe relationships, not arbitrary distances.</p>
+            </header>
+            <div class="foundation-spec-layout">
+              <figure class="foundation-specimen spacing-specimen">
+                <div class="spacing-scale" aria-label="Selected spacing reference tokens">
+                  <span style="--spec-size: 0.25rem"><b>025</b><i></i></span>
+                  <span style="--spec-size: 0.5rem"><b>050</b><i></i></span>
+                  <span style="--spec-size: 0.75rem"><b>075</b><i></i></span>
+                  <span style="--spec-size: 1rem"><b>100</b><i></i></span>
+                  <span style="--spec-size: 1.5rem"><b>150</b><i></i></span>
+                  <span style="--spec-size: 2rem"><b>200</b><i></i></span>
+                </div>
+                <div class="spacing-example">
+                  <span class="spec-marker spec-marker-one">1</span>
+                  <span class="spec-marker spec-marker-two">2</span>
+                  <div><strong>Card heading</strong><p>Related content follows one component gap.</p></div>
+                  <lw-button variant="primary">Review spacing</lw-button>
+                </div>
+                <figcaption><strong>Live callout</strong><span><b>1</b> Component inset uses <code>--lw-sys-spacing-inset-component</code>.</span><span><b>2</b> Sibling separation uses <code>--lw-sys-spacing-gap-component</code>.</span></figcaption>
+              </figure>
+              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Use <code>gap</code> between siblings.</li><li>Use padding inside a surface or control.</li><li>Choose a semantic system token before a raw reference value.</li></ul><p class="foundation-do"><strong>Do</strong> reuse the scale before adding a step.</p><p class="foundation-dont"><strong>Do not</strong> patch layouts with one-off pixel values.</p></aside>
+            </div>
+          </section>
+
+          <section class="foundation-spec" id="foundation-color" aria-labelledby="foundation-color-heading">
+            <header class="foundation-spec-header">
+              <span aria-hidden="true">02</span>
+              <div><p class="demo-category-kicker">Intent over pigment</p><h4 id="foundation-color-heading">Color</h4></div>
+              <p>Components consume semantic roles so themes can change values without changing meaning.</p>
+            </header>
+            <div class="foundation-spec-layout">
+              <figure class="foundation-specimen color-specimen">
+                <div class="color-token-flow" aria-label="Color token layers">
+                  <div><small>Reference</small><span class="color-chip color-reference">Brand 600</span><code>#2563eb</code></div>
+                  <span aria-hidden="true">&rarr;</span>
+                  <div><small>System</small><span class="color-chip color-system">Primary action</span><code>--lw-sys-action-color-primary-default</code></div>
+                  <span aria-hidden="true">&rarr;</span>
+                  <div><small>Component</small><lw-button variant="primary">Publish</lw-button><code>--lw-comp-button-primary-*</code></div>
+                </div>
+                <figcaption><strong>Live callout</strong><span><b>1</b> The role remains stable in light and dark modes.</span><span><b>2</b> Feedback colors stay reserved for state, not decoration.</span></figcaption>
+              </figure>
+              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Keep reference colors inside the token layer.</li><li>Check contrast against the resolved surface.</li><li>Test default, hover, active, focus, and disabled states.</li></ul><p class="foundation-do"><strong>Do</strong> document semantic pairs together.</p><p class="foundation-dont"><strong>Do not</strong> use a hex value as a component contract.</p></aside>
+            </div>
+          </section>
+
+          <section class="foundation-spec" id="foundation-sizing" aria-labelledby="foundation-sizing-heading">
+            <header class="foundation-spec-header">
+              <span aria-hidden="true">03</span>
+              <div><p class="demo-category-kicker">Meaningful dimensions</p><h4 id="foundation-sizing-heading">Sizing</h4></div>
+              <p>Named sizes make physical dimensions predictable across components and authoring APIs.</p>
+            </header>
+            <div class="foundation-spec-layout">
+              <figure class="foundation-specimen sizing-specimen">
+                <div class="target-size-scale">
+                  <span class="target-size-minimum"><b>Minimum</b><i>1.5rem</i></span>
+                  <span class="target-size-compact"><b>Compact</b><i>2.25rem</i></span>
+                  <span class="target-size-comfortable"><b>Comfortable</b><i>2.75rem</i></span>
+                  <span class="target-size-spacious"><b>Spacious</b><i>3rem</i></span>
+                </div>
+                <figcaption><strong>Live callout</strong><span><b>1</b> Comfortable is the default control target.</span><span><b>2</b> Minimum is a floor for exceptional constrained contexts, not a default.</span></figcaption>
+              </figure>
+              <aside class="foundation-guidance"><h5>Current tokens</h5><dl><div><dt>Control</dt><dd><code>--lw-sys-target-size-*</code></dd></div><div><dt>Card media</dt><dd><code>4rem / 8rem / 12rem</code></dd></div><div><dt>Full media</dt><dd><code>100%</code></dd></div></dl><p class="foundation-do"><strong>Do</strong> align size labels when they express the same weight.</p><p class="foundation-dont"><strong>Do not</strong> expose more choices than authors can distinguish.</p></aside>
+            </div>
+          </section>
+
+          <section class="foundation-spec" id="foundation-density" aria-labelledby="foundation-density-heading">
+            <header class="foundation-spec-header">
+              <span aria-hidden="true">04</span>
+              <div><p class="demo-category-kicker">Information per area</p><h4 id="foundation-density-heading">Density</h4></div>
+              <p>Density changes the room content receives; it does not change the content or semantics.</p>
+            </header>
+            <div class="foundation-spec-layout">
+              <figure class="foundation-specimen density-specimen">
+                <div class="density-comparison">
+                  <div class="density-sample density-sample-compact"><small>Compact</small><strong>Component review</strong><p>3 checks remaining</p><lw-button>Open</lw-button></div>
+                  <div class="density-sample density-sample-comfortable"><small>Comfortable</small><strong>Component review</strong><p>3 checks remaining</p><lw-button>Open</lw-button></div>
+                  <div class="density-sample density-sample-spacious"><small>Spacious</small><strong>Component review</strong><p>3 checks remaining</p><lw-button>Open</lw-button></div>
+                </div>
+                <figcaption><strong>Live callout</strong><span><b>1</b> Padding, gaps, and target height move as a coordinated set.</span><span><b>2</b> Labels and task meaning remain unchanged.</span></figcaption>
+              </figure>
+              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Use compact for data-heavy work surfaces.</li><li>Use comfortable for most application UI.</li><li>Use spacious when scanability and touch comfort lead.</li></ul><p class="foundation-do"><strong>Do</strong> apply density at a container boundary.</p><p class="foundation-dont"><strong>Do not</strong> use density to hide a layout problem.</p></aside>
+            </div>
+          </section>
+
+          <section class="foundation-spec" id="foundation-typography" aria-labelledby="foundation-typography-heading">
+            <header class="foundation-spec-header">
+              <span aria-hidden="true">05</span>
+              <div><p class="demo-category-kicker">Voice and hierarchy</p><h4 id="foundation-typography-heading">Typography</h4></div>
+              <p>A restrained role-based ramp keeps component hierarchy clear and reading predictable.</p>
+            </header>
+            <div class="foundation-spec-layout">
+              <figure class="foundation-specimen typography-specimen">
+                <div class="type-role type-role-heading"><small>Heading / 1.25rem</small><strong>Design for recognition.</strong></div>
+                <div class="type-role type-role-body"><small>Body / 1rem / 1.5</small><p>Use familiar language and a stable reading rhythm for primary content.</p></div>
+                <div class="type-role type-role-supporting"><small>Supporting / 0.875rem</small><p>Metadata, helper text, and secondary context.</p></div>
+                <div class="type-role type-role-overline"><small>Overline / 0.75rem / semibold</small><p>FOUNDATION SPECIFICATION</p></div>
+                <figcaption><strong>Live callout</strong><span><b>1</b> Roles connect type decisions to purpose.</span><span><b>2</b> Line height and weight are part of each reading pattern.</span></figcaption>
+              </figure>
+              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Use heading for compact component hierarchy.</li><li>Use supporting and caption roles for secondary context.</li><li>Keep semantic heading levels owned by page content.</li></ul><p class="foundation-do"><strong>Do</strong> connect scale choices to hierarchy.</p><p class="foundation-dont"><strong>Do not</strong> add near-identical sizes for visual preference.</p></aside>
+            </div>
+          </section>
         </article>
       </section>
     </main>

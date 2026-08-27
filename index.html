@@ -1637,11 +1637,11 @@
 
         <nav class="foundation-spec-nav" aria-label="Foundation specifications">
           <strong>Specifications</strong>
-          <a href="#foundation-spacing">Spacing</a>
-          <a href="#foundation-color">Color</a>
-          <a href="#foundation-sizing">Sizing</a>
-          <a href="#foundation-density">Density</a>
-          <a href="#foundation-typography">Typography</a>
+          <lw-link href="#foundation-spacing">Spacing</lw-link>
+          <lw-link href="#foundation-color">Color</lw-link>
+          <lw-link href="#foundation-sizing">Sizing</lw-link>
+          <lw-link href="#foundation-density">Density</lw-link>
+          <lw-link href="#foundation-typography">Typography</lw-link>
         </nav>
 
         <article class="component-demo" id="icons">
@@ -1801,22 +1801,26 @@
             <div class="foundation-spec-layout">
               <figure class="foundation-specimen spacing-specimen">
                 <div class="spacing-scale" aria-label="Selected spacing reference tokens">
-                  <span style="--spec-size: 0.25rem"><b>025</b><i></i></span>
-                  <span style="--spec-size: 0.5rem"><b>050</b><i></i></span>
-                  <span style="--spec-size: 0.75rem"><b>075</b><i></i></span>
-                  <span style="--spec-size: 1rem"><b>100</b><i></i></span>
-                  <span style="--spec-size: 1.5rem"><b>150</b><i></i></span>
-                  <span style="--spec-size: 2rem"><b>200</b><i></i></span>
+                  <span style="--spec-size: 0.25rem"><lw-tag>025</lw-tag><i></i></span>
+                  <span style="--spec-size: 0.5rem"><lw-tag>050</lw-tag><i></i></span>
+                  <span style="--spec-size: 0.75rem"><lw-tag>075</lw-tag><i></i></span>
+                  <span style="--spec-size: 1rem"><lw-tag>100</lw-tag><i></i></span>
+                  <span style="--spec-size: 1.5rem"><lw-tag>150</lw-tag><i></i></span>
+                  <span style="--spec-size: 2rem"><lw-tag>200</lw-tag><i></i></span>
                 </div>
-                <div class="spacing-example">
+                <lw-card class="spacing-example">
                   <span class="spec-marker spec-marker-one">1</span>
                   <span class="spec-marker spec-marker-two">2</span>
-                  <div><strong>Card heading</strong><p>Related content follows one component gap.</p></div>
-                  <lw-button variant="primary">Review spacing</lw-button>
-                </div>
-                <figcaption><strong>Live callout</strong><span><b>1</b> Component inset uses <code>--lw-sys-spacing-inset-component</code>.</span><span><b>2</b> Sibling separation uses <code>--lw-sys-spacing-gap-component</code>.</span></figcaption>
+                  <lw-card-header>
+                    <span slot="overline">Component example</span>
+                    <h5>Card heading</h5>
+                  </lw-card-header>
+                  <p>Related content follows one component gap.</p>
+                  <lw-card-footer><lw-button slot="actions" variant="primary">Review spacing</lw-button></lw-card-footer>
+                </lw-card>
+                <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Spacing callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>Component inset uses <code>--lw-sys-spacing-inset-component</code>.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Sibling separation uses <code>--lw-sys-spacing-gap-component</code>.</span></lw-list-item></lw-list></figcaption>
               </figure>
-              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Use <code>gap</code> between siblings.</li><li>Use padding inside a surface or control.</li><li>Choose a semantic system token before a raw reference value.</li></ul><p class="foundation-do"><strong>Do</strong> reuse the scale before adding a step.</p><p class="foundation-dont"><strong>Do not</strong> patch layouts with one-off pixel values.</p></aside>
+              <aside class="foundation-guidance"><lw-card class="foundation-guidance-card"><lw-card-header><span slot="overline">Guidance</span><h5>Usage</h5></lw-card-header><ul><li>Use <code>gap</code> between siblings.</li><li>Use padding inside a surface or control.</li><li>Choose a semantic system token before a raw reference value.</li></ul><p class="foundation-do"><strong>Do</strong> reuse the scale before adding a step.</p><p class="foundation-dont"><strong>Do not</strong> patch layouts with one-off pixel values.</p></lw-card></aside>
             </div>
           </section>
 
@@ -1829,15 +1833,15 @@
             <div class="foundation-spec-layout">
               <figure class="foundation-specimen color-specimen">
                 <div class="color-token-flow" aria-label="Color token layers">
-                  <div><small>Reference</small><span class="color-chip color-reference">Brand 600</span><code>#2563eb</code></div>
+                  <div><lw-tag>Reference</lw-tag><span class="color-chip color-reference">Brand 600</span><code>#2563eb</code></div>
                   <span aria-hidden="true">&rarr;</span>
-                  <div><small>System</small><span class="color-chip color-system">Primary action</span><code>--lw-sys-action-color-primary-default</code></div>
+                  <div><lw-tag state="info">System</lw-tag><span class="color-chip color-system">Primary action</span><code>--lw-sys-action-color-primary-default</code></div>
                   <span aria-hidden="true">&rarr;</span>
-                  <div><small>Component</small><lw-button variant="primary">Publish</lw-button><code>--lw-comp-button-primary-*</code></div>
+                  <div><lw-tag state="success">Component</lw-tag><lw-button variant="primary">Publish</lw-button><code>--lw-comp-button-primary-*</code></div>
                 </div>
-                <figcaption><strong>Live callout</strong><span><b>1</b> The role remains stable in light and dark modes.</span><span><b>2</b> Feedback colors stay reserved for state, not decoration.</span></figcaption>
+                <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Color callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>The role remains stable in light and dark modes.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Feedback colors stay reserved for state, not decoration.</span></lw-list-item></lw-list></figcaption>
               </figure>
-              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Keep reference colors inside the token layer.</li><li>Check contrast against the resolved surface.</li><li>Test default, hover, active, focus, and disabled states.</li></ul><p class="foundation-do"><strong>Do</strong> document semantic pairs together.</p><p class="foundation-dont"><strong>Do not</strong> use a hex value as a component contract.</p></aside>
+              <aside class="foundation-guidance"><lw-card class="foundation-guidance-card"><lw-card-header><span slot="overline">Guidance</span><h5>Usage</h5></lw-card-header><ul><li>Keep reference colors inside the token layer.</li><li>Check contrast against the resolved surface.</li><li>Test default, hover, active, focus, and disabled states.</li></ul><p class="foundation-do"><strong>Do</strong> document semantic pairs together.</p><p class="foundation-dont"><strong>Do not</strong> use a hex value as a component contract.</p></lw-card></aside>
             </div>
           </section>
 
@@ -1855,9 +1859,9 @@
                   <span class="target-size-comfortable"><b>Comfortable</b><i>2.75rem</i></span>
                   <span class="target-size-spacious"><b>Spacious</b><i>3rem</i></span>
                 </div>
-                <figcaption><strong>Live callout</strong><span><b>1</b> Comfortable is the default control target.</span><span><b>2</b> Minimum is a floor for exceptional constrained contexts, not a default.</span></figcaption>
+                <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Sizing callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>Comfortable is the default control target.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Minimum is a floor for exceptional constrained contexts, not a default.</span></lw-list-item></lw-list></figcaption>
               </figure>
-              <aside class="foundation-guidance"><h5>Current tokens</h5><dl><div><dt>Control</dt><dd><code>--lw-sys-target-size-*</code></dd></div><div><dt>Card media</dt><dd><code>4rem / 8rem / 12rem</code></dd></div><div><dt>Full media</dt><dd><code>100%</code></dd></div></dl><p class="foundation-do"><strong>Do</strong> align size labels when they express the same weight.</p><p class="foundation-dont"><strong>Do not</strong> expose more choices than authors can distinguish.</p></aside>
+              <aside class="foundation-guidance"><lw-card class="foundation-guidance-card"><lw-card-header><span slot="overline">Guidance</span><h5>Current tokens</h5></lw-card-header><dl><div><dt>Control</dt><dd><code>--lw-sys-target-size-*</code></dd></div><div><dt>Card media</dt><dd><code>4rem / 8rem / 12rem</code></dd></div><div><dt>Full media</dt><dd><code>100%</code></dd></div></dl><p class="foundation-do"><strong>Do</strong> align size labels when they express the same weight.</p><p class="foundation-dont"><strong>Do not</strong> expose more choices than authors can distinguish.</p></lw-card></aside>
             </div>
           </section>
 
@@ -1869,14 +1873,14 @@
             </header>
             <div class="foundation-spec-layout">
               <figure class="foundation-specimen density-specimen">
-                <div class="density-comparison">
-                  <div class="density-sample density-sample-compact"><small>Compact</small><strong>Component review</strong><p>3 checks remaining</p><lw-button>Open</lw-button></div>
-                  <div class="density-sample density-sample-comfortable"><small>Comfortable</small><strong>Component review</strong><p>3 checks remaining</p><lw-button>Open</lw-button></div>
-                  <div class="density-sample density-sample-spacious"><small>Spacious</small><strong>Component review</strong><p>3 checks remaining</p><lw-button>Open</lw-button></div>
-                </div>
-                <figcaption><strong>Live callout</strong><span><b>1</b> Padding, gaps, and target height move as a coordinated set.</span><span><b>2</b> Labels and task meaning remain unchanged.</span></figcaption>
+                <lw-card-group class="density-comparison" aria-label="Density comparison">
+                  <lw-card class="density-sample density-sample-compact"><lw-card-header><lw-tag slot="overline">Compact</lw-tag><h5>Component review</h5><p slot="subtitle">3 checks remaining</p></lw-card-header><lw-card-footer><lw-button slot="actions">Open</lw-button></lw-card-footer></lw-card>
+                  <lw-card class="density-sample density-sample-comfortable"><lw-card-header><lw-tag slot="overline" state="info">Comfortable</lw-tag><h5>Component review</h5><p slot="subtitle">3 checks remaining</p></lw-card-header><lw-card-footer><lw-button slot="actions">Open</lw-button></lw-card-footer></lw-card>
+                  <lw-card class="density-sample density-sample-spacious"><lw-card-header><lw-tag slot="overline">Spacious</lw-tag><h5>Component review</h5><p slot="subtitle">3 checks remaining</p></lw-card-header><lw-card-footer><lw-button slot="actions">Open</lw-button></lw-card-footer></lw-card>
+                </lw-card-group>
+                <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Density callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>Padding, gaps, and target height move as a coordinated set.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Labels and task meaning remain unchanged.</span></lw-list-item></lw-list></figcaption>
               </figure>
-              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Use compact for data-heavy work surfaces.</li><li>Use comfortable for most application UI.</li><li>Use spacious when scanability and touch comfort lead.</li></ul><p class="foundation-do"><strong>Do</strong> apply density at a container boundary.</p><p class="foundation-dont"><strong>Do not</strong> use density to hide a layout problem.</p></aside>
+              <aside class="foundation-guidance"><lw-card class="foundation-guidance-card"><lw-card-header><span slot="overline">Guidance</span><h5>Usage</h5></lw-card-header><ul><li>Use compact for data-heavy work surfaces.</li><li>Use comfortable for most application UI.</li><li>Use spacious when scanability and touch comfort lead.</li></ul><p class="foundation-do"><strong>Do</strong> apply density at a container boundary.</p><p class="foundation-dont"><strong>Do not</strong> use density to hide a layout problem.</p></lw-card></aside>
             </div>
           </section>
 
@@ -1888,13 +1892,15 @@
             </header>
             <div class="foundation-spec-layout">
               <figure class="foundation-specimen typography-specimen">
-                <div class="type-role type-role-heading"><small>Heading / 1.25rem</small><strong>Design for recognition.</strong></div>
-                <div class="type-role type-role-body"><small>Body / 1rem / 1.5</small><p>Use familiar language and a stable reading rhythm for primary content.</p></div>
-                <div class="type-role type-role-supporting"><small>Supporting / 0.875rem</small><p>Metadata, helper text, and secondary context.</p></div>
-                <div class="type-role type-role-overline"><small>Overline / 0.75rem / semibold</small><p>FOUNDATION SPECIFICATION</p></div>
-                <figcaption><strong>Live callout</strong><span><b>1</b> Roles connect type decisions to purpose.</span><span><b>2</b> Line height and weight are part of each reading pattern.</span></figcaption>
+                <lw-list class="typography-role-list" label="Typography roles">
+                  <lw-list-item class="type-role-heading"><lw-list-header density="compact"><lw-tag slot="overline">Heading / 1.25rem</lw-tag><h5>Design for recognition.</h5></lw-list-header></lw-list-item>
+                  <lw-list-item class="type-role-body"><lw-list-header density="compact"><lw-tag slot="overline">Body / 1rem / 1.5</lw-tag><p>Use familiar language and a stable reading rhythm for primary content.</p></lw-list-header></lw-list-item>
+                  <lw-list-item class="type-role-supporting"><lw-list-header density="compact"><lw-tag slot="overline">Supporting / 0.875rem</lw-tag><p>Metadata, helper text, and secondary context.</p></lw-list-header></lw-list-item>
+                  <lw-list-item class="type-role-overline"><lw-list-header density="compact"><lw-tag slot="overline">Overline / 0.75rem / semibold</lw-tag><p>FOUNDATION SPECIFICATION</p></lw-list-header></lw-list-item>
+                </lw-list>
+                <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Typography callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>Roles connect type decisions to purpose.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Line height and weight are part of each reading pattern.</span></lw-list-item></lw-list></figcaption>
               </figure>
-              <aside class="foundation-guidance"><h5>Usage</h5><ul><li>Use heading for compact component hierarchy.</li><li>Use supporting and caption roles for secondary context.</li><li>Keep semantic heading levels owned by page content.</li></ul><p class="foundation-do"><strong>Do</strong> connect scale choices to hierarchy.</p><p class="foundation-dont"><strong>Do not</strong> add near-identical sizes for visual preference.</p></aside>
+              <aside class="foundation-guidance"><lw-card class="foundation-guidance-card"><lw-card-header><span slot="overline">Guidance</span><h5>Usage</h5></lw-card-header><ul><li>Use heading for compact component hierarchy.</li><li>Use supporting and caption roles for secondary context.</li><li>Keep semantic heading levels owned by page content.</li></ul><p class="foundation-do"><strong>Do</strong> connect scale choices to hierarchy.</p><p class="foundation-dont"><strong>Do not</strong> add near-identical sizes for visual preference.</p></lw-card></aside>
             </div>
           </section>
         </article>

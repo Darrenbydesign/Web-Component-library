@@ -123,6 +123,26 @@ test.describe('demo component catalog', () => {
       await expect(foundations.locator(`#${id}`).getByRole('heading', { name, exact: true })).toBeVisible();
     }
 
+    await expect(navigation.locator('lw-link')).toHaveCount(5);
+    await expect(foundations.locator('lw-card.foundation-guidance-card')).toHaveCount(5);
+
+    const spacingExample = foundations.locator('lw-card.spacing-example');
+    await expect(spacingExample.locator('lw-card-header')).toHaveCount(1);
+    await expect(spacingExample.locator('lw-card-footer')).toHaveCount(1);
+    await expect(spacingExample.getByRole('button', { name: 'Review spacing' })).toBeVisible();
+
+    const densityExamples = foundations.locator('lw-card-group.density-comparison');
+    await expect(densityExamples.locator(':scope > lw-card')).toHaveCount(3);
+    await expect(foundations.locator('lw-list.foundation-callout-list')).toHaveCount(5);
+    await expect(foundations.locator('lw-list.foundation-callout-list > lw-list-item')).toHaveCount(10);
+    await expect(foundations.getByRole('list', { name: 'Spacing callouts' })).toBeVisible();
+
+    const typographyRoles = foundations.locator('lw-list.typography-role-list');
+    await expect(typographyRoles.locator(':scope > lw-list-item')).toHaveCount(4);
+    await expect(typographyRoles.locator('lw-list-header')).toHaveCount(4);
+    await expect(foundations.getByRole('list', { name: 'Typography roles' })).toBeVisible();
+    expect(await foundations.locator('lw-tag').count()).toBeGreaterThanOrEqual(13);
+
     const layout = await foundations.locator('#foundation-spacing').evaluate((specification) => ({
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth,

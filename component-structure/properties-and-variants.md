@@ -92,10 +92,7 @@ For example, `gap="small"` is a supported button-group layout choice; the exact 
 
 ## Demonstrating the public contract
 
-- Demonstrate every core property, variant, state, action, and coordinated behavior somewhere in the catalog examples for that component.
-- Exercise those core capabilities through public-boundary tests; do not rely on markup presence alone for interactive behavior.
-- Show realistic combinations that clarify how orthogonal capabilities work together, without attempting every combinatorial permutation.
-- Do not require unconventional or escape-hatch examples unless the consumer asks for them or the example is necessary to document a platform limitation.
+Demonstrate and test the public contract according to [Demonstration and verification](../CODING_STANDARDS.md#demonstration-and-verification). Use realistic combinations to explain how independent capabilities work together; exhaustive permutations are unnecessary.
 
 ## Naming
 

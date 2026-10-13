@@ -2,6 +2,33 @@ import { expect, test } from '@playwright/test';
 import { mountComponent } from './mount-component';
 
 test.describe('button group', () => {
+  test('coordinates single selection and roving focus without replacing button semantics', async ({ page }) => {
+    await mountComponent(
+      page,
+      `
+        <lw-button-group selection="single" gap="none" aria-label="View">
+          <lw-button value="grid" pressed>Grid</lw-button>
+          <lw-button value="list">List</lw-button>
+          <lw-button value="table">Table</lw-button>
+        </lw-button-group>
+      `,
+      'lw-button-group'
+    );
+
+    const grid = page.getByRole('button', { name: 'Grid' });
+    const list = page.getByRole('button', { name: 'List' });
+    const table = page.getByRole('button', { name: 'Table' });
+
+    await grid.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(list).toBeFocused();
+    await page.keyboard.press('Space');
+
+    await expect(grid).toHaveAttribute('aria-pressed', 'false');
+    await expect(list).toHaveAttribute('aria-pressed', 'true');
+    await expect(table).toHaveAttribute('aria-pressed', 'false');
+  });
+
   test('preserves direct button semantics and independent pressed states', async ({ page }) => {
     await mountComponent(
       page,

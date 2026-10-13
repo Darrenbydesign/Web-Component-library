@@ -66,4 +66,46 @@ test.describe('lw-form-control native input types', () => {
     await expect(colorInput).toBeFocused();
     await expect(colorInput).toHaveAttribute('data-activation-count', '1');
   });
+
+  test('uses a consumer-owned datalist for editable autocomplete suggestions', async ({ page }) => {
+    await mountComponent(
+      page,
+      `<div>
+        <lw-form-group for="framework-control">
+          <lw-label>Framework</lw-label>
+          <lw-form-control
+            id="framework-control"
+            name="framework"
+            type="text"
+            list="framework-options"
+          >
+            <datalist id="framework-options">
+              <option value="Lit"></option>
+              <option value="FAST"></option>
+              <option value="Stencil"></option>
+            </datalist>
+          </lw-form-control>
+          <lw-message>Choose a suggestion or enter another framework.</lw-message>
+        </lw-form-group>
+      </div>`,
+      'lw-form-control[list]',
+    );
+
+    const input = page.getByRole('combobox', { name: 'Framework' });
+    await input.fill('Lit');
+    await expect(page.locator('lw-form-control')).toHaveAttribute('value', 'Lit');
+
+    const association = await page.locator('lw-form-control').evaluate((host) => {
+      const control = host.shadowRoot?.querySelector('input');
+      const datalist = host.shadowRoot?.querySelector('datalist');
+      return {
+        list: control?.getAttribute('list'),
+        listId: datalist?.id,
+        values: [...(datalist?.options ?? [])].map((option) => option.value),
+      };
+    });
+
+    expect(association.list).toBe(association.listId);
+    expect(association.values).toEqual(['Lit', 'FAST', 'Stencil']);
+  });
 });

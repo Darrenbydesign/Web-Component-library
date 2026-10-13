@@ -18,12 +18,12 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 
 | Category | Existing families |
 | --- | --- |
-| Actions | Button with icon-only and toggle states, link, command menu |
+| Actions | Button with icon-only and toggle states, single/multiple button-group selection, link, command menu |
 | Notification and feedback | Alert popover, inline alert, toast and toast region, tag/badge, tooltip, progress |
 | Selection | Checkbox, radio, switch, slider, select, form group |
-| Navigation | Site navigation, side navigation, tabs, breadcrumbs |
+| Navigation | Site navigation, side navigation, tabs, breadcrumbs, pagination |
 | Containers | Button group, card, list, dialog; native grouped disclosure pattern |
-| Inputs | Single-line, multi-line, number, search, date/time, file, and color form controls |
+| Inputs | Single-line, autocomplete via consumer datalist, multi-line, number, search, date/time, file, and color form controls |
 | Data display | Native-backed table with responsive, controlled sorting/filtering, multi-select, density, and presentation coordination |
 | Foundations | Icon, inherited themes, semantic and component tokens |
 
@@ -36,18 +36,18 @@ Priority reflects breadth of reuse, accessibility leverage, dependency value, an
 | Containers | Accordion/disclosure | Use native HTML | Grouped `<details name="…">` now supplies exclusive state without replacing native summary, keyboard, and content semantics; the demo and browser test document this pattern. |
 | Inputs | Textarea | Added, native-backed | `lw-textarea` supplies multi-line sizing, validation, resize, reset, form association, and the shared `lw-form-group` label/message contract. |
 
-## Priority 2: investigate after core coverage
+## Priority 2: resolved follow-up coverage
 
 | Category | Candidate | Disposition |
 | --- | --- | --- |
-| Selection | Combobox/autocomplete | Add after select; treat editable and select-only behaviors as distinct contracts. |
-| Selection | Segmented or toggle group | Investigate only if roving focus and single/multiple selection recur. |
-| Navigation | Pagination | Prefer a container around native links; add only when responsive and current-page behavior needs a shared contract. |
-| Containers | Drawer | Investigate a generic overlay container after dialog; do not extract the site-navigation drawer prematurely. |
-| Notification and feedback | Skeleton or alternate loading indicator | Investigate alongside existing indeterminate progress so each presentation has clear semantics. |
+| Selection | Combobox/autocomplete | Extended native-backed `lw-form-control` instead of adding another element. Consumers author a native `<datalist>` and pass its ID through `list`; the control mirrors that authoritative list across its shadow boundary so the internal text input retains native editable autocomplete, browser suggestions, form participation, and the shared label/message contract. Select-only choice remains `lw-select`. |
+| Selection | Segmented or toggle group | Extended `lw-button-group` with `selection="single"` and `selection="multiple"`. The group coordinates pressed states and roving focus while direct `lw-button` children retain native button and `aria-pressed` semantics. Independent toggle buttons remain available with the default `selection="none"`. |
+| Navigation | Pagination | Added `lw-pagination` and `lw-pagination-item` around consumer-owned native links. The family supplies the labelled landmark, ordered-list semantics, current/disabled coordination, and optional-link collapse in narrow containers without owning URL or data-fetching logic. |
+| Containers | Drawer | Resolved as a composition, not a new component. Use modal `lw-dialog` for blocking drawer-shaped surfaces and the Popover API for non-modal supplemental surfaces; add a drawer API only after placement introduces recurring behavior beyond those primitives. The site-navigation compact drawer remains family-specific. |
+| Notification and feedback | Skeleton or alternate loading indicator | Resolved as a documented presentation pattern, not a custom element. Mark the affected native region `aria-busy="true"`, retain a concise status name where needed, and use existing indeterminate `lw-progress` when progress feedback should be announced. Skeleton shapes remain CSS owned by the consuming layout. |
 | Inputs | File input | Implemented as a native-backed `lw-form-control` type; upload workflow remains consumer-owned. |
 
-## Missing category to validate: data display
+## Data display coverage
 
 The taxonomy now includes reusable data display. The existing `lw-tag` covers badge/status presentation through a `variant="badge"` mode because count and state semantics recur broadly. Treat avatars as a later candidate.
 
@@ -59,6 +59,8 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 
 - Keep dividers, spacers, stacks, grids, skip links, and plain popovers as semantic HTML, CSS utilities, or documented composition.
 - Keep accordion/disclosure as native `<details>` and `<summary>` markup, using a shared `name` for exclusive groups, until a recurring requirement exceeds the platform contract.
+- Keep drawers as dialog or popover compositions until they require stable behavior beyond placement, surface styling, and the existing overlay contracts.
+- Keep skeleton shapes as consumer-layout CSS inside a native `aria-busy` region; use `lw-progress` when loading feedback should be announced as progress.
 - Keep steppers, wizards, timelines, empty states, dashboards, and date-range pickers as product patterns until multiple unrelated consumers establish a stable contract.
 - Do not add a custom date picker while the existing native date and time input coverage satisfies the requirement.
 

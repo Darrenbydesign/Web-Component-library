@@ -44,23 +44,24 @@
           <div class="demo-grid demo-grid-compact">
             <lw-button>
               <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
-              Default button
+              Basic button
             </lw-button>
-            <lw-button variant="primary">
-              Primary button
+            <lw-button variant="outline">Outline action</lw-button>
+            <lw-button variant="filled">
+              Filled button
               <lw-icon
                 slot="trailing-icon"
                 name="arrow-right"
                 size="inherit"
               ></lw-icon>
             </lw-button>
-            <lw-button variant="ghost">
+            <lw-button variant="text">
               <lw-icon
                 slot="leading-icon"
                 name="download"
                 size="inherit"
               ></lw-icon>
-              Ghost button
+              Text button
             </lw-button>
             <lw-button disabled>Disabled button</lw-button>
             <lw-link href="https://lit.dev" target="_blank"
@@ -73,7 +74,7 @@
           <div class="state-lab">
             <button type="button">Native hover/focus reference</button>
             <lw-button>Hover me</lw-button>
-            <lw-button variant="primary">Focus me</lw-button>
+            <lw-button variant="filled">Focus me</lw-button>
             <lw-button disabled>Disabled state</lw-button>
           </div>
           <div class="button-capability-grid">
@@ -88,7 +89,7 @@
                   <lw-icon slot="leading-icon" name="search" size="inherit"></lw-icon>
                   <span class="sr-only">Search components</span>
                 </lw-button>
-                <lw-button icon-only variant="primary">
+                <lw-button icon-only variant="filled">
                   <lw-icon slot="leading-icon" name="plus" size="inherit"></lw-icon>
                   <span class="sr-only">Create component</span>
                 </lw-button>
@@ -164,7 +165,7 @@
             <article class="menu-demo-card">
               <h4>Four-region anatomy</h4>
               <p>CSS Grid keeps every optional region aligned while the action retains its own component behavior.</p>
-              <lw-button popovertarget="project-actions-menu" variant="primary">
+              <lw-button popovertarget="project-actions-menu" variant="filled">
                 Project actions
                 <lw-icon slot="trailing-icon" name="chevron-down" size="inherit"></lw-icon>
               </lw-button>
@@ -294,7 +295,7 @@
               <lw-inline-alert state="error" dismissible>
                 <strong slot="header">Build failed</strong>
                 Correct the type errors and run the release checks again.
-                <lw-button slot="actions" variant="primary">View errors</lw-button>
+                <lw-button slot="actions" variant="filled">View errors</lw-button>
               </lw-inline-alert>
             </div>
           </div>
@@ -306,7 +307,7 @@
             </div>
             <div class="toast-showcase">
               <div class="toast-controls">
-                <lw-button data-toast-trigger="catalog-success-toast" variant="primary">Show success toast</lw-button>
+                <lw-button data-toast-trigger="catalog-success-toast" variant="filled">Show success toast</lw-button>
                 <lw-button data-toast-trigger="catalog-error-toast">Show error toast</lw-button>
               </div>
               <lw-toast-region class="toast-region-preview" aria-label="Toast anatomy preview">
@@ -315,7 +316,7 @@
                 </lw-toast>
                 <lw-toast state="warning" open>
                   Two accessibility checks need review.
-                  <lw-button slot="actions" variant="ghost">Review</lw-button>
+                  <lw-button slot="actions" variant="text">Review</lw-button>
                 </lw-toast>
               </lw-toast-region>
             </div>
@@ -325,7 +326,7 @@
               </lw-toast>
               <lw-toast id="catalog-error-toast" state="error">
                 The component could not be published.
-                <lw-button slot="actions" variant="ghost">Retry</lw-button>
+                <lw-button slot="actions" variant="text">Retry</lw-button>
               </lw-toast>
             </lw-toast-region>
           </div>
@@ -365,7 +366,7 @@
                 <button slot="alert-trigger" type="button">Info alert</button>
                 <strong slot="header">A new version is available</strong>
                 Review the release notes before updating.
-                <lw-button slot="actions" variant="primary">Review release</lw-button>
+                <lw-button slot="actions" variant="filled">Review release</lw-button>
               </lw-alert>
               <lw-alert state="success" placement="inline-end" dismissible>
                 <button slot="alert-trigger" type="button">Success alert</button>
@@ -382,7 +383,7 @@
                 <button slot="alert-trigger" type="button">Error alert</button>
                 <strong slot="header">Unable to publish</strong>
                 Correct the validation errors and try again.
-                <lw-button slot="actions" variant="primary">View errors</lw-button>
+                <lw-button slot="actions" variant="filled">View errors</lw-button>
                 <lw-button slot="actions">Retry</lw-button>
               </lw-alert>
             </div>
@@ -391,7 +392,7 @@
           <div class="feedback-example">
             <div>
               <h4>Progress indicators</h4>
-              <p>Native indeterminate and metered progress with default and custom ranges.</p>
+              <p>Native indeterminate and metered progress, plus a consumer-layout loading skeleton.</p>
             </div>
             <div class="progress-showcase">
               <lw-progress label="Preparing preview"></lw-progress>
@@ -400,6 +401,17 @@
               <lw-progress mode="metered" value="8" max="10">
                 <span slot="label">Completed steps</span>
               </lw-progress>
+              <section class="loading-region-preview" aria-busy="true" aria-labelledby="loading-region-heading">
+                <h5 id="loading-region-heading">Loading card preview</h5>
+                <div class="loading-skeleton" aria-hidden="true">
+                  <span class="loading-skeleton-media"></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <p>
+                  Skeleton shapes belong to the consuming layout; the native busy region carries state.
+                </p>
+              </section>
             </div>
           </div>
         </article>
@@ -502,7 +514,7 @@
             </lw-form-group>
 
             <div class="demo-row form-actions">
-              <lw-button type="submit" variant="primary">Submit selection form</lw-button>
+              <lw-button type="submit" variant="filled">Submit selection form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>
             <output class="form-output" data-form-output aria-live="polite">{}</output>
@@ -582,12 +594,13 @@
               </lw-form-group>
             </div>
             <div class="demo-row form-actions">
-              <lw-button type="submit" variant="primary">Submit select form</lw-button>
+              <lw-button type="submit" variant="filled">Submit select form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>
             <output class="form-output" data-form-output aria-live="polite">{}</output>
           </form>
         </article>
+
       </section>
 
       <section class="demo-category" id="navigation" aria-labelledby="navigation-heading">
@@ -617,6 +630,36 @@
               <lw-breadcrumb-item><a href="#cards">Component library</a></lw-breadcrumb-item>
               <lw-breadcrumb-item current><span>Release review</span></lw-breadcrumb-item>
             </lw-breadcrumbs>
+          </div>
+        </article>
+
+        <article class="component-demo" id="pagination">
+          <h3>Pagination</h3>
+          <p>
+            Native links keep destinations and browser navigation while the family coordinates the
+            labelled landmark, ordered list, current page, disabled controls, and narrow-container collapse.
+          </p>
+          <div class="pagination-showcase">
+            <lw-pagination label="Component results">
+              <lw-pagination-item disabled><a href="#pagination">Previous</a></lw-pagination-item>
+              <lw-pagination-item current><a href="#pagination">1</a></lw-pagination-item>
+              <lw-pagination-item optional><a href="#pagination">2</a></lw-pagination-item>
+              <lw-pagination-item optional><a href="#pagination">3</a></lw-pagination-item>
+              <lw-pagination-item optional><a href="#pagination">4</a></lw-pagination-item>
+              <lw-pagination-item><span aria-hidden="true">…</span></lw-pagination-item>
+              <lw-pagination-item><a href="#pagination">12</a></lw-pagination-item>
+              <lw-pagination-item><a href="#pagination">Next</a></lw-pagination-item>
+            </lw-pagination>
+            <div class="pagination-compact-preview">
+              <strong>Narrow container</strong>
+              <lw-pagination label="Compact component results">
+                <lw-pagination-item><a href="#pagination">Previous</a></lw-pagination-item>
+                <lw-pagination-item optional><a href="#pagination">4</a></lw-pagination-item>
+                <lw-pagination-item optional current><a href="#pagination">5</a></lw-pagination-item>
+                <lw-pagination-item optional><a href="#pagination">6</a></lw-pagination-item>
+                <lw-pagination-item><a href="#pagination">Next</a></lw-pagination-item>
+              </lw-pagination>
+            </div>
           </div>
         </article>
 
@@ -780,7 +823,7 @@
                   <span slot="supporting-text">Buttons</span>
                 </lw-side-nav-item>
                 <lw-side-nav-item collapsible expanded>
-                  <lw-button variant="ghost">Composition</lw-button>
+                  <lw-button variant="text">Composition</lw-button>
                   <lw-side-nav-list>
                     <lw-side-nav-item>
                       <a href="#cards">Cards</a>
@@ -973,7 +1016,7 @@
             consumer-owned heading, body, close control, and actions.
           </p>
           <div class="demo-row">
-            <lw-button variant="primary" data-dialog-trigger="publish-dialog">Review release</lw-button>
+            <lw-button variant="filled" data-dialog-trigger="publish-dialog">Review release</lw-button>
           </div>
           <lw-dialog id="publish-dialog">
             <h2 slot="heading">Publish this component release?</h2>
@@ -988,7 +1031,7 @@
             <lw-button slot="actions" data-dialog-close>Cancel</lw-button>
             <lw-button
               slot="actions"
-              variant="primary"
+              variant="filled"
               data-dialog-close
               data-dialog-value="publish"
               data-dialog-initial-focus
@@ -1023,12 +1066,12 @@
           <h3>Button groups</h3>
           <p>
             Direct consumer-owned buttons retain their behavior while the container controls
-            spacing and segmented edge treatment.
+            spacing, segmented edge treatment, and optional single or multiple pressed-state coordination.
           </p>
           <div class="button-group-showcase">
             <div class="button-group-example">
               <h4>None / segmented</h4>
-              <lw-button-group gap="none" aria-label="Text formatting">
+              <lw-button-group gap="none" selection="multiple" aria-label="Text formatting">
                 <lw-button icon-only toggle>
                   <lw-icon name="bold" size="inherit"></lw-icon>
                   <span class="sr-only">Bold</span>
@@ -1069,6 +1112,7 @@
               <lw-button-group
                 class="pill-button-group"
                 gap="none"
+                selection="single"
                 aria-label="View selection"
               >
                 <lw-button toggle pressed>Grid</lw-button>
@@ -1180,7 +1224,7 @@
                 intent.
               </p>
               <lw-card-footer>
-                <lw-button slot="actions" variant="primary">Review</lw-button>
+                <lw-button slot="actions" variant="filled">Review</lw-button>
               </lw-card-footer>
             </lw-card>
           </lw-card-group>
@@ -1219,7 +1263,7 @@
               <lw-list-footer>
                 <p>Owner: Light</p>
               </lw-list-footer>
-              <lw-button slot="actions" variant="primary">Open</lw-button>
+              <lw-button slot="actions" variant="filled">Open</lw-button>
             </lw-list-item>
             <lw-list-item>
               <lw-list-media shape="circle">
@@ -1344,7 +1388,7 @@
                 <output data-lw-table-filter-status aria-live="polite">4 of 4 rows shown.</output>
                 <output data-lw-table-selection-status aria-live="polite">0 selected</output>
                 <lw-button data-lw-table-bulk-action="export" disabled>Export selected</lw-button>
-                <lw-button data-lw-table-bulk-action="archive" variant="primary" disabled>
+                <lw-button data-lw-table-bulk-action="archive" variant="filled" disabled>
                   Archive selected
                 </lw-button>
                 <output data-lw-table-action-status aria-live="polite"></output>
@@ -1388,7 +1432,7 @@
                   <td>12</td>
                   <td data-sort-value="18400">$18,400</td>
                   <td><lw-tag variant="badge" state="success">Ready</lw-tag></td>
-                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                  <td><lw-button variant="text" data-lw-table-row-action="review">Review</lw-button></td>
                 </tr>
                 <tr data-status="preview">
                   <td><input type="checkbox" data-lw-table-select-row value="form-group" aria-label="Select Form group" /></td>
@@ -1397,7 +1441,7 @@
                   <td>18</td>
                   <td data-sort-value="24600">$24,600</td>
                   <td><lw-tag variant="badge" state="info">Preview</lw-tag></td>
-                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                  <td><lw-button variant="text" data-lw-table-row-action="review">Review</lw-button></td>
                 </tr>
                 <tr data-status="ready">
                   <td><input type="checkbox" data-lw-table-select-row value="site-navigation" aria-label="Select Site navigation" /></td>
@@ -1406,7 +1450,7 @@
                   <td>14</td>
                   <td data-sort-value="31200">$31,200</td>
                   <td><lw-tag variant="badge" state="success">Ready</lw-tag></td>
-                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                  <td><lw-button variant="text" data-lw-table-row-action="review">Review</lw-button></td>
                 </tr>
                 <tr data-status="review">
                   <td><input type="checkbox" data-lw-table-select-row value="toast-region" aria-label="Select Toast region" /></td>
@@ -1415,7 +1459,7 @@
                   <td>8</td>
                   <td data-sort-value="12750">$12,750</td>
                   <td><lw-tag variant="badge" state="warning">Review</lw-tag></td>
-                  <td><lw-button variant="ghost" data-lw-table-row-action="review">Review</lw-button></td>
+                  <td><lw-button variant="text" data-lw-table-row-action="review">Review</lw-button></td>
                 </tr>
               </tbody>
             </table>
@@ -1494,11 +1538,11 @@
         </header>
 
         <article class="component-demo" id="input-controls">
-          <h3>Text, date/time, file, and color inputs</h3>
+          <h3>Text, autocomplete, date/time, file, and color inputs</h3>
           <p>
             Native or <code>lw-*</code> labels and messages remain consumer-owned slotted siblings while
-            input types, validation constraints, autocomplete, file selection, color values, and submission
-            values are preserved.
+            input types, validation constraints, consumer-owned datalist suggestions, file selection, color
+            values, and submission values are preserved.
           </p>
           <form class="demo-form" data-demo-form aria-label="Input components demo">
             <div class="demo-grid">
@@ -1555,6 +1599,25 @@
                 ></lw-form-control>
                 <lw-message>Use a four-digit year from 2020 through 2030.</lw-message>
               </lw-form-group>
+              <lw-form-group for="component-framework">
+                <lw-label>Component framework</lw-label>
+                <lw-form-control
+                  id="component-framework"
+                  name="framework"
+                  type="text"
+                  list="framework-options"
+                  placeholder="Choose or enter a framework"
+                  autocomplete="off"
+                >
+                  <datalist id="framework-options">
+                    <option value="Lit"></option>
+                    <option value="FAST"></option>
+                    <option value="Stencil"></option>
+                    <option value="Vanilla Web Components"></option>
+                  </datalist>
+                </lw-form-control>
+                <lw-message>Choose a suggestion or enter another framework.</lw-message>
+              </lw-form-group>
               <lw-form-group for="reference-image">
                 <lw-label>Reference image</lw-label>
                 <lw-form-control
@@ -1578,7 +1641,7 @@
             </div>
 
             <div class="demo-row form-actions">
-              <lw-button type="submit" variant="primary">Submit input form</lw-button>
+              <lw-button type="submit" variant="filled">Submit input form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>
             <output class="form-output" data-form-output aria-live="polite">{}</output>
@@ -1620,7 +1683,7 @@
               </lw-form-group>
             </div>
             <div class="demo-row form-actions">
-              <lw-button type="submit" variant="primary">Submit textarea form</lw-button>
+              <lw-button type="submit" variant="filled">Submit textarea form</lw-button>
               <lw-button type="reset">Reset</lw-button>
             </div>
             <output class="form-output" data-form-output aria-live="polite">{}</output>
@@ -1711,7 +1774,7 @@
             </p>
             <lw-card-footer>
               <div class="demo-row">
-                <lw-button variant="primary">Synchronize</lw-button>
+                <lw-button variant="filled">Synchronize</lw-button>
                 <lw-switch label="Project telemetry" checked></lw-switch>
               </div>
             </lw-card-footer>
@@ -1816,7 +1879,7 @@
                     <h5>Card heading</h5>
                   </lw-card-header>
                   <p>Related content follows one component gap.</p>
-                  <lw-card-footer><lw-button slot="actions" variant="primary">Review spacing</lw-button></lw-card-footer>
+                  <lw-card-footer><lw-button slot="actions" variant="filled">Review spacing</lw-button></lw-card-footer>
                 </lw-card>
                 <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Spacing callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>Component inset uses <code>--lw-sys-spacing-inset-component</code>.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Sibling separation uses <code>--lw-sys-spacing-gap-component</code>.</span></lw-list-item></lw-list></figcaption>
               </figure>
@@ -1837,7 +1900,7 @@
                   <span aria-hidden="true">&rarr;</span>
                   <div><lw-tag state="info">System</lw-tag><span class="color-chip color-system">Primary action</span><code>--lw-sys-action-color-primary-default</code></div>
                   <span aria-hidden="true">&rarr;</span>
-                  <div><lw-tag state="success">Component</lw-tag><lw-button variant="primary">Publish</lw-button><code>--lw-comp-button-primary-*</code></div>
+                  <div><lw-tag state="success">Component</lw-tag><lw-button variant="filled">Publish</lw-button><code>--lw-comp-button-filled-*</code></div>
                 </div>
                 <figcaption><strong>Live callout</strong><lw-list class="foundation-callout-list" label="Color callouts"><lw-list-item><lw-list-media size="small" shape="circle">1</lw-list-media><span>The role remains stable in light and dark modes.</span></lw-list-item><lw-list-item><lw-list-media size="small" shape="circle">2</lw-list-media><span>Feedback colors stay reserved for state, not decoration.</span></lw-list-item></lw-list></figcaption>
               </figure>

@@ -1,0 +1,45 @@
+:host {
+  display: inline-flex;
+}
+
+::slotted(:is(a, button)) {
+  align-items: center;
+  background: var(--lw-pagination-item-background, transparent);
+  border: var(--lw-comp-control-container-border-width) solid
+    var(--lw-pagination-item-border-color, var(--lw-comp-control-container-border-color));
+  border-radius: var(--lw-pagination-item-border-radius, var(--lw-sys-shape-radius-control));
+  color: var(--lw-pagination-item-color, var(--lw-sys-text-color-default));
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  min-block-size: var(--lw-comp-control-container-min-block-size);
+  min-inline-size: var(--lw-comp-control-container-min-block-size);
+  padding-inline: var(--lw-pagination-item-padding-inline, var(--lw-sys-spacing-gap-component));
+  text-decoration: none;
+}
+
+::slotted(:is(a, button):hover) {
+  background: var(--lw-pagination-item-background-hover, var(--lw-comp-input-container-background-active));
+}
+
+::slotted(:is(a, button):focus-visible) {
+  outline: var(--lw-comp-control-focus-ring);
+  outline-offset: var(--lw-comp-control-focus-ring-offset);
+}
+
+::slotted([aria-current="page"]) {
+  background: var(--lw-pagination-item-background-current, var(--lw-comp-button-filled-container-background-default));
+  border-color: var(--lw-pagination-item-border-color-current, var(--lw-comp-button-filled-container-border-color-default));
+  color: var(--lw-pagination-item-color-current, var(--lw-comp-button-filled-label-color-default));
+  font-weight: var(--lw-ref-font-weight-semibold);
+}
+
+::slotted([aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: var(--lw-comp-control-state-opacity-disabled);
+}
+
+::slotted(:not(a):not(button)) {
+  color: var(--lw-sys-text-color-muted);
+  padding-inline: var(--lw-sys-spacing-gap-control);
+}

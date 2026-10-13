@@ -27,7 +27,7 @@ async function measureAccessibilityStyles(page: Page, scheme: 'light' | 'dark') 
     };
 
     const defaultHost = container.querySelector('lw-button[data-default]');
-    const primaryHost = container.querySelector('lw-button[variant="primary"]');
+    const primaryHost = container.querySelector('lw-button[variant="filled"]');
     const defaultButton = defaultHost?.shadowRoot?.querySelector('button');
     const primaryButton = primaryHost?.shadowRoot?.querySelector('button');
     if (
@@ -65,7 +65,7 @@ test.describe('brand and accessibility tokens', () => {
     await mountComponent(page, `
       <div data-token-audit="light" style="background: white; color-scheme: light; padding: 1rem">
         <lw-button data-default>Light default action</lw-button>
-        <lw-button variant="primary">Light primary action</lw-button>
+        <lw-button variant="filled">Light primary action</lw-button>
         <lw-tag state="info">Info</lw-tag>
         <lw-tag state="success">Success</lw-tag>
         <lw-tag state="warning">Warning</lw-tag>
@@ -73,7 +73,7 @@ test.describe('brand and accessibility tokens', () => {
       </div>
       <div data-token-audit="dark" style="background: #0f172a; color-scheme: dark; padding: 1rem">
         <lw-button data-default>Dark default action</lw-button>
-        <lw-button variant="primary">Dark primary action</lw-button>
+        <lw-button variant="filled">Dark primary action</lw-button>
         <lw-tag state="info">Info</lw-tag>
         <lw-tag state="success">Success</lw-tag>
         <lw-tag state="warning">Warning</lw-tag>

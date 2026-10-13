@@ -113,28 +113,34 @@ slot:not([name]) {
   margin-inline: 0;
 }
 
-:host([variant="primary"]) {
-  background: var(--lw-comp-button-primary-container-background-default);
-  --_lw-button-border-color: var(--lw-comp-button-primary-container-border-color-default);
-  color: var(--lw-comp-button-primary-label-color-default);
+:host([variant="filled"]) {
+  background: var(--lw-comp-button-filled-container-background-default);
+  --_lw-button-border-color: var(--lw-comp-button-filled-container-border-color-default);
+  color: var(--lw-comp-button-filled-label-color-default);
 
   &:hover:not([disabled]) {
-    background: var(--lw-comp-button-primary-container-background-hover);
+    background: var(--lw-comp-button-filled-container-background-hover);
   }
 
   &:active:not([disabled]) {
-    background: var(--lw-comp-button-primary-container-background-active);
+    background: var(--lw-comp-button-filled-container-background-active);
     --_lw-button-state-shadow: var(--lw-comp-control-container-shadow-active);
   }
 }
 
-:host([variant="ghost"]) {
+:host([variant="text"]) {
   background: transparent;
   --_lw-button-border-color: transparent;
 
   &:active:not([disabled]) {
-    background: var(--lw-comp-button-ghost-container-background-active);
+    background: var(--lw-comp-button-text-container-background-active);
   }
+}
+
+:host([variant="outline"]) {
+  background: transparent;
+  --_lw-button-border-color: var(--lw-comp-button-outline-container-border-color-default);
+  color: var(--lw-comp-button-outline-label-color-default);
 }
 
 :host([toggle][pressed]) {

@@ -132,6 +132,16 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
+    "./components/navigation/lw-pagination": {
+      "types": "./dist/components/navigation/lw-pagination/lw-pagination.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-pagination-item": {
+      "types": "./dist/components/navigation/lw-pagination-item/lw-pagination-item.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
     "./components/menu/lw-menu": {
       "types": "./dist/components/menu/lw-menu/lw-menu.d.ts",
       "import": "./dist/lw-components.js",

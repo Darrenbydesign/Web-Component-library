@@ -19,7 +19,7 @@ body {
   --demo-background: #f5f6f8;
   --demo-panel: #ffffff;
   --demo-text: #1b1f24;
-  --demo-muted: #64748b;
+  --demo-muted: #475569;
   --demo-border: #d0d5dd;
   --demo-control-border: #64748b;
   --demo-focus: #1d4ed8;
@@ -183,6 +183,22 @@ body {
   display: grid;
   gap: 1rem;
   padding: 1rem;
+}
+
+.pagination-showcase {
+  border: 1px solid var(--demo-border);
+  border-radius: 0.625rem;
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 1rem;
+}
+
+.pagination-compact-preview {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 22rem);
+  min-inline-size: 0;
 }
 
 .native-accordion {
@@ -534,6 +550,56 @@ body {
   gap: 1rem;
 }
 
+.loading-region-preview {
+  border: 1px solid var(--demo-border);
+  border-radius: 0.625rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+
+  & h5,
+  & p {
+    margin: 0;
+  }
+
+  & p {
+    color: var(--demo-muted);
+  }
+}
+
+.loading-skeleton {
+  display: grid;
+  gap: 0.5rem;
+
+  & span {
+    animation: loading-skeleton-pulse 1.4s ease-in-out infinite alternate;
+    background: var(--lw-sys-surface-color-muted);
+    border-radius: var(--lw-sys-shape-radius-control);
+    block-size: 0.75rem;
+    display: block;
+  }
+
+  & span:last-child {
+    inline-size: 65%;
+  }
+
+  & .loading-skeleton-media {
+    block-size: 5rem;
+    inline-size: 100%;
+  }
+}
+
+@keyframes loading-skeleton-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-skeleton span {
+    animation: none;
+  }
+}
+
 .feedback-example {
   border-block-start: 1px solid var(--demo-border);
   padding-block-start: 1rem;
@@ -767,14 +833,14 @@ body {
 }
 
 .theme-playground[data-custom-theme="holo"] #custom-theme-card lw-button {
-  --lw-comp-button-primary-container-background-default:
+  --lw-comp-button-filled-container-background-default:
     linear-gradient(110deg, #67e8f9, #c084fc);
-  --lw-comp-button-primary-container-background-hover:
+  --lw-comp-button-filled-container-background-hover:
     linear-gradient(110deg, #a5f3fc, #e879f9);
-  --lw-comp-button-primary-container-background-active:
+  --lw-comp-button-filled-container-background-active:
     linear-gradient(110deg, #22d3ee, #a855f7);
-  --lw-comp-button-primary-container-border-color-default: #a5f3fc;
-  --lw-comp-button-primary-label-color-default: #081226;
+  --lw-comp-button-filled-container-border-color-default: #a5f3fc;
+  --lw-comp-button-filled-label-color-default: #081226;
 }
 
 .theme-playground[data-custom-theme="holo"] [data-custom-theme-label] {

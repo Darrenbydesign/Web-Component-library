@@ -34,6 +34,7 @@ Examples in the current library:
 - `lw-list-item` owns row composition; list media, header, and footer elements own their local anatomy.
 - `lw-tab` owns selection, focus movement, and tab/panel relationships; tab items and panels expose the consumer content.
 - `lw-breadcrumbs` owns the navigation landmark and ordered list; breadcrumb items own list-item and current-page coordination around consumer links or text.
+- `lw-pagination` owns the navigation landmark and ordered list; pagination items own list-item, current-page, disabled, and responsive-optional coordination around consumer-owned native links.
 - `lw-form-group` owns label/message/control association; `lw-label` and `lw-message` preserve modular consumer-authored field content.
 
 ## Automatic slot assignment

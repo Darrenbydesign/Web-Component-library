@@ -286,7 +286,7 @@ describe('core components', () => {
 
     expect(buttons.every((button) => button.toggle)).toBe(true);
     expect(group.values).toEqual(['grid']);
-    expect(buttons.map((button) => button.controlElement?.tabIndex)).toEqual([0, -1, -1]);
+    expect(buttons.map((button) => button.controlElement?.tabIndex)).toEqual([0, 0, 0]);
 
     const changes = vi.fn();
     group.addEventListener('lw-button-group-change', changes);

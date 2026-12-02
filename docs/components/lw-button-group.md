@@ -91,9 +91,9 @@ Use `selection="single"` for exclusive alignment choices. Consumers implement ef
 
 The host defaults to `role="group"` unless a role is supplied. Consumer `aria-label` or `aria-labelledby` names that host group. Children retain native button semantics and `aria-pressed` toggle states.
 
-In selection modes, roving focus provides one tab stop. Arrow keys move focus with wrapping, Home/End focus the first/last enabled button, and disabled buttons are skipped. Moving focus does not select; native Enter/Space activation changes state. With `selection="none"`, enabled buttons remain individual tab stops.
+In every selection mode, enabled buttons retain their native tab order. The group does not write `tabindex`. In selection modes, arrow keys also move focus with wrapping, Home/End focus the first/last enabled button, and disabled buttons are skipped. Moving focus does not select; native Enter/Space activation changes state. When a button leaves the group, group-imposed toggle behavior is removed; consumer-authored toggles remain toggles.
 
-Single selection uses pressed buttons rather than radio or tab semantics. It must not be presented as Tabs. Focused browser tests passed for single selection and roving focus, independent toggles, spacing and segmented corners, control height, and consumer-controlled reflow. The shared initial-state catalog Lighthouse report scored 100/100; individual interaction states remain unaudited.
+Single selection uses pressed buttons rather than radio or tab semantics. It must not be presented as Tabs. Focused browser tests passed for single selection and arrow-key focus, independent toggles, spacing and segmented corners, control height, and consumer-controlled reflow. The shared initial-state catalog Lighthouse report scored 100/100; individual interaction states remain unaudited.
 
 ### Manual verification
 

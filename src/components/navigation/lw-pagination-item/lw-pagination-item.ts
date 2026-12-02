@@ -21,6 +21,7 @@ export class LwPaginationItem extends LitElement {
     super.connectedCallback();
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
     this.addEventListener('click', this.handleClick, true);
+    this.syncActionState();
   }
 
   disconnectedCallback() {

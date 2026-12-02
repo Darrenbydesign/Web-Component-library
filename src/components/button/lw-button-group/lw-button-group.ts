@@ -53,6 +53,7 @@ export class LwButtonGroup extends LitElement {
       childList: true,
       subtree: true
     });
+    this.queueButtonSync();
   }
 
   disconnectedCallback() {
@@ -80,23 +81,22 @@ export class LwButtonGroup extends LitElement {
     });
   };
 
-  private restoreManagedButtons() {
-    for (const button of this.managedToggleButtons) {
+  private restoreManagedButtons(buttons: Iterable<LwButton> = this.managedToggleButtons) {
+    for (const button of buttons) {
       button.toggle = false;
-      if (button.controlElement) button.controlElement.tabIndex = 0;
+      this.managedToggleButtons.delete(button);
     }
-    this.managedToggleButtons.clear();
   }
 
-  private syncButtons(focusButton?: LwButton) {
+  private syncButtons() {
+    if (!this.isConnected) return;
+    this.restoreManagedButtons(
+      [...this.managedToggleButtons].filter((button) => button.parentElement !== this)
+    );
     const buttons = this.buttons;
-    const enabledButtons = buttons.filter((button) => !button.disabled);
 
     if (this.selection === 'none') {
       this.restoreManagedButtons();
-      for (const button of enabledButtons) {
-        if (button.controlElement) button.controlElement.tabIndex = 0;
-      }
       return;
     }
 
@@ -112,14 +112,6 @@ export class LwButtonGroup extends LitElement {
       for (const button of buttons) {
         if (button.pressed && button !== firstPressed) button.pressed = false;
       }
-    }
-
-    const tabStop = focusButton && !focusButton.disabled
-      ? focusButton
-      : enabledButtons.find((button) => button.pressed) ?? enabledButtons[0];
-
-    for (const button of buttons) {
-      if (button.controlElement) button.controlElement.tabIndex = button === tabStop ? 0 : -1;
     }
   }
 
@@ -140,7 +132,7 @@ export class LwButtonGroup extends LitElement {
       for (const candidate of this.buttons) candidate.pressed = candidate === button;
     }
 
-    this.syncButtons(button);
+    this.syncButtons();
     this.dispatchEvent(new CustomEvent<LwButtonGroupChangeDetail>('lw-button-group-change', {
       bubbles: true,
       composed: true,
@@ -167,7 +159,6 @@ export class LwButtonGroup extends LitElement {
       nextButton = enabledButtons[(currentIndex + direction + enabledButtons.length) % enabledButtons.length];
     }
 
-    this.syncButtons(nextButton);
     nextButton.focus();
   };
 

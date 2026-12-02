@@ -64,6 +64,34 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 - Keep steppers, wizards, timelines, empty states, dashboards, and date-range pickers as product patterns until multiple unrelated consumers establish a stable contract.
 - Do not add a custom date picker while the existing native date and time input coverage satisfies the requirement.
 
+## To do: npm package release
+
+Work through these steps before the first public release. The packaging review identified the cleanup below; a fresh build, test run, and packed installation still need to verify release readiness.
+
+### Package cleanup
+
+- [ ] Choose the permanent npm package name or personal scope and check availability. Confirm which components belong in the first release.
+- [ ] Generate individual ES component modules and align each public export with its JavaScript and TypeScript declarations. Component imports currently all resolve to the full library bundle. Keep Lit external as a dependency, preserve CSS processing and element registration, and retain CommonJS/UMD only if that usage will be supported and tested.
+- [ ] Use one generated icon sprite directory. The generator currently writes to `src/components/icon/fontawesome-symbols`, while the packaging script copies from `src/components/icon/lw-icon/fontawesome-symbols`; remove the stale-output risk.
+- [ ] Define and document how installed apps serve icon sprites. Verify asset URLs after an app production build, including deployment below a URL subpath, and document `sprite-base-path` or any required asset-copy step.
+- [ ] Add a root `README.md` with installation, a working example, individual imports, attributes, slots, events, CSS tokens, theme overrides, icon setup, and supported browser requirements. Link detailed component documentation where appropriate.
+- [ ] Choose the library license, add a root `LICENSE`, complete package metadata (license, author, repository, issue tracker, and homepage), and review third-party notices for the assets actually shipped.
+- [ ] Keep an explicit package file allowlist. Inspect the archive for required JavaScript, declarations, assets, README, license, and notices; exclude development-only files. The demo, website, tests, and project notes can remain in the repository.
+- [ ] Add a repeatable release check using `prepack` and/or `prepublishOnly` so packaging cannot silently publish an old `dist` folder.
+
+### Release validation
+
+- [ ] Run a clean dependency install, unit tests, browser tests, and production build: `npm ci`, `npm test`, `npm run test:e2e`, and `npm run build`. Confirm browser coverage matches the documented support policy; the current Playwright configuration covers Chromium only.
+- [ ] Inspect `npm pack --dry-run`, then create the `.tgz` with `npm pack`. Verify every declared export and required asset is present in the archive.
+- [ ] Install the `.tgz` in a separate small consumer app. Verify individual imports, TypeScript declarations, custom-element registration, icons, theme overrides, keyboard behavior, and the consumer's production build.
+
+### Publication and follow-up
+
+- [ ] Select the initial release version and tag. Suggested preview: `0.1.0-beta.0` under `next`, followed by `0.1.0` under `latest` after validation.
+- [ ] Prepare npm publishing access with account two-factor authentication, `npm login`, and `npm whoami`. Publish the validated preview with `npm publish --access public --tag next` when the release is ready.
+- [ ] Install the published preview from npm and repeat the consumer smoke check. Record release notes, commit release changes using semantic commit messages, tag the release, and publish the stable version after validation.
+- [ ] Document the ongoing release process: select a new version for every publication, run the checks, record changes, and verify the published package.
+
 ## Reference baseline
 
 - [Spectrum Web Components catalog](https://opensource.adobe.com/spectrum-web-components/index.html)

@@ -25,3 +25,12 @@ Document keyboard interaction, semantics, naming, focus behavior, and consumer r
 - [Button Group](./lw-button-group.md) — Action component; design discussion in progress; implementation reviewed.
 
 - [Tabs (`lw-tab`)](./lw-tab.md) — Progressive disclosure; design discussion in progress.
+
+- [Tab Item](./lw-tab-item.md) — Control for switching panels.
+- [Tab Panel](./lw-tab-panel.md) — Container for a related content group.
+
+- [Menu (`lw-menu`)](./lw-menu.md) — Contextual disclosure of useful options; design discussion in progress.
+
+- [Menu Item (`lw-menu-item`)](./lw-menu-item.md) — Single action or submenu parent.
+
+- [Site Navigation (`lw-site-nav`)](./lw-site-nav.md) — Navigation component; primary travel across a site or application.

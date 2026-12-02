@@ -8,6 +8,11 @@ Tabs provide progressive disclosure for related groups of content within the sam
 
 Intent supplied by the designer on 2026-10-08. The earlier Button Group discussion identifies Tabs as navigation back and forth between related content views, rather than an action or selection control.
 
+
+Tab Items are the controls that switch between Tab Panels. Each panel is the main container for a distinct content group that relates to the neighboring groups. Together, they break dense information into smaller, easier-to-consume portions. This describes switching content, not a requirement for an animated transition.
+
+Designer clarification: 2026-11-26. See [Tab Item](./lw-tab-item.md) and [Tab Panel](./lw-tab-panel.md).
+
 ## Initial intended usage
 
 Present related content groups on one page, revealing the selected group. Specific usage scenarios await designer input.

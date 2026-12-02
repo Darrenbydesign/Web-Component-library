@@ -1,0 +1,4258 @@
+{
+  "package": "lightweight-web-components",
+  "version": "0.1.0",
+  "components": [
+    {
+      "tag": "lw-alert",
+      "className": "LwAlert",
+      "source": "src/components/alert/lw-alert/lw-alert.ts",
+      "family": "alert",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "state",
+          "attribute": "state",
+          "type": "\"generic\" | \"info\" | \"success\" | \"warning\" | \"error\"",
+          "default": "'generic'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-alert"
+        },
+        {
+          "name": "placement",
+          "attribute": "placement",
+          "type": "\"block-start\" | \"block-end\" | \"inline-start\" | \"inline-end\"",
+          "default": "'block-end'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-alert"
+        },
+        {
+          "name": "dismissible",
+          "attribute": "dismissible",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-alert"
+        },
+        {
+          "name": "dismissLabel",
+          "attribute": "dismiss-label",
+          "type": "string",
+          "default": "'Dismiss alert'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-alert"
+        },
+        {
+          "name": "open",
+          "attribute": "open",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-alert"
+        },
+        {
+          "name": "dismissed",
+          "attribute": "dismissed",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-alert"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "alert-trigger"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-alert-dismiss",
+          "type": "CustomEvent",
+          "owner": "lw-alert"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-action-container-justify-content"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-breadcrumb-item",
+      "className": "LwBreadcrumbItem",
+      "source": "src/components/navigation/lw-breadcrumb-item/lw-breadcrumb-item.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "current",
+          "attribute": "current",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-breadcrumb-item"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-breadcrumbs",
+      "className": "LwBreadcrumbs",
+      "source": "src/components/navigation/lw-breadcrumbs/lw-breadcrumbs.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "'Breadcrumb'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-breadcrumbs"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-button",
+      "className": "LwButton",
+      "source": "src/components/button/lw-button/lw-button.ts",
+      "family": "button",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "type",
+          "attribute": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "'button'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "iconOnly",
+          "attribute": "icon-only",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "toggle",
+          "attribute": "toggle",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "pressed",
+          "attribute": "pressed",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "variant",
+          "attribute": "variant",
+          "type": "\"filled\" | \"outline\" | \"text\" | \"basic\"",
+          "default": "'basic'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "popoverTarget",
+          "attribute": "popovertarget",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "popoverTargetAction",
+          "attribute": "popovertargetaction",
+          "type": "\"toggle\" | \"show\" | \"hide\"",
+          "default": "'toggle'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        },
+        {
+          "name": "menuAction",
+          "attribute": "lw-menu-action",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button"
+        }
+      ],
+      "getters": [
+        {
+          "name": "controlElement",
+          "type": "HTMLButtonElement | null",
+          "description": "",
+          "owner": "lw-button"
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-button"
+        }
+      ],
+      "slots": [
+        {
+          "name": "leading-icon"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "trailing-icon"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-container-border-color"
+        },
+        {
+          "name": "--lw-comp-button-container-background-default"
+        },
+        {
+          "name": "--lw-comp-button-container-border-end-end-radius"
+        },
+        {
+          "name": "--lw-comp-control-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-button-container-border-end-start-radius"
+        },
+        {
+          "name": "--lw-comp-button-container-border-start-end-radius"
+        },
+        {
+          "name": "--lw-comp-button-container-border-start-start-radius"
+        },
+        {
+          "name": "--lw-comp-button-label-color-default"
+        },
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-button-container-background-hover"
+        },
+        {
+          "name": "--lw-comp-button-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-button-content-justify"
+        },
+        {
+          "name": "--lw-comp-button-content-padding-inline"
+        },
+        {
+          "name": "--lw-comp-button-content-gap"
+        },
+        {
+          "name": "--lw-comp-button-icon-only-container-size"
+        },
+        {
+          "name": "--lw-comp-button-filled-container-background-default"
+        },
+        {
+          "name": "--lw-comp-button-filled-container-border-color-default"
+        },
+        {
+          "name": "--lw-comp-button-filled-label-color-default"
+        },
+        {
+          "name": "--lw-comp-button-filled-container-background-hover"
+        },
+        {
+          "name": "--lw-comp-button-filled-container-background-active"
+        },
+        {
+          "name": "--lw-comp-button-text-container-background-active"
+        },
+        {
+          "name": "--lw-comp-button-outline-container-border-color-default"
+        },
+        {
+          "name": "--lw-comp-button-outline-label-color-default"
+        },
+        {
+          "name": "--lw-comp-button-toggle-container-background-pressed"
+        },
+        {
+          "name": "--lw-comp-button-toggle-container-border-color-pressed"
+        },
+        {
+          "name": "--lw-comp-button-toggle-label-color-pressed"
+        },
+        {
+          "name": "--lw-comp-button-toggle-container-background-pressed-hover"
+        },
+        {
+          "name": "--lw-comp-button-toggle-container-background-pressed-active"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-button-group",
+      "className": "LwButtonGroup",
+      "source": "src/components/button/lw-button-group/lw-button-group.ts",
+      "family": "button",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "gap",
+          "attribute": "gap",
+          "type": "\"none\" | \"small\" | \"medium\" | \"large\"",
+          "default": "'medium'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button-group"
+        },
+        {
+          "name": "selection",
+          "attribute": "selection",
+          "type": "\"none\" | \"single\" | \"multiple\"",
+          "default": "'none'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-button-group"
+        }
+      ],
+      "getters": [
+        {
+          "name": "pressedButtons",
+          "type": "LwButton[]",
+          "description": "",
+          "owner": "lw-button-group"
+        },
+        {
+          "name": "values",
+          "type": "string[]",
+          "description": "",
+          "owner": "lw-button-group"
+        }
+      ],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-button-group-change",
+          "type": "LwButtonGroupChangeDetail",
+          "owner": "lw-button-group"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-button-group-segment-border-overlap"
+        },
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-button-group-segment-border-radius"
+        },
+        {
+          "name": "--lw-comp-button-group-gap-medium"
+        },
+        {
+          "name": "--lw-comp-button-group-gap-none"
+        },
+        {
+          "name": "--lw-comp-button-group-gap-small"
+        },
+        {
+          "name": "--lw-comp-button-group-gap-large"
+        },
+        {
+          "name": "--lw-comp-button-container-border-start-start-radius"
+        },
+        {
+          "name": "--lw-comp-button-container-border-start-end-radius"
+        },
+        {
+          "name": "--lw-comp-button-container-border-end-start-radius"
+        },
+        {
+          "name": "--lw-comp-button-container-border-end-end-radius"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-card",
+      "className": "LwCard",
+      "source": "src/components/card/lw-card/lw-card.ts",
+      "family": "card",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "orientation",
+          "attribute": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "default": "\"vertical\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-card"
+        },
+        {
+          "name": "mediaPosition",
+          "attribute": "media-position",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"start\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-card"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "media"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-card-container-background"
+        },
+        {
+          "name": "--lw-comp-card-container-border-width"
+        },
+        {
+          "name": "--lw-comp-card-container-border-color"
+        },
+        {
+          "name": "--lw-comp-card-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-card-container-shadow"
+        },
+        {
+          "name": "--lw-comp-card-content-padding"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-card-footer",
+      "className": "LwCardFooter",
+      "source": "src/components/card/lw-card-footer/lw-card-footer.ts",
+      "family": "card",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-card-footer-border-color"
+        },
+        {
+          "name": "--lw-comp-card-content-gap"
+        },
+        {
+          "name": "--lw-comp-card-content-padding"
+        },
+        {
+          "name": "--lw-comp-card-footer-action-gap"
+        },
+        {
+          "name": "--lw-comp-action-container-justify-content"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-card-group",
+      "className": "LwCardGroup",
+      "source": "src/components/card/lw-card-group/lw-card-group.ts",
+      "family": "card",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-card-group-layout-gap"
+        },
+        {
+          "name": "--lw-comp-card-group-item-min-inline-size"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-card-header",
+      "className": "LwCardHeader",
+      "source": "src/components/card/lw-card-header/lw-card-header.ts",
+      "family": "card",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "overline"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "subtitle"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-card-content-gap"
+        },
+        {
+          "name": "--lw-comp-card-content-padding"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-card-media",
+      "className": "LwCardMedia",
+      "source": "src/components/card/lw-card-media/lw-card-media.ts",
+      "family": "card",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "size",
+          "attribute": "size",
+          "type": "\"small\" | \"medium\" | \"large\" | \"full\"",
+          "default": "\"full\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-card-media"
+        },
+        {
+          "name": "shape",
+          "attribute": "shape",
+          "type": "\"rounded\" | \"square\" | \"circle\"",
+          "default": "\"rounded\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-card-media"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-card-media-frame-aspect-ratio"
+        },
+        {
+          "name": "--lw-comp-card-media-size-full"
+        },
+        {
+          "name": "--lw-comp-card-media-container-background"
+        },
+        {
+          "name": "--lw-comp-card-media-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-card-media-size-small"
+        },
+        {
+          "name": "--lw-comp-card-media-size-medium"
+        },
+        {
+          "name": "--lw-comp-card-media-size-large"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-checkbox",
+      "className": "LwCheckbox",
+      "source": "src/components/form/lw-checkbox/lw-checkbox.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "'on'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "checked",
+          "attribute": "checked",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-checkbox"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-selection-control-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-dialog",
+      "className": "LwDialog",
+      "source": "src/components/dialog/lw-dialog/lw-dialog.ts",
+      "family": "dialog",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "",
+          "owner": "lw-dialog"
+        },
+        {
+          "name": "returnValue",
+          "type": "string",
+          "description": "",
+          "owner": "lw-dialog"
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-dialog"
+        },
+        {
+          "name": "showModal",
+          "signature": "showModal(invoker?: HTMLElement | null): void",
+          "description": "",
+          "owner": "lw-dialog"
+        },
+        {
+          "name": "close",
+          "signature": "close(returnValue?: string): void",
+          "description": "",
+          "owner": "lw-dialog"
+        }
+      ],
+      "slots": [
+        {
+          "name": "heading"
+        },
+        {
+          "name": "close"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-dialog-close",
+          "type": "LwDialogCloseDetail",
+          "owner": "lw-dialog"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-border-color"
+        },
+        {
+          "name": "--lw-comp-card-content-padding"
+        }
+      ],
+      "parts": [
+        {
+          "name": "surface"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "content"
+        },
+        {
+          "name": "actions"
+        }
+      ]
+    },
+    {
+      "tag": "lw-form-control",
+      "className": "LwFormControl",
+      "source": "src/components/form/lw-form-control/lw-form-control.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "type",
+          "attribute": "type",
+          "type": "\"number\" | \"text\" | \"search\" | \"time\" | \"password\" | \"date\" | \"datetime-local\" | \"month\" | \"week\" | \"email\" | \"tel\" | \"url\" | \"file\" | \"color\"",
+          "default": "\"text\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "placeholder",
+          "attribute": "placeholder",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "min",
+          "attribute": "min",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "max",
+          "attribute": "max",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "step",
+          "attribute": "step",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "autocomplete",
+          "attribute": "autocomplete",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "list",
+          "attribute": "list",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "accept",
+          "attribute": "accept",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "capture",
+          "attribute": "capture",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "multiple",
+          "attribute": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "readonly",
+          "attribute": "readonly",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "invalid",
+          "attribute": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-control"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "activateFromLabel",
+          "signature": "activateFromLabel(): void",
+          "description": "",
+          "owner": "lw-form-control"
+        },
+        {
+          "name": "setFormFieldContext",
+          "signature": "setFormFieldContext({ label, message }: LwFormFieldContext): void",
+          "description": "",
+          "owner": "lw-form-control"
+        }
+      ],
+      "slots": [],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-input-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-input-container-border-color-valid"
+        },
+        {
+          "name": "--lw-comp-input-container-border-color-invalid"
+        },
+        {
+          "name": "--lw-comp-button-container-background-default"
+        },
+        {
+          "name": "--lw-comp-button-label-color-default"
+        },
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-button-content-padding-inline"
+        },
+        {
+          "name": "--lw-comp-button-container-background-hover"
+        },
+        {
+          "name": "--lw-comp-button-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-form-group",
+      "className": "LwFormGroup",
+      "source": "src/components/form/lw-form-group/lw-form-group.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-group"
+        },
+        {
+          "name": "description",
+          "attribute": "description",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-group"
+        },
+        {
+          "name": "orientation",
+          "attribute": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "default": "'vertical'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-group"
+        },
+        {
+          "name": "htmlFor",
+          "attribute": "for",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-form-group"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "message"
+        },
+        {
+          "name": "description"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-form-group-container-border-color"
+        },
+        {
+          "name": "--lw-comp-form-group-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-form-group-content-gap"
+        },
+        {
+          "name": "--lw-comp-form-group-content-padding"
+        },
+        {
+          "name": "--lw-comp-form-group-control-list-alignment"
+        },
+        {
+          "name": "--lw-comp-form-group-control-list-gap"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-icon",
+      "className": "LwIcon",
+      "source": "src/components/icon/lw-icon/lw-icon.ts",
+      "family": "icon",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-icon"
+        },
+        {
+          "name": "iconStyle",
+          "attribute": "icon-style",
+          "type": "\"solid\" | \"regular\" | \"brands\"",
+          "default": "'solid'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-icon"
+        },
+        {
+          "name": "size",
+          "attribute": "size",
+          "type": "\"small\" | \"medium\" | \"large\" | \"inherit\"",
+          "default": "'medium'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-icon"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-icon"
+        },
+        {
+          "name": "spriteBasePath",
+          "attribute": "sprite-base-path",
+          "type": "string",
+          "default": "''",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-icon"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-icon-size-medium"
+        },
+        {
+          "name": "--lw-comp-icon-color"
+        },
+        {
+          "name": "--lw-comp-icon-size-small"
+        },
+        {
+          "name": "--lw-comp-icon-size-large"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-inline-alert",
+      "className": "LwInlineAlert",
+      "source": "src/components/alert/lw-inline-alert/lw-inline-alert.ts",
+      "family": "alert",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "state",
+          "attribute": "state",
+          "type": "\"generic\" | \"info\" | \"success\" | \"warning\" | \"error\"",
+          "default": "'generic'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-inline-alert"
+        },
+        {
+          "name": "dismissible",
+          "attribute": "dismissible",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-inline-alert"
+        },
+        {
+          "name": "dismissLabel",
+          "attribute": "dismiss-label",
+          "type": "string",
+          "default": "'Dismiss alert'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-inline-alert"
+        },
+        {
+          "name": "dismissed",
+          "attribute": "dismissed",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-inline-alert"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "dismiss",
+          "signature": "dismiss(): void",
+          "description": "",
+          "owner": "lw-inline-alert"
+        }
+      ],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-inline-alert-dismiss",
+          "type": "CustomEvent",
+          "owner": "lw-inline-alert"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-action-container-justify-content"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-label",
+      "className": "LwLabel",
+      "source": "src/components/form/lw-label/lw-label.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "htmlFor",
+          "attribute": "for",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-label"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": [
+        {
+          "name": "label"
+        }
+      ]
+    },
+    {
+      "tag": "lw-link",
+      "className": "LwLink",
+      "source": "src/components/link/lw-link/lw-link.ts",
+      "family": "link",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "href",
+          "attribute": "href",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-link"
+        },
+        {
+          "name": "target",
+          "attribute": "target",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-link"
+        },
+        {
+          "name": "rel",
+          "attribute": "rel",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-link"
+        },
+        {
+          "name": "download",
+          "attribute": "download",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-link"
+        }
+      ],
+      "getters": [
+        {
+          "name": "controlElement",
+          "type": "HTMLAnchorElement | null",
+          "description": "",
+          "owner": "lw-link"
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-link"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-link-label-color-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-list",
+      "className": "LwList",
+      "source": "src/components/list/lw-list/lw-list.ts",
+      "family": "list",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-list"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-list-container-background"
+        },
+        {
+          "name": "--lw-comp-list-container-border-color"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-list-footer",
+      "className": "LwListFooter",
+      "source": "src/components/list/lw-list-footer/lw-list-footer.ts",
+      "family": "list",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-action-container-justify-content"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-list-header",
+      "className": "LwListHeader",
+      "source": "src/components/list/lw-list-header/lw-list-header.ts",
+      "family": "list",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "density",
+          "attribute": "density",
+          "type": "\"compact\" | \"comfortable\"",
+          "default": "'comfortable'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-list-header"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "overline"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "subtitle"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-list-item",
+      "className": "LwListItem",
+      "source": "src/components/list/lw-list-item/lw-list-item.ts",
+      "family": "list",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "media"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "footer"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-list-item-content-gap"
+        },
+        {
+          "name": "--lw-comp-list-item-container-padding"
+        },
+        {
+          "name": "--lw-comp-list-item-divider-color"
+        },
+        {
+          "name": "--lw-comp-action-container-justify-content"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-list-media",
+      "className": "LwListMedia",
+      "source": "src/components/list/lw-list-media/lw-list-media.ts",
+      "family": "list",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "size",
+          "attribute": "size",
+          "type": "\"small\" | \"medium\" | \"large\"",
+          "default": "'medium'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-list-media"
+        },
+        {
+          "name": "shape",
+          "attribute": "shape",
+          "type": "\"square\" | \"circle\"",
+          "default": "'square'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-list-media"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-list-media-size-medium"
+        },
+        {
+          "name": "--lw-comp-list-media-container-background"
+        },
+        {
+          "name": "--lw-comp-list-media-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-list-media-size-small"
+        },
+        {
+          "name": "--lw-comp-list-media-size-large"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-menu",
+      "className": "LwMenu",
+      "source": "src/components/menu/lw-menu/lw-menu.ts",
+      "family": "menu",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "'Menu'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-menu"
+        },
+        {
+          "name": "menuType",
+          "attribute": "menu-type",
+          "type": "\"menu\" | \"submenu\"",
+          "default": "'menu'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-menu"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "menu-title"
+        },
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-menu-item",
+      "className": "LwMenuItem",
+      "source": "src/components/menu/lw-menu-item/lw-menu-item.ts",
+      "family": "menu",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-menu-item"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-menu-item"
+        },
+        {
+          "name": "setTabbable",
+          "signature": "setTabbable(active: boolean): void",
+          "description": "",
+          "owner": "lw-menu-item"
+        },
+        {
+          "name": "isDisabled",
+          "signature": "isDisabled(): boolean",
+          "description": "",
+          "owner": "lw-menu-item"
+        }
+      ],
+      "slots": [
+        {
+          "name": "leading"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "action"
+        },
+        {
+          "name": "supporting-text"
+        },
+        {
+          "name": "trailing"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-menu-request-close",
+          "type": "CustomEvent",
+          "owner": "lw-menu-item"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-button-container-background-hover"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset-inset"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        },
+        {
+          "name": "--lw-comp-menu-item-supporting-text-color"
+        },
+        {
+          "name": "--lw-comp-menu-item-supporting-text-font-size"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-message",
+      "className": "LwMessage",
+      "source": "src/components/form/lw-message/lw-message.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": [
+        {
+          "name": "message"
+        }
+      ]
+    },
+    {
+      "tag": "lw-pagination",
+      "className": "LwPagination",
+      "source": "src/components/navigation/lw-pagination/lw-pagination.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "'Pagination'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-pagination"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-pagination-item",
+      "className": "LwPaginationItem",
+      "source": "src/components/navigation/lw-pagination-item/lw-pagination-item.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "current",
+          "attribute": "current",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-pagination-item"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-pagination-item"
+        },
+        {
+          "name": "optional",
+          "attribute": "optional",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-pagination-item"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-border-color"
+        },
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-input-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-button-filled-container-background-default"
+        },
+        {
+          "name": "--lw-comp-button-filled-container-border-color-default"
+        },
+        {
+          "name": "--lw-comp-button-filled-label-color-default"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-progress",
+      "className": "LwProgress",
+      "source": "src/components/progress/lw-progress/lw-progress.ts",
+      "family": "progress",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "mode",
+          "attribute": "mode",
+          "type": "\"indeterminate\" | \"metered\"",
+          "default": "\"indeterminate\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-progress"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "number",
+          "default": "0",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-progress"
+        },
+        {
+          "name": "max",
+          "attribute": "max",
+          "type": "number",
+          "default": "100",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-progress"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "\"Progress\"",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-progress"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "label"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-progress-indicator-color"
+        },
+        {
+          "name": "--lw-comp-progress-track-block-size"
+        },
+        {
+          "name": "--lw-comp-progress-track-background"
+        },
+        {
+          "name": "--lw-comp-progress-track-border-color"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-radio",
+      "className": "LwRadio",
+      "source": "src/components/form/lw-radio/lw-radio.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-radio"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "'on'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-radio"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-radio"
+        },
+        {
+          "name": "checked",
+          "attribute": "checked",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-radio"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-radio"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-radio"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-radio"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-selection-control-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-select",
+      "className": "LwSelect",
+      "source": "src/components/form/lw-select/lw-select.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "multiple",
+          "attribute": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "size",
+          "attribute": "size",
+          "type": "number",
+          "default": "0",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "autocomplete",
+          "attribute": "autocomplete",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "invalid",
+          "attribute": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "customizable",
+          "attribute": "customizable",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "accessibleLabel",
+          "attribute": "aria-label",
+          "type": "string",
+          "default": "''",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "accessibleDescription",
+          "attribute": "aria-description",
+          "type": "string",
+          "default": "''",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "undefined",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-select"
+        }
+      ],
+      "getters": [
+        {
+          "name": "form",
+          "type": "HTMLFormElement | null",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "validity",
+          "type": "ValidityState",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "validationMessage",
+          "type": "string",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "willValidate",
+          "type": "boolean",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "options",
+          "type": "HTMLOptionElement[]",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "selectedOptions",
+          "type": "HTMLOptionElement[]",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "labels",
+          "type": "NodeList",
+          "description": "",
+          "owner": "lw-select"
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-select"
+        },
+        {
+          "name": "setFormFieldContext",
+          "signature": "setFormFieldContext({ label, message }: LwFormFieldContext): void",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "checkValidity",
+          "signature": "checkValidity(): boolean",
+          "description": "",
+          "owner": "lw-select"
+        },
+        {
+          "name": "reportValidity",
+          "signature": "reportValidity(): boolean",
+          "description": "",
+          "owner": "lw-select"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-border-color"
+        },
+        {
+          "name": "--lw-comp-control-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-input-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        },
+        {
+          "name": "--lw-comp-input-container-border-color-valid"
+        },
+        {
+          "name": "--lw-comp-input-container-border-color-invalid"
+        }
+      ],
+      "parts": [
+        {
+          "name": "optgroup-label"
+        },
+        {
+          "name": "control"
+        },
+        {
+          "name": "select-button"
+        },
+        {
+          "name": "selected-content"
+        }
+      ]
+    },
+    {
+      "tag": "lw-side-nav",
+      "className": "LwSideNav",
+      "source": "src/components/side navigation/lw-side-nav/lw-side-nav.ts",
+      "family": "side navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "\"\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-side-nav"
+        },
+        {
+          "name": "footerVariant",
+          "attribute": "footer-variant",
+          "type": "\"sticky\" | \"plain\" | \"divided\"",
+          "default": "\"plain\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-side-nav"
+        },
+        {
+          "name": "sublistVariant",
+          "attribute": "sublist-variant",
+          "type": "\"compact\" | \"indented\" | \"grouped\"",
+          "default": "\"indented\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-side-nav"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "header"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-side-nav-container-background"
+        },
+        {
+          "name": "--lw-comp-side-nav-container-border-width"
+        },
+        {
+          "name": "--lw-comp-side-nav-container-border-color"
+        },
+        {
+          "name": "--lw-comp-side-nav-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-content-gap"
+        },
+        {
+          "name": "--lw-comp-side-nav-content-padding"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-border-width"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-gap"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-margin-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-padding-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-padding-inline-start"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-background"
+        },
+        {
+          "name": "--lw-comp-side-nav-sublist-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-footer-border-width"
+        },
+        {
+          "name": "--lw-comp-side-nav-footer-border-color"
+        },
+        {
+          "name": "--lw-comp-side-nav-footer-padding-block-start"
+        },
+        {
+          "name": "--lw-comp-side-nav-footer-sticky-offset"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-border-width"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-gap"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-margin-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-padding-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-padding-inline-start"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-background"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-content-gap-compact"
+        },
+        {
+          "name": "--lw-comp-side-nav-content-padding-compact"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-side-nav-category",
+      "className": "LwSideNavCategory",
+      "source": "src/components/side navigation/lw-side-nav-category/lw-side-nav-category.ts",
+      "family": "side navigation",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-side-nav-category-label-color-default"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-label-font-size"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-label-font-weight"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-label-letter-spacing"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-label-line-height"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-content-padding-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-content-padding-inline"
+        },
+        {
+          "name": "--lw-comp-side-nav-category-label-text-transform"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-side-nav-item",
+      "className": "LwSideNavItem",
+      "source": "src/components/side navigation/lw-side-nav-item/lw-side-nav-item.ts",
+      "family": "side navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "collapsible",
+          "attribute": "collapsible",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-side-nav-item"
+        },
+        {
+          "name": "expanded",
+          "attribute": "expanded",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-side-nav-item"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "leading-action"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "supporting-text"
+        },
+        {
+          "name": "trailing-action"
+        },
+        {
+          "name": "list"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-side-nav-item-content-gap"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-label-color-default"
+        },
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-content-padding-inline"
+        },
+        {
+          "name": "--lw-comp-button-container-background-active"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-container-background-active"
+        },
+        {
+          "name": "--lw-comp-button-container-background-default"
+        },
+        {
+          "name": "--lw-comp-button-container-background-hover"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-container-background-hover"
+        },
+        {
+          "name": "--lw-comp-button-container-inline-size"
+        },
+        {
+          "name": "--lw-comp-button-content-justify"
+        },
+        {
+          "name": "--lw-comp-button-content-padding-inline"
+        },
+        {
+          "name": "--lw-comp-button-label-color-default"
+        },
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-supporting-text-color-default"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-supporting-text-font-size"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-supporting-text-font-weight"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-supporting-text-line-height"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-supporting-text-max-inline-size"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-action-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-action-label-color-default"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-action-container-size"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-label-color-hover"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-label-color-active"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-container-background-current"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-label-color-current"
+        },
+        {
+          "name": "--lw-comp-side-nav-disclosure-indicator-size"
+        },
+        {
+          "name": "--lw-comp-side-nav-disclosure-indicator-width"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-parent-container-background-current"
+        },
+        {
+          "name": "--lw-comp-side-nav-item-supporting-text-color-current"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-side-nav-list",
+      "className": "LwSideNavList",
+      "source": "src/components/side navigation/lw-side-nav-list/lw-side-nav-list.ts",
+      "family": "side navigation",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-side-nav-list-background"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-border-width"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-border-color"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-border-radius"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-gap"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-margin-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-padding-block"
+        },
+        {
+          "name": "--lw-comp-side-nav-list-padding-inline-start"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-site-nav",
+      "className": "LwSiteNav",
+      "source": "src/components/navigation/lw-site-nav/lw-site-nav.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "variant",
+          "attribute": "variant",
+          "type": "\"basic\" | \"extended\" | \"mega\"",
+          "default": "'basic'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "'Primary navigation'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "position",
+          "attribute": "position",
+          "type": "\"sticky\" | \"static\"",
+          "default": "'sticky'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "open",
+          "attribute": "open",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "openLabel",
+          "attribute": "open-label",
+          "type": "string",
+          "default": "'Open navigation'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "closeLabel",
+          "attribute": "close-label",
+          "type": "string",
+          "default": "'Close navigation'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-site-nav"
+        }
+      ],
+      "getters": [
+        {
+          "name": "isCompact",
+          "type": "boolean",
+          "description": "",
+          "owner": "lw-site-nav"
+        }
+      ],
+      "methods": [
+        {
+          "name": "show",
+          "signature": "show(): void",
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "hide",
+          "signature": "hide(): void",
+          "description": "",
+          "owner": "lw-site-nav"
+        },
+        {
+          "name": "toggle",
+          "signature": "toggle(): void",
+          "description": "",
+          "owner": "lw-site-nav"
+        }
+      ],
+      "slots": [
+        {
+          "name": "logo"
+        },
+        {
+          "name": "title"
+        },
+        {
+          "name": "secondary"
+        },
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-site-nav-open-change",
+          "type": "CustomEvent",
+          "owner": "lw-site-nav"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-site-nav-sticky-offset"
+        },
+        {
+          "name": "--lw-comp-site-nav-sticky-z-index"
+        },
+        {
+          "name": "--lw-comp-site-nav-container-background"
+        },
+        {
+          "name": "--lw-comp-site-nav-container-border-width"
+        },
+        {
+          "name": "--lw-comp-site-nav-container-border-color"
+        },
+        {
+          "name": "--lw-comp-site-nav-bar-gap"
+        },
+        {
+          "name": "--lw-comp-site-nav-bar-min-block-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-bar-padding"
+        },
+        {
+          "name": "--lw-comp-site-nav-title-font-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-title-font-weight"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-gap"
+        },
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-border-color"
+        },
+        {
+          "name": "--lw-comp-control-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-site-nav-toggle-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-background-hover"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-site-nav-bar-padding-inline"
+        },
+        {
+          "name": "--lw-comp-site-nav-row-border-width"
+        },
+        {
+          "name": "--lw-comp-site-nav-row-border-color"
+        },
+        {
+          "name": "--lw-comp-site-nav-row-padding"
+        },
+        {
+          "name": "--lw-comp-site-nav-drawer-background"
+        },
+        {
+          "name": "--lw-comp-site-nav-drawer-shadow"
+        },
+        {
+          "name": "--lw-comp-site-nav-drawer-width"
+        },
+        {
+          "name": "--lw-comp-site-nav-drawer-padding"
+        },
+        {
+          "name": "--lw-comp-site-nav-motion-duration"
+        },
+        {
+          "name": "--lw-comp-site-nav-motion-easing"
+        },
+        {
+          "name": "--lw-comp-site-nav-backdrop-background"
+        },
+        {
+          "name": "--lw-comp-site-nav-drawer-gap"
+        }
+      ],
+      "parts": [
+        {
+          "name": "bar"
+        },
+        {
+          "name": "logo"
+        },
+        {
+          "name": "title"
+        },
+        {
+          "name": "secondary"
+        },
+        {
+          "name": "toggle"
+        },
+        {
+          "name": "close-button"
+        }
+      ]
+    },
+    {
+      "tag": "lw-site-nav-column",
+      "className": "LwSiteNavColumn",
+      "source": "src/components/navigation/lw-site-nav-column/lw-site-nav-column.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [
+        {
+          "name": "setNavigationContext",
+          "signature": "setNavigationContext(compact: boolean, presentation: LwSiteNavVariant, navAnchor: HTMLElement | null): void",
+          "description": "",
+          "owner": "lw-site-nav-column"
+        }
+      ],
+      "slots": [
+        {
+          "name": "heading"
+        },
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-site-nav-column-gap"
+        },
+        {
+          "name": "--lw-comp-site-nav-column-heading-color"
+        },
+        {
+          "name": "--lw-comp-site-nav-column-heading-font-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-column-heading-font-weight"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-item-gap"
+        }
+      ],
+      "parts": [
+        {
+          "name": "column"
+        },
+        {
+          "name": "heading"
+        }
+      ]
+    },
+    {
+      "tag": "lw-site-nav-item",
+      "className": "LwSiteNavItem",
+      "source": "src/components/navigation/lw-site-nav-item/lw-site-nav-item.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "expanded",
+          "attribute": "expanded",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-site-nav-item"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "setNavigationContext",
+          "signature": "setNavigationContext(compact: boolean, variant: LwSiteNavVariant, navAnchor: HTMLElement | null, nested: boolean): void",
+          "description": "",
+          "owner": "lw-site-nav-item"
+        },
+        {
+          "name": "collapse",
+          "signature": "collapse(): void",
+          "description": "",
+          "owner": "lw-site-nav-item"
+        }
+      ],
+      "slots": [
+        {
+          "name": "label"
+        },
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "submenu"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-site-nav-item-border-radius"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-label-color"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-font-weight"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-content-gap"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-min-block-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-padding"
+        },
+        {
+          "name": "--lw-comp-site-nav-motion-duration"
+        },
+        {
+          "name": "--lw-comp-site-nav-motion-easing"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-background-hover"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-label-color-hover"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-background-active"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-label-color-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-background-current"
+        },
+        {
+          "name": "--lw-comp-site-nav-item-label-color-current"
+        },
+        {
+          "name": "--lw-comp-site-nav-indicator-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-indicator-width"
+        }
+      ],
+      "parts": [
+        {
+          "name": "trigger"
+        }
+      ]
+    },
+    {
+      "tag": "lw-site-nav-menu",
+      "className": "LwSiteNavMenu",
+      "source": "src/components/navigation/lw-site-nav-menu/lw-site-nav-menu.ts",
+      "family": "navigation",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [
+        {
+          "name": "setNavigationContext",
+          "signature": "setNavigationContext(compact: boolean, presentation: LwSiteNavVariant, navAnchor: HTMLElement | null): void",
+          "description": "",
+          "owner": "lw-site-nav-menu"
+        },
+        {
+          "name": "setExpanded",
+          "signature": "setExpanded(expanded: boolean): void",
+          "description": "",
+          "owner": "lw-site-nav-menu"
+        },
+        {
+          "name": "toggle",
+          "signature": "toggle(invoker: HTMLElement): void",
+          "description": "",
+          "owner": "lw-site-nav-menu"
+        },
+        {
+          "name": "hide",
+          "signature": "hide(restoreFocus?: boolean): void",
+          "description": "",
+          "owner": "lw-site-nav-menu"
+        },
+        {
+          "name": "collapseDescendants",
+          "signature": "collapseDescendants(): void",
+          "description": "",
+          "owner": "lw-site-nav-menu"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-site-nav-menu-toggle",
+          "type": "CustomEvent",
+          "owner": "lw-site-nav-menu"
+        },
+        {
+          "name": "lw-site-nav-request-close",
+          "type": "CustomEvent",
+          "owner": "lw-site-nav-menu"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-site-nav-menu-background"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-border-width"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-border-color"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-border-radius"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-shadow"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-max-inline-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-min-inline-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-padding"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-offset"
+        },
+        {
+          "name": "--lw-comp-site-nav-menu-item-gap"
+        },
+        {
+          "name": "--lw-comp-site-nav-mega-column-gap"
+        },
+        {
+          "name": "--lw-comp-site-nav-mega-column-min-inline-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-mega-content-max-inline-size"
+        },
+        {
+          "name": "--lw-comp-site-nav-motion-duration"
+        },
+        {
+          "name": "--lw-comp-site-nav-motion-easing"
+        },
+        {
+          "name": "--lw-comp-site-nav-submenu-border-width"
+        },
+        {
+          "name": "--lw-comp-site-nav-submenu-border-color"
+        },
+        {
+          "name": "--lw-comp-site-nav-submenu-padding-inline"
+        }
+      ],
+      "parts": [
+        {
+          "name": "columns"
+        },
+        {
+          "name": "list"
+        }
+      ]
+    },
+    {
+      "tag": "lw-slider",
+      "className": "LwSlider",
+      "source": "src/components/form/lw-slider/lw-slider.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "'50'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "min",
+          "attribute": "min",
+          "type": "string",
+          "default": "'0'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "max",
+          "attribute": "max",
+          "type": "string",
+          "default": "'100'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "step",
+          "attribute": "step",
+          "type": "string",
+          "default": "'1'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "message",
+          "attribute": "message",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "invalid",
+          "attribute": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-slider"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-slider"
+        },
+        {
+          "name": "setFormFieldContext",
+          "signature": "setFormFieldContext({ label, message }: LwFormFieldContext): void",
+          "description": "",
+          "owner": "lw-slider"
+        }
+      ],
+      "slots": [],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-switch",
+      "className": "LwSwitch",
+      "source": "src/components/form/lw-switch/lw-switch.ts",
+      "family": "form",
+      "extends": "LwCheckbox",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "'on'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "checked",
+          "attribute": "checked",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-checkbox"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-checkbox"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-selection-control-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        },
+        {
+          "name": "--lw-comp-switch-track-background-default"
+        },
+        {
+          "name": "--lw-comp-switch-track-background-active"
+        },
+        {
+          "name": "--lw-comp-switch-track-background-checked-active"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-tab",
+      "className": "LwTab",
+      "source": "src/components/tabs/lw-tab/lw-tab.ts",
+      "family": "tabs",
+      "extends": "LitElement",
+      "properties": [],
+      "getters": [],
+      "methods": [
+        {
+          "name": "selectTab",
+          "signature": "selectTab(tab: LwTabItem): void",
+          "description": "",
+          "owner": "lw-tab"
+        },
+        {
+          "name": "syncSelection",
+          "signature": "syncSelection(): void",
+          "description": "",
+          "owner": "lw-tab"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tabs"
+        },
+        {
+          "name": "panels"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-tab-change",
+          "type": "CustomEvent",
+          "owner": "lw-tab"
+        }
+      ],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-tab-item",
+      "className": "LwTabItem",
+      "source": "src/components/tabs/lw-tab-item/lw-tab-item.ts",
+      "family": "tabs",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "panel",
+          "attribute": "panel",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tab-item"
+        },
+        {
+          "name": "selected",
+          "attribute": "selected",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tab-item"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tab-item"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-tab-trigger-content-padding-inline"
+        },
+        {
+          "name": "--lw-comp-tab-trigger-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-tab-trigger-selected-label-color-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset-inset"
+        },
+        {
+          "name": "--lw-comp-tab-trigger-selected-indicator-color"
+        },
+        {
+          "name": "--lw-comp-tab-trigger-selected-label-color"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": [
+        {
+          "name": "label"
+        }
+      ]
+    },
+    {
+      "tag": "lw-tab-panel",
+      "className": "LwTabPanel",
+      "source": "src/components/tabs/lw-tab-panel/lw-tab-panel.ts",
+      "family": "tabs",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tab-panel"
+        },
+        {
+          "name": "selected",
+          "attribute": "selected",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tab-panel"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    },
+    {
+      "tag": "lw-table",
+      "className": "LwTable",
+      "source": "src/components/data/lw-table/lw-table.ts",
+      "family": "data",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "variant",
+          "attribute": "variant",
+          "type": "\"default\" | \"minimal\" | \"data\"",
+          "default": "'default'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "density",
+          "attribute": "density",
+          "type": "\"compact\" | \"comfortable\" | \"spacious\"",
+          "default": "'comfortable'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "striped",
+          "attribute": "striped",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "responsive",
+          "attribute": "responsive",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "sortable",
+          "attribute": "sortable",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "filterable",
+          "attribute": "filterable",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "selection",
+          "attribute": "selection",
+          "type": "\"none\" | \"multiple\"",
+          "default": "'none'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "filter",
+          "attribute": "filter",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-table"
+        }
+      ],
+      "getters": [
+        {
+          "name": "tableElement",
+          "type": "HTMLTableElement | null",
+          "description": "",
+          "owner": "lw-table"
+        }
+      ],
+      "methods": [
+        {
+          "name": "refresh",
+          "signature": "refresh(): void",
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "requestFilter",
+          "signature": "requestFilter(query: string, control?: Element | null, key?: string): boolean",
+          "description": "",
+          "owner": "lw-table"
+        },
+        {
+          "name": "requestSort",
+          "signature": "requestSort(column: number, direction?: LwTableSortDirection): boolean",
+          "description": "",
+          "owner": "lw-table"
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "lw-table-filter-request",
+          "type": "LwTableFilterRequestDetail",
+          "owner": "lw-table"
+        },
+        {
+          "name": "lw-table-sort-request",
+          "type": "LwTableSortRequestDetail",
+          "owner": "lw-table"
+        },
+        {
+          "name": "lw-table-selection-change",
+          "type": "LwTableSelectionChangeDetail",
+          "owner": "lw-table"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-table-container-background"
+        },
+        {
+          "name": "--lw-comp-table-container-border-color"
+        },
+        {
+          "name": "--lw-comp-table-container-border-width"
+        },
+        {
+          "name": "--lw-comp-table-cell-padding-block-comfortable"
+        },
+        {
+          "name": "--lw-comp-table-cell-padding-inline-comfortable"
+        },
+        {
+          "name": "--lw-comp-table-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-table-cell-padding-block-compact"
+        },
+        {
+          "name": "--lw-comp-table-cell-padding-inline-compact"
+        },
+        {
+          "name": "--lw-comp-table-cell-padding-block-spacious"
+        },
+        {
+          "name": "--lw-comp-table-cell-padding-inline-spacious"
+        },
+        {
+          "name": "--lw-comp-table-toolbar-background"
+        },
+        {
+          "name": "--lw-comp-table-header-font-weight"
+        },
+        {
+          "name": "--lw-comp-table-header-background"
+        },
+        {
+          "name": "--lw-comp-table-header-text-color"
+        },
+        {
+          "name": "--lw-comp-table-row-background-striped"
+        },
+        {
+          "name": "--lw-comp-table-responsive-row-gap"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-tag",
+      "className": "LwTag",
+      "source": "src/components/tag/lw-tag/lw-tag.ts",
+      "family": "tag",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "variant",
+          "attribute": "variant",
+          "type": "\"tag\" | \"badge\"",
+          "default": "\"tag\"",
+          "reflects": true,
+          "description": "Use `badge` for compact count/status treatments without changing semantics.",
+          "owner": "lw-tag"
+        },
+        {
+          "name": "state",
+          "attribute": "state",
+          "type": "\"generic\" | \"info\" | \"success\" | \"warning\" | \"error\"",
+          "default": "\"generic\"",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tag"
+        },
+        {
+          "name": "actionable",
+          "attribute": "actionable",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tag"
+        },
+        {
+          "name": "toggle",
+          "attribute": "toggle",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tag"
+        },
+        {
+          "name": "pressed",
+          "attribute": "pressed",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tag"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tag"
+        }
+      ],
+      "getters": [
+        {
+          "name": "controlElement",
+          "type": "HTMLButtonElement | null",
+          "description": "",
+          "owner": "lw-tag"
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-tag"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-tag-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-textarea",
+      "className": "LwTextarea",
+      "source": "src/components/form/lw-textarea/lw-textarea.ts",
+      "family": "form",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "name",
+          "attribute": "name",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "placeholder",
+          "attribute": "placeholder",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "autocomplete",
+          "attribute": "autocomplete",
+          "type": "string",
+          "default": "''",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "rows",
+          "attribute": "rows",
+          "type": "number",
+          "default": "4",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "minlength",
+          "attribute": "minlength",
+          "type": "number",
+          "default": "-1",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "maxlength",
+          "attribute": "maxlength",
+          "type": "number",
+          "default": "-1",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "disabled",
+          "attribute": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "required",
+          "attribute": "required",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "readonly",
+          "attribute": "readonly",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "invalid",
+          "attribute": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "resize",
+          "attribute": "resize",
+          "type": "\"none\" | \"vertical\" | \"horizontal\" | \"both\"",
+          "default": "'vertical'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "wrap",
+          "attribute": "wrap",
+          "type": "\"soft\" | \"hard\"",
+          "default": "'soft'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-textarea"
+        }
+      ],
+      "getters": [
+        {
+          "name": "form",
+          "type": "HTMLFormElement | null",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "validity",
+          "type": "ValidityState",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "validationMessage",
+          "type": "string",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "willValidate",
+          "type": "boolean",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "labels",
+          "type": "NodeList",
+          "description": "",
+          "owner": "lw-textarea"
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "description": "[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/focus)",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "select",
+          "signature": "select(): void",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "setSelectionRange",
+          "signature": "setSelectionRange(start: number | null, end: number | null, direction?: \"forward\" | \"backward\" | \"none\"): void",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "setCustomValidity",
+          "signature": "setCustomValidity(message: string): void",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "setFormFieldContext",
+          "signature": "setFormFieldContext({ label, message }: LwFormFieldContext): void",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "checkValidity",
+          "signature": "checkValidity(): boolean",
+          "description": "",
+          "owner": "lw-textarea"
+        },
+        {
+          "name": "reportValidity",
+          "signature": "reportValidity(): boolean",
+          "description": "",
+          "owner": "lw-textarea"
+        }
+      ],
+      "slots": [],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-control-container-border-width"
+        },
+        {
+          "name": "--lw-comp-control-container-border-color"
+        },
+        {
+          "name": "--lw-comp-control-container-border-radius"
+        },
+        {
+          "name": "--lw-comp-control-container-min-block-size"
+        },
+        {
+          "name": "--lw-comp-input-container-background-active"
+        },
+        {
+          "name": "--lw-comp-control-container-shadow-active"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        },
+        {
+          "name": "--lw-comp-control-state-opacity-disabled"
+        },
+        {
+          "name": "--lw-comp-input-container-border-color-valid"
+        },
+        {
+          "name": "--lw-comp-input-container-border-color-invalid"
+        }
+      ],
+      "parts": [
+        {
+          "name": "control"
+        }
+      ]
+    },
+    {
+      "tag": "lw-toast",
+      "className": "LwToast",
+      "source": "src/components/toast/lw-toast/lw-toast.ts",
+      "family": "toast",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "state",
+          "attribute": "state",
+          "type": "\"generic\" | \"info\" | \"success\" | \"warning\" | \"error\"",
+          "default": "'generic'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-toast"
+        },
+        {
+          "name": "open",
+          "attribute": "open",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-toast"
+        },
+        {
+          "name": "dismissible",
+          "attribute": "dismissible",
+          "type": "boolean",
+          "default": "true",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-toast"
+        },
+        {
+          "name": "dismissLabel",
+          "attribute": "dismiss-label",
+          "type": "string",
+          "default": "'Dismiss notification'",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-toast"
+        },
+        {
+          "name": "timeout",
+          "attribute": "timeout",
+          "type": "number",
+          "default": "0",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-toast"
+        }
+      ],
+      "getters": [],
+      "methods": [
+        {
+          "name": "show",
+          "signature": "show(): void",
+          "description": "",
+          "owner": "lw-toast"
+        },
+        {
+          "name": "close",
+          "signature": "close(reason?: LwToastCloseReason): boolean",
+          "description": "",
+          "owner": "lw-toast"
+        }
+      ],
+      "slots": [
+        {
+          "name": "(default)"
+        },
+        {
+          "name": "actions"
+        }
+      ],
+      "events": [
+        {
+          "name": "lw-toast-close",
+          "type": "{ reason: LwToastCloseReason }",
+          "owner": "lw-toast"
+        }
+      ],
+      "tokens": [
+        {
+          "name": "--lw-comp-action-container-justify-content"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring"
+        },
+        {
+          "name": "--lw-comp-control-focus-ring-offset"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-toast-region",
+      "className": "LwToastRegion",
+      "source": "src/components/toast/lw-toast-region/lw-toast-region.ts",
+      "family": "toast",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "placement",
+          "attribute": "placement",
+          "type": "\"block-start-inline-start\" | \"block-start-inline-end\" | \"block-end-inline-start\" | \"block-end-inline-end\"",
+          "default": "'block-end-inline-end'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-toast-region"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [
+        {
+          "name": "--lw-comp-toast-region-gap"
+        },
+        {
+          "name": "--lw-comp-toast-container-max-inline-size"
+        },
+        {
+          "name": "--lw-comp-toast-region-inset"
+        },
+        {
+          "name": "--lw-comp-toast-region-z-index"
+        }
+      ],
+      "parts": []
+    },
+    {
+      "tag": "lw-tooltip",
+      "className": "LwTooltip",
+      "source": "src/components/tooltip/lw-tooltip/lw-tooltip.ts",
+      "family": "tooltip",
+      "extends": "LitElement",
+      "properties": [
+        {
+          "name": "content",
+          "attribute": "content",
+          "type": "string",
+          "default": "''",
+          "reflects": false,
+          "description": "",
+          "owner": "lw-tooltip"
+        },
+        {
+          "name": "placement",
+          "attribute": "placement",
+          "type": "\"block-start\" | \"block-end\" | \"inline-start\" | \"inline-end\"",
+          "default": "'block-start'",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tooltip"
+        },
+        {
+          "name": "open",
+          "attribute": "open",
+          "type": "boolean",
+          "default": "false",
+          "reflects": true,
+          "description": "",
+          "owner": "lw-tooltip"
+        }
+      ],
+      "getters": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "tooltip-trigger"
+        },
+        {
+          "name": "(default)"
+        }
+      ],
+      "events": [],
+      "tokens": [],
+      "parts": []
+    }
+  ]
+}

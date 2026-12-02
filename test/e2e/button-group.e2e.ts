@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { mountComponent } from './mount-component';
 
 test.describe('button group', () => {
-  test('coordinates single selection and roving focus without replacing button semantics', async ({ page }) => {
+  test('coordinates single selection and arrow-key focus without replacing button semantics', async ({ page }) => {
     await mountComponent(
       page,
       `
@@ -259,4 +259,87 @@ test.describe('button group', () => {
       expect(button.whiteSpace).toBe('nowrap');
     }
   });
+});
+
+for (const selection of ['single', 'multiple']) {
+  test(selection + ' selection preserves native tab order', async ({ page }) => {
+    await mountComponent(page,
+      '<lw-button-group selection="' + selection + '">' +
+        '<lw-button>First</lw-button><lw-button>Second</lw-button>' +
+        '<lw-button disabled>Unavailable</lw-button><lw-button>Last</lw-button>' +
+      '</lw-button-group>', 'lw-button-group');
+    const first = page.getByRole('button', { name: 'First', exact: true });
+    const second = page.getByRole('button', { name: 'Second', exact: true });
+    const last = page.getByRole('button', { name: 'Last', exact: true });
+    await first.focus();
+    await page.keyboard.press('Tab');
+    await expect(second).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(second).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('Tab');
+    await expect(last).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(second).toBeFocused();
+    await expect(first).not.toHaveAttribute('tabindex');
+    await expect(second).not.toHaveAttribute('tabindex');
+  });
+
+  test(selection + ' selection releases buttons moved into standalone content', async ({ page }) => {
+    await mountComponent(page,
+      '<lw-button-group selection="' + selection + '">' +
+        '<lw-button>First</lw-button><lw-button id="move-action">Copy</lw-button>' +
+        '<lw-button id="move-toggle" toggle>Pin</lw-button>' +
+      '</lw-button-group><div id="standalone"></div>', 'lw-button-group');
+    await expect(page.locator('#move-action')).toHaveAttribute('toggle', '');
+    await page.locator('#standalone').evaluate(container => {
+      container.append(document.querySelector('#move-action')!, document.querySelector('#move-toggle')!);
+    });
+    const copy = page.getByRole('button', { name: 'Copy', exact: true });
+    const pin = page.getByRole('button', { name: 'Pin', exact: true });
+    await expect(page.locator('#move-action')).not.toHaveAttribute('toggle');
+    await expect(page.locator('#move-toggle')).toHaveAttribute('toggle', '');
+    await page.getByRole('button', { name: 'First', exact: true }).focus();
+    await page.keyboard.press('Tab');
+    await expect(copy).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(copy).not.toHaveAttribute('aria-pressed');
+    await expect(page.locator('#move-action')).not.toHaveAttribute('pressed');
+    await page.keyboard.press('Tab');
+    await expect(pin).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(pin).toHaveAttribute('aria-pressed', 'true');
+
+    await page.locator('lw-button-group').evaluate(group => {
+      group.append(document.querySelector('#move-action')!);
+    });
+    await expect(page.locator('#move-action')).toHaveAttribute('toggle', '');
+    await copy.click();
+    await expect(copy).toHaveAttribute('aria-pressed', 'true');
+  });
+}
+
+test('button groups preserve consumer state across selection changes and reconnection', async ({ page }) => {
+  await mountComponent(page,
+    '<lw-button-group><lw-button>Copy</lw-button><lw-button toggle>Pin</lw-button></lw-button-group>',
+    'lw-button-group');
+  const group = await page.locator('lw-button-group').elementHandle();
+  const copy = page.getByRole('button', { name: 'Copy', exact: true });
+  const pin = page.getByRole('button', { name: 'Pin', exact: true });
+  await pin.evaluate(button => button.setAttribute('tabindex', '-1'));
+  await group!.evaluate(element => element.setAttribute('selection', 'multiple'));
+  await expect(copy).toHaveAttribute('aria-pressed', 'false');
+  await expect(pin).toHaveAttribute('tabindex', '-1');
+
+  await group!.evaluate(element => element.remove());
+  await expect.poll(() => group!.evaluate(element =>
+    Array.from(element.children).map(button => button.hasAttribute('toggle'))
+  )).toEqual([false, true]);
+  await group!.evaluate(element => document.querySelector('[data-component-fixture]')!.append(element));
+  await expect(copy).toHaveAttribute('aria-pressed', 'false');
+  await expect(pin).toHaveAttribute('tabindex', '-1');
+
+  await group!.evaluate(element => element.setAttribute('selection', 'none'));
+  await expect(copy).not.toHaveAttribute('aria-pressed');
+  await expect(pin).toHaveAttribute('aria-pressed', 'false');
+  await expect(pin).toHaveAttribute('tabindex', '-1');
 });

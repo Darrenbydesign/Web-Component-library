@@ -48,7 +48,7 @@ Composition should make the normal HTML easier to understand, not require consum
 
 ### Contextual containers
 
-`lw-button-group` owns gap and segmented edge treatment. Each `lw-button` keeps its own native button behavior and pressed state. The default group may visually connect independent buttons without imposing a selection model. When `selection="single"` or `selection="multiple"` is explicit, the group coordinates pressed states and one roving tab stop across its direct buttons; it does not replace their button or `aria-pressed` semantics.
+`lw-button-group` owns gap and segmented edge treatment. Each `lw-button` keeps its own native button behavior and pressed state. The default group may visually connect independent buttons without imposing a selection model. When `selection="single"` or `selection="multiple"` is explicit, the group coordinates pressed states across its direct buttons and leaves their native tab order unchanged; it does not replace their button or `aria-pressed` semantics. When a button leaves the group, the group restores only the toggle state it imposed.
 
 ### Form anatomy
 
@@ -66,7 +66,7 @@ Cards and lists use named family subcomponents for recurring media, header, foot
 
 Navigation containers coordinate landmarks, list relationships, current state, disclosure, and responsive presentation around consumer-owned links and labels. The same navigation content serves desktop and narrow layouts.
 
-`lw-pagination` and `lw-pagination-item` follow that rule around native links. The parent owns the labelled landmark and ordered list; items coordinate current and disabled state and may mark intermediate links as optional for narrow-container collapse. Consumers retain destinations, page labels, ellipses, and data-fetching behavior.
+`lw-pagination` and `lw-pagination-item` follow that rule around native links. The parent owns the labelled landmark and ordered list; items coordinate current and disabled state and may mark intermediate links as optional for narrow-container collapse. Consumers retain destinations, page labels, ellipses, and data-fetching behavior. Items reapply their current and disabled action state on connection so consumers can reorder or remove and reinsert them.
 
 ### Overlays and feedback
 
@@ -79,6 +79,7 @@ When native HTML already coordinates the interaction, keep it native. The groupe
 ## State and events
 
 - Put state on the element that conceptually owns it.
+- Treat consumer DOM reordering, removal, and reinsertion as normal lifecycle events. Release temporary state when a child leaves a coordinator, preserve consumer-owned values, and reapply component-managed state on reconnection.
 - A parent may synchronize recognized direct children when the group contract requires one coordinated state, as tabs do.
 - Do not make a container own child state merely because it can query the children.
 - Reflect public state that consumers or CSS need to observe.

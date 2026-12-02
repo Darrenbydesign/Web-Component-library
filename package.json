@@ -132,6 +132,16 @@
       "import": "./dist/lw-components.js",
       "require": "./dist/lw-components.umd.cjs"
     },
+    "./components/navigation/lw-pagination": {
+      "types": "./dist/components/navigation/lw-pagination/lw-pagination.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
+    "./components/navigation/lw-pagination-item": {
+      "types": "./dist/components/navigation/lw-pagination-item/lw-pagination-item.d.ts",
+      "import": "./dist/lw-components.js",
+      "require": "./dist/lw-components.umd.cjs"
+    },
     "./components/menu/lw-menu": {
       "types": "./dist/components/menu/lw-menu/lw-menu.d.ts",
       "import": "./dist/lw-components.js",
@@ -268,7 +278,12 @@
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
-    "test:all": "npm test && npm run test:e2e"
+    "test:all": "npm test && npm run test:e2e",
+    "site:api": "node scripts/generate-site-api.mjs",
+    "site:dev": "npm run site:api && vite --config vite.site.config.ts",
+    "site:build": "npm run site:api && vite build --config vite.site.config.ts",
+    "site:preview": "vite preview --config vite.site.config.ts",
+    "site:check": "node --test scripts/check-site-api.mjs scripts/check-token-browser.mjs scripts/check-documentation.mjs"
   },
   "dependencies": {
     "lit": "^3.3.0"

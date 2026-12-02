@@ -48,7 +48,7 @@ Composition should make the normal HTML easier to understand, not require consum
 
 ### Contextual containers
 
-`lw-button-group` owns gap and segmented edge treatment. Each `lw-button` keeps its own native button behavior and pressed state. The group may visually connect buttons without turning every button into a single selection model.
+`lw-button-group` owns gap and segmented edge treatment. Each `lw-button` keeps its own native button behavior and pressed state. The default group may visually connect independent buttons without imposing a selection model. When `selection="single"` or `selection="multiple"` is explicit, the group coordinates pressed states and one roving tab stop across its direct buttons; it does not replace their button or `aria-pressed` semantics.
 
 ### Form anatomy
 
@@ -65,6 +65,8 @@ Cards and lists use named family subcomponents for recurring media, header, foot
 ### Navigation families
 
 Navigation containers coordinate landmarks, list relationships, current state, disclosure, and responsive presentation around consumer-owned links and labels. The same navigation content serves desktop and narrow layouts.
+
+`lw-pagination` and `lw-pagination-item` follow that rule around native links. The parent owns the labelled landmark and ordered list; items coordinate current and disabled state and may mark intermediate links as optional for narrow-container collapse. Consumers retain destinations, page labels, ellipses, and data-fetching behavior.
 
 ### Overlays and feedback
 

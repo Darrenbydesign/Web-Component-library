@@ -6,7 +6,7 @@ import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-uti
 import cssText from './lw-button.css?raw';
 
 export type LwButtonType = 'button' | 'submit' | 'reset';
-export type LwButtonVariant = 'default' | 'primary' | 'ghost';
+export type LwButtonVariant = 'filled' | 'outline' | 'text' | 'basic';
 export type LwButtonPopoverTargetAction = 'toggle' | 'show' | 'hide';
 
 @customElement('lw-button')
@@ -20,7 +20,7 @@ export class LwButton extends LitElement {
   @property({ type: Boolean, reflect: true, attribute: 'icon-only' }) iconOnly = false;
   @property({ type: Boolean, reflect: true }) toggle = false;
   @property({ type: Boolean, reflect: true }) pressed = false;
-  @property({ reflect: true }) variant: LwButtonVariant = 'default';
+  @property({ reflect: true }) variant: LwButtonVariant = 'basic';
   @property({ reflect: true, attribute: 'popovertarget' }) popoverTarget = '';
   @property({ reflect: true, attribute: 'popovertargetaction' })
   popoverTargetAction: LwButtonPopoverTargetAction = 'toggle';

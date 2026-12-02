@@ -30,6 +30,8 @@ When a custom element is admitted, keep native HTML as its behavioral foundation
 
 The custom element should coordinate and style the native element, not recreate the platform with generic elements and hand-authored ARIA.
 
+Editable autocomplete remains a variation of `lw-form-control`, not a separate custom element. The consumer authors a native `<datalist>` as light-DOM input to the control, or elsewhere in the same tree, and supplies its ID through the control's `list` attribute. Because an internal shadow-root input cannot resolve that datalist directly, the component mirrors the referenced list internally while the consumer-authored datalist remains authoritative. Select-only choice remains `lw-select`.
+
 `lw-table` is a light-DOM native-backed exception. Consumers author one direct-child `<table>` so captions, headers, row groups, cells, links, and actions remain native. The host coordinates sorting, filtering, responsive labels, density, and presentation. Use `variant="data"` for the richer toolbar and data-table surface while keeping sort, filter, and selection behavior explicit. Its stylesheet is root-scoped to `lw-table` instead of using shadow DOM because shadow `::slotted()` selectors cannot style descendants of the slotted table. Do not use this exception for components whose meaningful anatomy can be styled through ordinary slots or family subcomponents.
 
 ## Public boundary

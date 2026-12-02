@@ -15,7 +15,7 @@ const categories = [
   {
     name: 'Navigation',
     id: 'navigation',
-    tags: ['lw-site-nav', 'lw-side-nav', 'lw-tab']
+    tags: ['lw-site-nav', 'lw-side-nav', 'lw-tab', 'lw-pagination']
   },
   { name: 'Containers', id: 'containers', tags: ['lw-button-group', 'lw-card', 'lw-list'] },
   { name: 'Data display', id: 'data-display', tags: ['lw-table'] },

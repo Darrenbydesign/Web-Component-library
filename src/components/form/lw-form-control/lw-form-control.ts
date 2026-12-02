@@ -1,4 +1,4 @@
-import { LitElement, html } from "lit";
+import { LitElement, html, type PropertyValues } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 
@@ -37,6 +37,9 @@ export class LwFormControl extends LitElement {
   private formController: FormAssociatedController;
   private initialValue = "";
   private readonly controlId = `lw-form-control-${++LwFormControl.nextId}`;
+  private readonly internalListId = `${this.controlId}-list`;
+  private sourceDataList: HTMLDataListElement | null = null;
+  private readonly dataListObserver = new MutationObserver(() => this.requestUpdate());
   @state() private fieldLabel = "";
   @state() private fieldMessage = "";
 
@@ -48,6 +51,7 @@ export class LwFormControl extends LitElement {
   @property({ reflect: true }) max = "";
   @property({ reflect: true }) step = "";
   @property({ reflect: true }) autocomplete = "";
+  @property({ reflect: true }) list = "";
   @property({ reflect: true }) accept = "";
   @property({ reflect: true }) capture = "";
   @property({ type: Boolean, reflect: true }) multiple = false;
@@ -65,12 +69,19 @@ export class LwFormControl extends LitElement {
 
   firstUpdated() {
     this.initialValue = this.value;
+    this.syncDataList();
     this.syncFormValue();
   }
 
-  updated() {
+  updated(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has("list")) this.syncDataList();
     this.syncValidity();
     this.syncFormValue();
+  }
+
+  disconnectedCallback() {
+    this.dataListObserver.disconnect();
+    super.disconnectedCallback();
   }
 
   formResetCallback() {
@@ -124,6 +135,27 @@ export class LwFormControl extends LitElement {
     redispatchNativeEvent(this, "change");
   };
 
+  private syncDataList() {
+    this.dataListObserver.disconnect();
+    this.sourceDataList = null;
+    if (!this.list) return;
+
+    const root = this.getRootNode();
+    if (!(root instanceof Document || root instanceof ShadowRoot)) return;
+    const candidate = root.getElementById(this.list);
+    if (!(candidate instanceof HTMLDataListElement)) return;
+
+    this.sourceDataList = candidate;
+    this.dataListObserver.observe(candidate, {
+      attributes: true,
+      attributeFilter: ["disabled", "label", "value"],
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    this.requestUpdate();
+  }
+
   private syncFormValue() {
     if (this.type === "file") {
       const files = this.inputElement?.files;
@@ -172,6 +204,7 @@ export class LwFormControl extends LitElement {
         max=${ifDefined(this.max || undefined)}
         step=${ifDefined(this.step || undefined)}
         autocomplete=${ifDefined(this.autocomplete || undefined)}
+        list=${ifDefined(this.sourceDataList ? this.internalListId : undefined)}
         accept=${ifDefined(this.accept || undefined)}
         capture=${ifDefined(this.capture || undefined)}
         ?disabled=${this.disabled}
@@ -181,6 +214,19 @@ export class LwFormControl extends LitElement {
         @input=${this.handleInput}
         @change=${this.handleChange}
       />
+      ${this.sourceDataList
+        ? html`
+            <datalist id=${this.internalListId}>
+              ${Array.from(this.sourceDataList.options).map((option) => html`
+                <option
+                  value=${option.value}
+                  label=${ifDefined(option.hasAttribute("label") ? option.label : undefined)}
+                  ?disabled=${option.disabled}
+                >${option.textContent ?? ""}</option>
+              `)}
+            </datalist>
+          `
+        : null}
     `;
   }
 }

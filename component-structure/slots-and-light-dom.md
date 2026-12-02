@@ -83,7 +83,7 @@ Track component-managed attributes so removing or moving content does not erase 
 
 ## Native-control exceptions
 
-Sometimes native content models prevent direct slotting into the internal native control. `lw-select` is the important exception: consumer-authored `<option>` and `<optgroup>` elements remain the light-DOM source, while the component mirrors them into its internal native `<select>` so focus, validation, form state, and customizable-select behavior remain native-backed.
+Sometimes native content models prevent direct slotting into the internal native control. `lw-select` is one important exception: consumer-authored `<option>` and `<optgroup>` elements remain the light-DOM source, while the component mirrors them into its internal native `<select>` so focus, validation, form state, and customizable-select behavior remain native-backed. Editable autocomplete keeps a consumer-authored `<datalist>`—nested as light-DOM input or located elsewhere in the same tree—as its source; `lw-form-control` mirrors the referenced list internally because the shadow-root text input cannot resolve the consumer ID directly.
 
 Treat mirroring or cloning as an exception that requires a native-content-model reason, synchronization tests, and clear source-of-truth behavior. Do not clone ordinary slotted content just to simplify styling.
 

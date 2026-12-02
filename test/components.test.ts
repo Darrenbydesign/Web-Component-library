@@ -31,6 +31,8 @@ import type { LwSiteNavMenu } from '../src/components/navigation/lw-site-nav-men
 import type { LwSiteNavColumn } from '../src/components/navigation/lw-site-nav-column/lw-site-nav-column';
 import type { LwBreadcrumbItem } from '../src/components/navigation/lw-breadcrumb-item/lw-breadcrumb-item';
 import type { LwBreadcrumbs } from '../src/components/navigation/lw-breadcrumbs/lw-breadcrumbs';
+import type { LwPagination } from '../src/components/navigation/lw-pagination/lw-pagination';
+import type { LwPaginationItem } from '../src/components/navigation/lw-pagination-item/lw-pagination-item';
 import type { LwDialog } from '../src/components/dialog/lw-dialog/lw-dialog';
 import type { LwTable } from '../src/components/data/lw-table/lw-table';
 import type { LwTag } from '../src/components/tag/lw-tag/lw-tag';
@@ -84,6 +86,8 @@ describe('core components', () => {
       'lw-site-nav-column',
       'lw-breadcrumbs',
       'lw-breadcrumb-item',
+      'lw-pagination',
+      'lw-pagination-item',
       'lw-menu',
       'lw-menu-item',
       'lw-tab',
@@ -266,6 +270,40 @@ describe('core components', () => {
     await group.updateComplete;
 
     expect(group.getAttribute('gap')).toBe('large');
+  });
+
+  it('coordinates single and multiple button-group selection', async () => {
+    const group = await fixture<LwButtonGroup>(`
+      <lw-button-group selection="single" aria-label="View">
+        <lw-button value="grid" pressed>Grid</lw-button>
+        <lw-button value="list">List</lw-button>
+        <lw-button value="table">Table</lw-button>
+      </lw-button-group>
+    `);
+    const buttons = Array.from(group.querySelectorAll<LwButton>('lw-button'));
+    await Promise.all([group.updateComplete, ...buttons.map((button) => button.updateComplete)]);
+    await nextFrame();
+
+    expect(buttons.every((button) => button.toggle)).toBe(true);
+    expect(group.values).toEqual(['grid']);
+    expect(buttons.map((button) => button.controlElement?.tabIndex)).toEqual([0, -1, -1]);
+
+    const changes = vi.fn();
+    group.addEventListener('lw-button-group-change', changes);
+    buttons[1].controlElement?.click();
+    await Promise.all(buttons.map((button) => button.updateComplete));
+
+    expect(buttons.map((button) => button.pressed)).toEqual([false, true, false]);
+    expect(group.values).toEqual(['list']);
+    expect(changes).toHaveBeenCalledTimes(1);
+    expect((changes.mock.calls[0][0] as CustomEvent).detail.values).toEqual(['list']);
+
+    group.selection = 'multiple';
+    await group.updateComplete;
+    buttons[2].controlElement?.click();
+    await buttons[2].updateComplete;
+
+    expect(group.values).toEqual(['list', 'table']);
   });
 
   it('renders icon symbols by style and supports accessible labels', async () => {
@@ -1515,6 +1553,31 @@ describe('form controls', () => {
     expect(items[1].querySelector('span')?.getAttribute('aria-current')).toBe('page');
   });
 
+  it('composes pagination from native actions and manages current and disabled state', async () => {
+    const pagination = await fixture<LwPagination>(`
+      <lw-pagination label="Search results">
+        <lw-pagination-item disabled><a href="?page=1">Previous</a></lw-pagination-item>
+        <lw-pagination-item current><a href="?page=1">1</a></lw-pagination-item>
+        <lw-pagination-item optional><a href="?page=2">2</a></lw-pagination-item>
+      </lw-pagination>
+    `);
+    const items = Array.from(pagination.querySelectorAll<LwPaginationItem>('lw-pagination-item'));
+    await Promise.all([pagination.updateComplete, ...items.map((item) => item.updateComplete)]);
+
+    expect(pagination.shadowRoot?.querySelector('nav')?.getAttribute('aria-label')).toBe('Search results');
+    expect(pagination.shadowRoot?.querySelector('ol')).toBeTruthy();
+    expect(items.every((item) => item.getAttribute('role') === 'listitem')).toBe(true);
+    expect(items[0].querySelector('a')?.getAttribute('aria-disabled')).toBe('true');
+    expect(items[0].querySelector('a')?.getAttribute('tabindex')).toBe('-1');
+    expect(items[1].querySelector('a')?.getAttribute('aria-current')).toBe('page');
+
+    const disabledAction = vi.fn();
+    const previousLink = items[0].querySelector('a')!;
+    previousLink.addEventListener('click', disabledAction);
+    expect(previousLink.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))).toBe(false);
+    expect(disabledAction).not.toHaveBeenCalled();
+  });
+
   it('derives the dialog name from consumer-owned heading content', async () => {
     const dialog = await fixture<LwDialog>(`
       <lw-dialog>
@@ -1555,5 +1618,39 @@ describe('form controls', () => {
     control.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     await textarea.updateComplete;
     expect(textarea.value).toBe('Ready for review');
+  });
+
+  it('mirrors a consumer-owned datalist into a text input shadow boundary', async () => {
+    const container = await fixture<HTMLDivElement>(`
+      <div>
+        <lw-form-group for="framework">
+          <lw-label>Framework</lw-label>
+          <lw-form-control id="framework" name="framework" type="text" list="framework-options">
+            <datalist id="framework-options">
+              <option value="Lit">Lit</option>
+              <option value="FAST">FAST</option>
+              <option value="Stencil">Stencil</option>
+            </datalist>
+          </lw-form-control>
+          <lw-message>Choose a suggestion or enter another framework.</lw-message>
+        </lw-form-group>
+      </div>
+    `);
+    const controlHost = container.querySelector<LwFormControl>('lw-form-control')!;
+    await controlHost.updateComplete;
+    await nextFrame();
+
+    const control = controlHost.shadowRoot?.querySelector('input') as HTMLInputElement;
+    const mirroredList = controlHost.shadowRoot?.querySelector('datalist');
+    expect(control.getAttribute('list')).toBe(mirroredList?.id);
+    expect(control.getAttribute('aria-label')).toBe('Framework');
+    expect(control.getAttribute('aria-description')).toBe('Choose a suggestion or enter another framework.');
+    expect(mirroredList?.querySelectorAll('option')).toHaveLength(3);
+
+    controlHost.querySelector<HTMLDataListElement>('#framework-options')!
+      .append(new Option('Vanilla Web Components', 'Vanilla Web Components'));
+    await nextFrame();
+    await controlHost.updateComplete;
+    expect(controlHost.shadowRoot?.querySelectorAll('datalist option')).toHaveLength(4);
   });
 });

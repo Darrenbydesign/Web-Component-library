@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" style="color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b13" />
+    <meta name="description" content="Lightwave: a native-first web component library. Explore live components, composition patterns, design tokens, and source-derived API documentation." />
+    <title>Lightwave — Web components, on your wavelength</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#/" aria-label="Lightwave home"><img src="./assets/lightwave-mark.png" width="48" height="48" alt="" /><span>Lightwave<span class="brand-number">627</span></span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#/start">Get started</a><a href="#/foundations">Foundations</a><a href="#/components">Components</a>
+      </nav>
+      <div class="header-actions"><button class="icon-button" id="search-open" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><kbd>/</kbd></button><button class="icon-button" id="theme-toggle" aria-label="Use light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button><a class="github-link" href="https://github.com/Darrenbydesign/Web-Component-library">GitHub</a></div>
+    </header>
+    <main id="main-content" tabindex="-1"></main>
+    <footer class="site-footer"><a class="brand" href="#/">Lightwave<span class="brand-number">627</span></a><p>Built on the web. Made to be yours.</p><span>Lit + TypeScript · <span id="version"></span></span></footer>
+    <dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Find a component</h2><button class="icon-button" id="search-close" aria-label="Close search">×</button></div><label class="sr-only" for="global-search">Search components and APIs</label><input id="global-search" type="search" placeholder="Search components, properties, slots…" autocomplete="off" /><div id="search-results" class="search-results"></div><p class="search-hint">Search names and API properties. Press Escape to close.</p></dialog>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    <noscript><p class="noscript">This interactive component showcase needs JavaScript. Read the source and documentation in the <a href="https://github.com/Darrenbydesign/Web-Component-library">GitHub repository</a>.</p></noscript>
+  </body>
+</html>

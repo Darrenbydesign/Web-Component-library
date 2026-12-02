@@ -287,7 +287,7 @@ test.describe('lw-side-nav', () => {
       `
         <lw-side-nav label="Composed control example">
           <lw-side-nav-item collapsible expanded>
-            <lw-button variant="ghost">Components</lw-button>
+            <lw-button variant="text">Components</lw-button>
             <lw-side-nav-list>
               <lw-side-nav-item><a href="#cards">Cards</a></lw-side-nav-item>
             </lw-side-nav-list>

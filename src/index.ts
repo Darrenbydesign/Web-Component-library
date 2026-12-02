@@ -34,6 +34,8 @@ export * from "./components/navigation/lw-site-nav-menu/lw-site-nav-menu";
 export * from "./components/navigation/lw-site-nav/lw-site-nav";
 export * from "./components/navigation/lw-breadcrumb-item/lw-breadcrumb-item";
 export * from "./components/navigation/lw-breadcrumbs/lw-breadcrumbs";
+export * from "./components/navigation/lw-pagination-item/lw-pagination-item";
+export * from "./components/navigation/lw-pagination/lw-pagination";
 export * from "./components/progress/lw-progress/lw-progress";
 export * from "./components/side navigation/lw-side-nav-category/lw-side-nav-category";
 export * from "./components/side navigation/lw-side-nav-item/lw-side-nav-item";

@@ -37,7 +37,7 @@ test.describe('pagination', () => {
             - link "Next"
     `);
 
-    await expect(page.getByRole('link', { name: '1' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: '1', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 
   test('collapses optional page links in a narrow container without hiding the current page', async ({ page }) => {

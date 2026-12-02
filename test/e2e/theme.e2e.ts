@@ -44,7 +44,7 @@ test.describe('page color scheme', () => {
     });
 
     const demoShell = page.locator('.demo-shell');
-    const defaultButton = page.locator('lw-button').filter({ hasText: 'Default button' });
+    const defaultButton = page.locator('lw-button').filter({ hasText: 'Basic button' });
     const getComponentThemeState = () => demoShell.evaluate((shell) => {
       const components = [...shell.querySelectorAll<HTMLElement>('*')]
         .filter((element) => element.localName.startsWith('lw-'));

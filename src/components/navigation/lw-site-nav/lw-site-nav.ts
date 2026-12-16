@@ -41,20 +41,28 @@ export class LwSiteNav extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated) this.observeSize();
     this.addEventListener('lw-site-nav-request-close', this.handleCloseRequest as EventListener);
     this.addEventListener('click', this.handleComposedClick);
   }
 
   disconnectedCallback() {
     this.resizeObserver?.disconnect();
+    this.restoreFocusOnClose = false;
+    this.panelOpen = false;
+    this.open = false;
     this.removeEventListener('lw-site-nav-request-close', this.handleCloseRequest as EventListener);
     this.removeEventListener('click', this.handleComposedClick);
     super.disconnectedCallback();
   }
 
   firstUpdated() {
+    this.observeSize();
+  }
+
+  private observeSize() {
     if ('ResizeObserver' in globalThis) {
-      this.resizeObserver = new ResizeObserver((entries) => {
+      this.resizeObserver ??= new ResizeObserver((entries) => {
         const width = entries.at(-1)?.contentRect.width ?? 0;
         if (width > 0) {
           queueMicrotask(() => this.applyCompactMode(width <= this.compactThreshold));
@@ -106,7 +114,7 @@ export class LwSiteNav extends LitElement {
   }
 
   private applyCompactMode(nextCompact: boolean) {
-    if (nextCompact === this.compact) return;
+    if (!this.isConnected || nextCompact === this.compact) return;
 
     if (this.compact && !nextCompact) {
       this.closeDrawer(false);

@@ -247,6 +247,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.0",
+    "@types/node": "^24.19.5",
     "jsdom": "^26.1.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",

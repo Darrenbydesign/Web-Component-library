@@ -35,6 +35,10 @@ export class LwDialog extends LitElement {
   disconnectedCallback() {
     this.removeEventListener('click', this.handleHostClick);
     this.contentObserver.disconnect();
+    if (this.open) {
+      this.dialogElement?.close();
+      this.removeAttribute('open');
+    }
     super.disconnectedCallback();
   }
 
@@ -51,6 +55,7 @@ export class LwDialog extends LitElement {
     this.toggleAttribute('open', true);
 
     requestAnimationFrame(() => {
+      if (!this.isConnected || !dialog.open) return;
       const initialFocus = this.querySelector<HTMLElement>('[autofocus], [data-dialog-initial-focus]');
       if (initialFocus) initialFocus.focus();
       else dialog.focus();
@@ -81,6 +86,7 @@ export class LwDialog extends LitElement {
   };
 
   private handleClose = () => {
+    if (this.open) return;
     this.toggleAttribute('open', false);
     const returnValue = this.returnValue;
     this.dispatchEvent(new CustomEvent<LwDialogCloseDetail>('lw-dialog-close', {
@@ -91,7 +97,9 @@ export class LwDialog extends LitElement {
 
     const invoker = this.invoker;
     this.invoker = null;
-    if (invoker?.isConnected) requestAnimationFrame(() => invoker.focus());
+    if (invoker?.isConnected) requestAnimationFrame(() => {
+      if (!this.open && document.activeElement === document.body) invoker.focus();
+    });
   };
 
   private handleSlotChange = () => this.syncLabel();

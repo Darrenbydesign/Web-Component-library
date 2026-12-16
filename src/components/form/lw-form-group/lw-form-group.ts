@@ -21,10 +21,12 @@ interface LwFormFieldControl extends HTMLElement {
 export class LwFormGroup extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
   private static nextId = 0;
-  private readonly labelId = `lw-form-group-${++LwFormGroup.nextId}-label`;
-  private readonly descriptionId = `lw-form-group-${LwFormGroup.nextId}-description`;
-  private connectedLabelId = '';
-  private connectedDescriptionId = '';
+  private readonly descriptionId = `lw-form-group-${++LwFormGroup.nextId}-description`;
+  private static readonly owners = new WeakMap<Element, LwFormGroup>();
+  private control: LwFormFieldControl | null = null;
+  private managedLabel: (HTMLElement & { htmlFor: string }) | null = null;
+  private managedFor = '';
+  private readonly references = new Map<string, string>();
   private readonly fieldObserver = new MutationObserver(() => this.syncFieldContext());
 
   @property({ reflect: true }) label = '';
@@ -62,6 +64,7 @@ export class LwFormGroup extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated) this.syncFieldContext();
     this.fieldObserver.observe(this, {
       attributes: true,
       attributeFilter: ['id', 'slot'],
@@ -73,23 +76,48 @@ export class LwFormGroup extends LitElement {
 
   disconnectedCallback() {
     this.fieldObserver.disconnect();
+    this.releaseField();
     super.disconnectedCallback();
-  }
-
-  firstUpdated() {
-    this.syncFieldContext();
   }
 
   updated() {
     this.syncFieldContext();
   }
 
-  private syncFieldContext = () => {
-    if (!this.htmlFor) return;
+  private releaseField() {
+    if (this.managedLabel) {
+      if (this.managedLabel.htmlFor === this.managedFor) this.managedLabel.htmlFor = '';
+      LwFormGroup.owners.delete(this.managedLabel);
+      this.managedLabel = null;
+    }
+    if (!this.control) return;
+    for (const [attribute, id] of this.references) {
+      const ids = (this.control.getAttribute(attribute) ?? '').split(/\s+/).filter(token => token && token !== id);
+      if (ids.length) this.control.setAttribute(attribute, ids.join(' '));
+      else this.control.removeAttribute(attribute);
+    }
+    this.references.clear();
+    this.control.setFormFieldContext?.({ label: null, message: null });
+    LwFormGroup.owners.delete(this.control);
+    this.control = null;
+  }
 
+  private addReference(control: HTMLElement, attribute: string, id: string) {
+    const ids = new Set((control.getAttribute(attribute) ?? '').split(/\s+/).filter(Boolean));
+    if (ids.has(id)) return;
+    ids.add(id);
+    this.references.set(attribute, id);
+    control.setAttribute(attribute, [...ids].join(' '));
+  }
+
+  private syncFieldContext = () => {
+    this.releaseField();
+    if (!this.isConnected || !this.htmlFor) return;
     const control = this.getFieldControl();
     if (!control) return;
-
+    LwFormGroup.owners.get(control)?.releaseField();
+    LwFormGroup.owners.set(control, this);
+    this.control = control;
     const label = Array.from(this.children).find(
       (element): element is HTMLElement =>
         element instanceof HTMLElement && element.slot === 'label'
@@ -99,41 +127,22 @@ export class LwFormGroup extends LitElement {
         element instanceof HTMLElement && element.slot === 'message'
     ) ?? null;
 
-    const labelledBy = new Set(
-      (control.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)
-    );
-    if (this.connectedLabelId) labelledBy.delete(this.connectedLabelId);
-
     if (label) {
-      if (!label.id) label.id = this.labelId;
-      if ('htmlFor' in label && !(label as HTMLLabelElement).htmlFor) {
-        (label as HTMLLabelElement).htmlFor = this.htmlFor;
+      LwFormGroup.owners.get(label)?.releaseField();
+      if (!label.id) label.id = 'lw-field-label-' + ++LwFormGroup.nextId;
+      const target = label as HTMLElement & { htmlFor: string };
+      if ('htmlFor' in target && !target.htmlFor) {
+        this.managedLabel = target;
+        this.managedFor = this.htmlFor;
+        target.htmlFor = this.htmlFor;
+        LwFormGroup.owners.set(label, this);
       }
-      if (!control.setFormFieldContext) labelledBy.add(label.id);
-      this.connectedLabelId = label.id;
-    } else {
-      this.connectedLabelId = '';
+      if (!control.setFormFieldContext) this.addReference(control, 'aria-labelledby', label.id);
     }
-
-    if (labelledBy.size) control.setAttribute('aria-labelledby', [...labelledBy].join(' '));
-    else control.removeAttribute('aria-labelledby');
-
-    const describedBy = new Set(
-      (control.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean)
-    );
-    if (this.connectedDescriptionId) describedBy.delete(this.connectedDescriptionId);
-
     if (message) {
-      if (!message.id) message.id = this.descriptionId;
-      describedBy.add(message.id);
-      this.connectedDescriptionId = message.id;
-    } else {
-      this.connectedDescriptionId = '';
+      if (!message.id) message.id = 'lw-field-message-' + ++LwFormGroup.nextId;
+      this.addReference(control, 'aria-describedby', message.id);
     }
-
-    if (describedBy.size) control.setAttribute('aria-describedby', [...describedBy].join(' '));
-    else control.removeAttribute('aria-describedby');
-
     control.setFormFieldContext?.({ label, message });
   };
 

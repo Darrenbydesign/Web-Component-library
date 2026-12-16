@@ -93,6 +93,7 @@ export class LwSelect extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.initialized) this.optionsRevision++;
     this.addEventListener('invalid', this.handleInvalid);
     this.optionObserver.observe(this, {
       attributes: true,
@@ -141,7 +142,6 @@ export class LwSelect extends LitElement {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
     this.formController.setDisabled(disabled);
   }
 
@@ -245,7 +245,7 @@ export class LwSelect extends LitElement {
 
   private syncFormValue() {
     const control = this.selectElement;
-    if (!control || this.disabled || !this.name) {
+    if (!control || (this.disabled || this.formController.disabled) || !this.name) {
       this.formController.setValue(null);
       return;
     }
@@ -333,7 +333,7 @@ export class LwSelect extends LitElement {
         autocomplete=${ifDefined(this.autocomplete || undefined)}
         aria-label=${ifDefined(this.fieldLabel || this.accessibleLabel || undefined)}
         aria-description=${ifDefined(this.fieldMessage || this.accessibleDescription || undefined)}
-        ?disabled=${this.disabled}
+        ?disabled=${this.disabled || this.formController.disabled}
         ?required=${this.required}
         ?multiple=${this.multiple}
         size=${ifDefined(this.size > 0 ? this.size : undefined)}

@@ -27,7 +27,7 @@ The recorded Button Group distinction also places actions and choices in Button 
 
 ## API
 
-The parent has no declared configurable properties. Public methods: `selectTab(tab: LwTabItem)` selects a tab and its corresponding panel; `syncSelection()` synchronizes relationships and selects the first marked tab, falling back to the first tab. Both return `void`.
+The parent has no declared configurable properties. Public methods: `selectTab(tab: LwTabItem)` selects a tab and its corresponding panel; `syncSelection()` synchronizes relationships and selects the first selected enabled tab, falling back to the first enabled tab. Both return `void`.
 
 The bubbling, composed `lw-tab-change` event has detail `{ panel: string }`. Selection synchronization also emits this event; it is not limited to user interaction.
 
@@ -64,11 +64,11 @@ No variant or orientation property is currently implemented. Selection and disab
 
 ## Accessibility
 
-The parent renders `role="tablist"`. Child hosts receive `role="tab"`, `aria-selected`, `aria-disabled`, and a selected enabled tab stop. Panels receive `role="tabpanel"`, `tabindex="0"`, and `hidden` when inactive. The parent assigns IDs and connects tabs and panels using `aria-controls` and `aria-labelledby`.
+The parent renders `role="tablist"`. Child hosts receive `role="tab"`, `aria-selected`, `aria-disabled`, and a selected enabled tab stop. Panels default to `role="tabpanel"` and `tabindex="0"` and become hidden when inactive. An explicit panel tab index takes precedence. The parent assigns IDs and connects tabs and panels using `aria-controls` and `aria-labelledby`.
 
 Arrow keys wrap among enabled tabs and select immediately; Home/End select the first/last enabled tab. Enter/Space select the focused tab. Provide meaningful tab labels and unique matching panel names.
 
-Source-review limitations: initial selection does not skip a disabled first tab; public `selectTab()` does not validate membership or disabled state. The child's update can overwrite `aria-controls` with `panel`, so custom panel IDs that differ from `name` need verification. No parent labeling option forwards a name to the internal tablist. These findings await focused browser verification.
+Adding, moving or removing tabs updates their relationships. If no enabled tab remains, all panels are hidden. The parent ignores attempts to select disabled tabs or tabs from a different group. The internal tablist still has no forwarded label.
 
 Lighthouse evidence: the shared catalog scored **100/100** on 2026-10-07, mobile emulation, Lighthouse 13.5.0 / Chrome 154. This is not an isolated Tabs audit or a check of all interaction states. [Saved report](../../output/lighthouse/component-catalog-fixed.report.html).
 

@@ -7,6 +7,8 @@ import cssText from './lw-alert.css?raw';
 
 export type LwAlertPlacement = 'block-start' | 'block-end' | 'inline-start' | 'inline-end';
 let nextId = 0;
+type Trigger = HTMLButtonElement | HTMLInputElement;
+const triggerOwners = new WeakMap<Trigger, LwAlert>();
 
 @customElement('lw-alert')
 export class LwAlert extends LitElement {
@@ -30,23 +32,78 @@ export class LwAlert extends LitElement {
   private hasContent(nodes: Node[]) { return nodes.some((node) => node.nodeType !== Node.TEXT_NODE || Boolean(node.textContent?.trim())); }
   private syncSlots = () => { this.hasHeader = this.hasContent(this.headerNodes); this.hasActions = this.hasContent(this.actionNodes); };
 
-  private syncTrigger = () => {
-    if (!this.popoverElement) return;
-    for (const trigger of this.triggerElements) {
-      if (trigger instanceof HTMLButtonElement || (trigger instanceof HTMLInputElement && ['button', 'submit', 'reset'].includes(trigger.type))) {
-        trigger.popoverTargetElement = this.popoverElement;
-        trigger.popoverTargetAction = 'toggle';
+  private readonly bindings = new Map<Trigger, {
+    target: Element | null;
+    targetId: string | null;
+    action: string | null;
+  }>();
+
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.hasUpdated) {
+      this.syncTrigger();
+      this.syncPopover();
+    }
+  }
+
+  disconnectedCallback() {
+    for (const trigger of this.bindings.keys()) this.releaseTrigger(trigger);
+    this.open = false;
+    super.disconnectedCallback();
+  }
+
+  private releaseTrigger(trigger: Trigger) {
+    const binding = this.bindings.get(trigger);
+    if (!binding) return;
+    this.bindings.delete(trigger);
+    triggerOwners.delete(trigger);
+
+    // Browsers can expose a null target when the popover is in a descendant root.
+    const current = trigger.popoverTargetElement;
+    if (current === this.popoverElement || (!current && trigger.getAttribute('popovertarget') === '')) {
+      if (!binding.targetId && binding.target) trigger.popoverTargetElement = binding.target;
+      else {
+        trigger.popoverTargetElement = null;
+        if (binding.targetId === null) trigger.removeAttribute('popovertarget');
+        else trigger.setAttribute('popovertarget', binding.targetId);
       }
+    }
+    if (trigger.popoverTargetAction === 'toggle') {
+      if (binding.action === null) trigger.removeAttribute('popovertargetaction');
+      else trigger.setAttribute('popovertargetaction', binding.action);
+    }
+  }
+
+  private syncTrigger = () => {
+    if (!this.isConnected || !this.popoverElement) return;
+    const triggers = new Set(this.triggerElements);
+    for (const trigger of this.bindings.keys()) {
+      if (!triggers.has(trigger)) this.releaseTrigger(trigger);
+    }
+    for (const trigger of triggers) {
+      if (!(trigger instanceof HTMLButtonElement ||
+        (trigger instanceof HTMLInputElement && ['button', 'submit', 'reset'].includes(trigger.type)))) continue;
+      if (this.bindings.has(trigger)) continue;
+      triggerOwners.get(trigger)?.releaseTrigger(trigger);
+      this.bindings.set(trigger, {
+        target: trigger.popoverTargetElement,
+        targetId: trigger.getAttribute('popovertarget'),
+        action: trigger.getAttribute('popovertargetaction')
+      });
+      triggerOwners.set(trigger, this);
+      trigger.popoverTargetElement = this.popoverElement;
+      trigger.popoverTargetAction = 'toggle';
     }
   };
 
   private syncPopover() {
-    if (!this.popoverElement || typeof this.popoverElement.showPopover !== 'function') return;
+    if (!this.isConnected || !this.popoverElement || typeof this.popoverElement.showPopover !== 'function') return;
     if (this.open && !this.dismissed && !this.popoverElement.matches(':popover-open')) this.popoverElement.showPopover();
     if ((!this.open || this.dismissed) && this.popoverElement.matches(':popover-open')) this.popoverElement.hidePopover();
   }
 
   private handleToggle = (event: ToggleEvent) => {
+    if (!this.isConnected) return;
     this.open = event.newState === 'open';
     if (this.open) this.dismissed = false;
   };
@@ -54,6 +111,7 @@ export class LwAlert extends LitElement {
     this.dismissed = false;
     const wasOpen = this.popoverElement?.matches(':popover-open') ?? false;
     queueMicrotask(() => {
+      if (!this.isConnected) return;
       const isOpen = this.popoverElement?.matches(':popover-open') ?? false;
       if (isOpen === wasOpen) this.open = !wasOpen;
     });

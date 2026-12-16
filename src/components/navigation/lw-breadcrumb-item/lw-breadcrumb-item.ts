@@ -1,6 +1,7 @@
 import { LitElement, html, type PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
+import { ManagedAttributes } from '../../../managed-attributes';
 import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-breadcrumb-item.css?raw';
 
@@ -8,17 +9,18 @@ import cssText from './lw-breadcrumb-item.css?raw';
 export class LwBreadcrumbItem extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
-  private managedCurrentElement: Element | null = null;
+  private readonly managed = new ManagedAttributes();
 
   @property({ type: Boolean, reflect: true }) current = false;
 
   connectedCallback() {
     super.connectedCallback();
+    this.syncCurrent();
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
   }
 
   disconnectedCallback() {
-    this.clearManagedCurrent();
+    this.managed.clear();
     super.disconnectedCallback();
   }
 
@@ -26,23 +28,15 @@ export class LwBreadcrumbItem extends LitElement {
     if (changedProperties.has('current')) this.syncCurrent();
   }
 
-  private clearManagedCurrent() {
-    this.managedCurrentElement?.removeAttribute('aria-current');
-    this.managedCurrentElement = null;
-  }
-
   private syncCurrent() {
-    this.clearManagedCurrent();
-    if (!this.current) return;
+    this.managed.clear();
+    if (!this.isConnected || !this.current) return;
 
     const target = Array.from(this.children).find(
       (child): child is HTMLElement => child instanceof HTMLElement && !child.hasAttribute('slot')
     );
 
-    if (target && !target.hasAttribute('aria-current')) {
-      target.setAttribute('aria-current', 'page');
-      this.managedCurrentElement = target;
-    }
+    if (target) this.managed.setDefault(target, 'aria-current', 'page');
   }
 
   private handleSlotChange = () => this.syncCurrent();

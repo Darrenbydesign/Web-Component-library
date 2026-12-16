@@ -34,6 +34,11 @@ export class LwButton extends LitElement {
     return this.buttonElement ?? null;
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.hasUpdated) this.syncPopoverTarget();
+  }
+
   disconnectedCallback() {
     this.unwirePopoverTarget();
     super.disconnectedCallback();
@@ -81,7 +86,9 @@ export class LwButton extends LitElement {
 
     this.buttonElement.setAttribute('aria-controls', this.popoverTarget);
     this.buttonElement.setAttribute('aria-haspopup', 'menu');
-    this.buttonElement.setAttribute('aria-expanded', 'false');
+    const expanded = nextTarget && typeof nextTarget.showPopover === 'function'
+      && nextTarget.matches(':popover-open');
+    this.buttonElement.setAttribute('aria-expanded', String(Boolean(expanded)));
   };
 
   private handlePopoverToggle = (event: ToggleEvent) => {

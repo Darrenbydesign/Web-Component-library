@@ -1,3 +1,4 @@
+import { ManagedAttributes } from "../../../managed-attributes";
 import { LitElement, html, type PropertyValues } from "lit";
 import { customElement, property } from "lit/decorators.js";
 
@@ -20,6 +21,9 @@ export class LwSideNavItem extends LitElement {
   @property({ type: Boolean, reflect: true }) collapsible = false;
   @property({ type: Boolean, reflect: true }) expanded = false;
 
+  private readonly primaryAttributes = new ManagedAttributes();
+  private readonly listAttributes = new ManagedAttributes();
+  private nestedLists = new Set<HTMLElement>();
   private primaryElement: ComposedControl | null = null;
   private readonly pendingControlUpdates = new WeakSet<ComposedControl>();
   private readonly compositionObserver = new MutationObserver(() =>
@@ -39,10 +43,15 @@ export class LwSideNavItem extends LitElement {
 
   disconnectedCallback() {
     this.compositionObserver.disconnect();
+    this.primaryAttributes.clear();
+    this.primaryElement = null;
+    this.listAttributes.clear();
+    this.nestedLists.clear();
     super.disconnectedCallback();
   }
 
   protected updated(changedProperties: PropertyValues<this>) {
+    if (!this.isConnected) return;
     if (changedProperties.has("collapsible")) {
       this.syncComposition();
       return;
@@ -80,21 +89,18 @@ export class LwSideNavItem extends LitElement {
     const element = this.primaryElement;
     const control = this.getControlElement(element);
 
-    if (!control) return;
+    if (!control || !element || element.parentElement !== this) return;
 
-    if (control instanceof HTMLButtonElement && !control.hasAttribute("type")) {
-      control.type = "button";
+    if (!this.collapsible) {
+      this.primaryAttributes.clear();
+      return;
+    }
+    if (control instanceof HTMLButtonElement && (!control.hasAttribute("type") || control.type === "button")) {
+      this.primaryAttributes.set(control, "type", "button");
     }
 
-    if (control !== element) {
-      element?.removeAttribute("aria-expanded");
-    }
-
-    if (this.collapsible) {
-      control.setAttribute("aria-expanded", String(this.expanded));
-    } else {
-      control.removeAttribute("aria-expanded");
-    }
+    if (control !== element) this.primaryAttributes.release(element);
+    this.primaryAttributes.set(control, "aria-expanded", String(this.expanded));
 
     if (
       control === element &&
@@ -115,29 +121,32 @@ export class LwSideNavItem extends LitElement {
   }
 
   private syncListVisibility() {
-    for (const list of this.getNestedLists()) {
-      list.toggleAttribute(
+    for (const list of this.nestedLists) {
+      if (list.parentElement !== this) continue;
+      this.listAttributes.set(
+        list,
         "data-lw-side-nav-collapsed",
-        this.collapsible && !this.expanded,
+        this.collapsible && !this.expanded ? "" : null,
       );
     }
   }
 
   private syncComposition() {
+    if (!this.isConnected) return;
     const nestedLists = this.getNestedLists();
-
+    for (const list of this.nestedLists) {
+      if (!nestedLists.includes(list)) this.listAttributes.release(list);
+    }
+    this.nestedLists = new Set(nestedLists);
     for (const list of nestedLists) {
-      if (list.slot !== "list") {
-        list.slot = "list";
+      if (!list.hasAttribute("slot") || list.slot === "list") {
+        this.listAttributes.set(list, "slot", "list");
       }
     }
 
     const nextPrimaryElement = this.getPrimaryElement();
     if (this.primaryElement !== nextPrimaryElement) {
-      this.getControlElement(this.primaryElement)?.removeAttribute(
-        "aria-expanded",
-      );
-      this.primaryElement?.removeAttribute("aria-expanded");
+      this.primaryAttributes.clear();
       this.primaryElement = nextPrimaryElement;
     }
     this.syncPrimaryControl();
@@ -151,6 +160,7 @@ export class LwSideNavItem extends LitElement {
     if (this.collapsible && hasCurrentDescendant && !this.expanded) {
       queueMicrotask(() => {
         if (
+          this.isConnected &&
           this.collapsible &&
           this.hasAttribute("data-current-parent") &&
           !this.expanded

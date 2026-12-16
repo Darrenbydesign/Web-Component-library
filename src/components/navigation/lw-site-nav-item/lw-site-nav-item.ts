@@ -30,6 +30,10 @@ export class LwSiteNavItem extends LitElement {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'listitem');
 
     this.addEventListener('lw-site-nav-menu-toggle', this.handleMenuToggle as EventListener);
+    if (this.hasUpdated) {
+      this.syncComposition();
+      this.syncCurrentState();
+    }
     this.currentObserver.observe(this, {
       attributes: true,
       attributeFilter: ['aria-current'],
@@ -41,6 +45,7 @@ export class LwSiteNavItem extends LitElement {
   disconnectedCallback() {
     this.removeEventListener('lw-site-nav-menu-toggle', this.handleMenuToggle as EventListener);
     this.currentObserver.disconnect();
+    if (!this.compact) this.expanded = false;
     super.disconnectedCallback();
   }
 

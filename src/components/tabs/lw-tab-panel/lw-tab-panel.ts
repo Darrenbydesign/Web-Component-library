@@ -14,7 +14,7 @@ export class LwTabPanel extends LitElement {
   updated() {
     this.hidden = !this.selected;
     this.setAttribute('role', 'tabpanel');
-    this.setAttribute('tabindex', '0');
+    if (!this.hasAttribute('tabindex')) this.setAttribute('tabindex', '0');
 
     if (this.name && !this.id) {
       this.id = this.name;

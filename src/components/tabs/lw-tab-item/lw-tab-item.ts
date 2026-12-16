@@ -17,10 +17,6 @@ export class LwTabItem extends LitElement {
     this.setAttribute('aria-selected', String(this.selected));
     this.setAttribute('aria-disabled', String(this.disabled));
     this.setAttribute('tabindex', this.selected && !this.disabled ? '0' : '-1');
-
-    if (this.panel) {
-      this.setAttribute('aria-controls', this.panel);
-    }
   }
 
   render() {

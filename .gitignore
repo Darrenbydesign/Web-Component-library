@@ -35,3 +35,7 @@ desktop.ini
 # Showcase build
 dist-site/
 .playwright-cli/
+
+# Package consumer verification
+output/package-consumer/
+*.tgz

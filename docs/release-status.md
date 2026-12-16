@@ -16,4 +16,4 @@ Both `next` and `latest` resolved to this beta at verification. An unversioned i
 - In Chromium, the button and icon loaded individually. Tab and Enter activated the button, the theme override applied, and solid, regular and brand icons rendered. Loading the full library then registered the dialog and table. The only failed request was for the favicon of the test app.
 - Firefox and Safari remain unverified.
 
-See the [release guide](releasing.md) for the next publication.
+See the [release notes for users](releases/v0.1.0-beta.0.md) and the [release guide](releasing.md#github-release-notes).

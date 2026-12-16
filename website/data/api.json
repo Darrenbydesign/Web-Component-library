@@ -1,6 +1,6 @@
 {
-  "package": "lightweight-web-components",
-  "version": "0.1.0",
+  "package": "lightwave-web-components",
+  "version": "0.1.0-beta.0",
   "components": [
     {
       "tag": "lw-alert",

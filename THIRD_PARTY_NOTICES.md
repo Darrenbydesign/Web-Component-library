@@ -1,11 +1,11 @@
-# Third-Party Notices
+# Third-party notices
 
-## Font Awesome Free 7.2.0
+## Font Awesome Free 7.2.0 SVG icons
 
-This project includes generated SVG symbol sprite files under `dist/fontawesome-symbols` when packaged, derived from the Font Awesome Free 7.2.0 SVG assets.
+The SVG sprites in `dist/components/icon/lw-icon/fontawesome-symbols` are derived from Font Awesome Free 7.2.0 by Fonticons, Inc. (https://fontawesome.com).
 
-Bundled source assets are located under `src/assets/fontawesome-free-7.2.0-desktop`.
+The icons retain their [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). They are not relicensed under this library's MIT license.
 
-Font Awesome Free license metadata reports icon assets under CC BY 4.0, fonts under SIL OFL 1.1, and code under MIT.
+Changes: the build converts individual SVG files into named `<symbol>` elements and combines them into solid, regular, and brands sprite files. The original source is kept in `src/assets/fontawesome-free-7.2.0-desktop`. The upstream license notice is copied alongside the packaged sprites as `LICENSE.txt`.
 
-Font Awesome project: https://fontawesome.com
+See the [Font Awesome Free license](https://fontawesome.com/license/free). The npm package includes SVG icons, not the upstream font files.

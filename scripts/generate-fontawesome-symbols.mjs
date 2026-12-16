@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(dirname, '..');
 const sourceRoot = path.join(projectRoot, 'src/assets/fontawesome-free-7.2.0-desktop/svgs');
-const outputRoot = path.join(projectRoot, 'src/components/icon/fontawesome-symbols');
+const outputRoot = path.join(projectRoot, 'src/components/icon/lw-icon/fontawesome-symbols');
 
 const iconStyles = ['solid', 'regular', 'brands'];
 

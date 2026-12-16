@@ -64,33 +64,53 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 - Keep steppers, wizards, timelines, empty states, dashboards, and date-range pickers as product patterns until multiple unrelated consumers establish a stable contract.
 - Do not add a custom date picker while the existing native date and time input coverage satisfies the requirement.
 
-## To do: npm package release
+## npm package release
 
-Work through these steps before the first public release. The packaging review identified the cleanup below; a fresh build, test run, and packed installation still need to verify release readiness.
+[Lightwave Web Components 0.1.0-beta.0](https://www.npmjs.com/package/lightwave-web-components/v/0.1.0-beta.0) is public on npm. Both `next` and `latest` pointed to this beta at verification. See the [release notes](docs/release-status.md), [release guide](docs/releasing.md), and [consumer setup](README.md).
 
 ### Package cleanup
 
-- [ ] Choose the permanent npm package name or personal scope and check availability. Confirm which components belong in the first release.
-- [ ] Generate individual ES component modules and align each public export with its JavaScript and TypeScript declarations. Component imports currently all resolve to the full library bundle. Keep Lit external as a dependency, preserve CSS processing and element registration, and retain CommonJS/UMD only if that usage will be supported and tested.
-- [ ] Use one generated icon sprite directory. The generator currently writes to `src/components/icon/fontawesome-symbols`, while the packaging script copies from `src/components/icon/lw-icon/fontawesome-symbols`; remove the stale-output risk.
-- [ ] Define and document how installed apps serve icon sprites. Verify asset URLs after an app production build, including deployment below a URL subpath, and document `sprite-base-path` or any required asset-copy step.
-- [ ] Add a root `README.md` with installation, a working example, individual imports, attributes, slots, events, CSS tokens, theme overrides, icon setup, and supported browser requirements. Link detailed component documentation where appropriate.
-- [ ] Choose the library license, add a root `LICENSE`, complete package metadata (license, author, repository, issue tracker, and homepage), and review third-party notices for the assets actually shipped.
-- [ ] Keep an explicit package file allowlist. Inspect the archive for required JavaScript, declarations, assets, README, license, and notices; exclude development-only files. The demo, website, tests, and project notes can remain in the repository.
-- [ ] Add a repeatable release check using `prepack` and/or `prepublishOnly` so packaging cannot silently publish an old `dist` folder.
+- [x] Publish under the permanent name `lightwave-web-components` with 50 component exports and a full-library entry point.
+- [x] Generate individual ES component modules with matching JavaScript and TypeScript entry points. Existing component import paths are preserved. Lit stays external; the declaration dependency on `lit-html` is explicit. CSS processing and custom-element registration are preserved. CommonJS/UMD is excluded from the supported package format.
+- [x] Use one generated icon sprite directory: `src/components/icon/lw-icon/fontawesome-symbols`. Generation and packaging share that source; the redundant sprite copies are removed.
+- [x] Define and document installed icon assets through the `icons/*` exports and `sprite-base-path`. Verify a consumer production build under `/package-check/`, with solid, regular, and brands icons served from the app's public directory.
+- [x] Add a root README with installation, individual and full-library imports, TypeScript use, consumer content, attributes, slots, events, theme overrides, icon setup, documentation links, and browser requirements.
+- [x] Add the chosen MIT license and package metadata, including author, repository, issue tracker, and homepage. Preserve Font Awesome SVG attribution and copy its upstream license notice into the package; icon assets retain CC BY 4.0.
+- [x] Keep an explicit package file allowlist and verify the archive includes the required JavaScript, declarations, sprites, README, license, and notices. Exclude development-only files and showcase assets from the package.
+- [x] Add `prepack` to rebuild and validate package files, exports, dependency references, and sprite freshness. Add `prepublishOnly` to run unit, browser, and documentation checks before direct publication.
 
 ### Release validation
 
-- [ ] Run a clean dependency install, unit tests, browser tests, and production build: `npm ci`, `npm test`, `npm run test:e2e`, and `npm run build`. Confirm browser coverage matches the documented support policy; the current Playwright configuration covers Chromium only.
-- [ ] Inspect `npm pack --dry-run`, then create the `.tgz` with `npm pack`. Verify every declared export and required asset is present in the archive.
-- [ ] Install the `.tgz` in a separate small consumer app. Verify individual imports, TypeScript declarations, custom-element registration, icons, theme overrides, keyboard behavior, and the consumer's production build.
+- [x] Run a clean dependency install, unit tests, browser tests, library build, documentation checks, and showcase build. Browser verification covers Chromium; Firefox and Safari certification remains open and is stated in the README.
+- [x] Inspect the dry-run archive and create a `.tgz` through the real `prepack` lifecycle. `npm run check:package` checks every declared module entry point, referenced package file, and required icon asset.
+- [x] Install the `.tgz` in a fresh consumer fixture with `npm run test:package`. Verify all 51 typed module imports and a production build under a URL subpath. In Chromium, verify isolated component registration, full-library loading afterward, keyboard activation, a token override, and all three icon styles.
 
 ### Publication and follow-up
 
-- [ ] Select the initial release version and tag. Suggested preview: `0.1.0-beta.0` under `next`, followed by `0.1.0` under `latest` after validation.
-- [ ] Prepare npm publishing access with account two-factor authentication, `npm login`, and `npm whoami`. Publish the validated preview with `npm publish --access public --tag next` when the release is ready.
-- [ ] Install the published preview from npm and repeat the consumer smoke check. Record release notes, commit release changes using semantic commit messages, tag the release, and publish the stable version after validation.
-- [ ] Document the ongoing release process: select a new version for every publication, run the checks, record changes, and verify the published package.
+- [x] Prepare the initial preview as `0.1.0-beta.0` under `next`. Package and lockfile versions are synchronized; a later stable release can use `0.1.0` under `latest`.
+- [x] Configure token authentication through `NPM_ACCESS_TOKEN` and `scripts/npm-publish.npmrc`; `npm whoami` verifies account `dsorrels27`. Add `publish:check` for a dry run and `publish:preview` for the actual public preview publication.
+- [x] Publish `0.1.0-beta.0` under `next` and verify the public registry metadata and both archive hashes.
+- [x] Install the published preview in a fresh app, repeat the consumer checks in Chromium, and record the release notes.
+- [ ] Commit the release changes with a semantic message and tag the preview in Git.
+- [ ] Validate and publish a stable release under `latest`.
+- [x] Document the ongoing release process in `docs/releasing.md`: choose a new version for each publication, run the checks, record changes, and verify the published package.
+
+### Preview verification
+
+| Check | Result |
+| --- | --- |
+| Clean dependency install | `npm ci --no-audit --no-fund` passed |
+| Unit tests | 58 passed |
+| Chromium browser tests | 68 passed |
+| Documentation checks | 13 passed |
+| Library build, declarations, and archive | Passed through `npm run test:package` and the `prepack` lifecycle |
+| Installed consumer | 51 typed module imports, production build, and copied icon sprites passed |
+| Consumer browser smoke check | Keyboard activation, theme override, rendered sprites, isolated imports, and subsequent full-library registration passed |
+| Showcase production build | `npm run site:build` passed |
+| Preview publish dry run | `npm run publish:check` passed authentication and release checks for the 170-file archive. |
+| Published preview | npm SHA-1 and SHA-512 matched the tested archive. `npm run test:package -- --published --serve` and the Chromium consumer checks passed. |
+
+Consumer fixtures and archives are generated under ignored `output/package-consumer/`. The local archive screenshot is saved at `output/playwright/package-release/consumer.png`.
 
 ## Reference baseline
 

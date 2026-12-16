@@ -91,7 +91,8 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 - [x] Configure token authentication through `NPM_ACCESS_TOKEN` and `scripts/npm-publish.npmrc`; `npm whoami` verifies account `dsorrels27`. Add `publish:check` for a dry run and `publish:preview` for the actual public preview publication.
 - [x] Publish `0.1.0-beta.0` under `next` and verify the public registry metadata and both archive hashes.
 - [x] Install the published preview in a fresh app, repeat the consumer checks in Chromium, and record the release notes.
-- [ ] Commit the release changes with a semantic message and tag the preview in Git.
+- [x] Commit the release changes and tag [v0.1.0-beta.0](https://github.com/Darrenbydesign/Web-Component-library/releases/tag/v0.1.0-beta.0) in Git.
+- [x] Automate GitHub release notes for version tags and published releases with blank descriptions. The [beta workflow run](https://github.com/Darrenbydesign/Web-Component-library/actions/runs/49788353656) published the checked-in notes as a prerelease. See the [release guide](docs/releasing.md#github-release-notes).
 - [ ] Validate and publish a stable release under `latest`.
 - [x] Document the ongoing release process in `docs/releasing.md`: choose a new version for each publication, run the checks, record changes, and verify the published package.
 

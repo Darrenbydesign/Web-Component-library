@@ -1251,31 +1251,25 @@ describe('form controls', () => {
     expect(wrapper.hasAttribute('data-invalid')).toBe(false);
   });
 
-  it('builds the platform customizable-select anatomy from rich slotted options', async () => {
-    const group = await fixture<LwFormGroup>(`
-      <lw-form-group for="custom-channel">
-        <lw-label>Release channel</lw-label>
-        <lw-select id="custom-channel" name="channel" customizable>
-          <option value="stable" selected>
-            <span part="option-icon" data-picker-only>✓</span>
-            <span part="option-label">Stable</span>
-          </option>
-          <option value="preview">
-            <span part="option-icon" data-picker-only>◐</span>
-            <span part="option-label">Preview</span>
-          </option>
-        </lw-select>
-      </lw-form-group>
+  it('preserves rich source options when mirroring a plain native select', async () => {
+    const wrapper = await fixture<LwSelect>(`
+      <lw-select aria-label="Release channel" name="channel" customizable>
+        <option value="stable" selected>
+          <span part="option-icon" data-picker-only>✓</span>
+          <span part="option-label">Stable</span>
+        </option>
+        <option value="preview">
+          <span part="option-icon" data-picker-only>◐</span>
+          <span part="option-label">Preview</span>
+        </option>
+      </lw-select>
     `);
-    const wrapper = group.querySelector<LwSelect>('lw-select')!;
-    await Promise.all([group.updateComplete, wrapper.updateComplete]);
-    await nextFrame();
+    await wrapper.updateComplete;
 
     const select = wrapper.shadowRoot?.querySelector('select')!;
-    expect(select.classList.contains('customizable')).toBe(true);
-    expect(select.firstElementChild?.localName).toBe('button');
-    expect(select.querySelector('selectedcontent')).toBeTruthy();
-    expect(select.querySelector('option [part="option-icon"]')?.textContent).toBe('✓');
+    expect(select.querySelector('button, selectedcontent, option *')).toBeNull();
+    expect(Array.from(select.options, (option) => option.label)).toEqual(['Stable', 'Preview']);
+    expect(wrapper.options[0].querySelector('[data-picker-only]')?.textContent).toBe('✓');
     expect(select.querySelector('option')?.getAttribute('part')).toContain('option');
   });
 

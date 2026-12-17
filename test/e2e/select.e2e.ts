@@ -127,47 +127,48 @@ test.describe('lw-select', () => {
       <style>
         lw-select::part(option-icon) { color: rgb(196, 24, 24); }
       </style>
-      <lw-form-group for="custom-channel">
-        <lw-label>Release channel</lw-label>
-        <lw-select id="custom-channel" name="channel" customizable data-customizable>
-          <option value="stable" selected>
-            <span part="option-icon" data-picker-only aria-hidden="true">✓</span>
-            <span part="option-label">Stable</span>
-          </option>
-          <option value="preview">
-            <span part="option-icon" data-picker-only aria-hidden="true">◐</span>
-            <span part="option-label">Preview</span>
-          </option>
-        </lw-select>
-      </lw-form-group>
-    `, 'lw-select[data-customizable]');
+      <form>
+        <lw-form-group for="custom-channel">
+          <lw-label>Release channel</lw-label>
+          <lw-select id="custom-channel" name="channel" customizable>
+            <option value="stable" selected>
+              <span part="option-icon" data-picker-only aria-hidden="true">✓</span>
+              <span part="option-label">Stable</span>
+            </option>
+            <option value="preview">
+              <span part="option-icon" data-picker-only aria-hidden="true">◐</span>
+              <span part="option-label">Preview</span>
+              <small data-picker-only>Early access</small>
+            </option>
+          </lw-select>
+        </lw-form-group>
+      </form>
+    `, 'lw-select');
 
     const host = page.locator('lw-select');
     const select = page.getByRole('combobox', { name: 'Release channel' });
-    const anatomy = await host.evaluate((element) => {
-      const control = element.shadowRoot?.querySelector('select');
-      return {
-        firstChild: control?.firstElementChild?.localName,
-        hasSelectedContent: Boolean(control?.querySelector('selectedcontent')),
-        richOptionText: control?.querySelector('option[value="preview"] [part="option-label"]')?.textContent,
-        appearance: control ? getComputedStyle(control).appearance : ''
-      };
-    });
+    const enhanced = await page.evaluate(() => CSS.supports('appearance', 'base-select'));
 
-    expect(anatomy).toEqual({
-      firstChild: 'button',
-      hasSelectedContent: true,
-      richOptionText: 'Preview',
-      appearance: 'base-select'
-    });
+    if (enhanced) {
+      await expect(select).toHaveCSS('appearance', 'base-select');
+      await expect(select.locator('button:first-child selectedcontent')).toHaveCount(1);
+      await expect(select.locator('option [part~="option-icon"]').first()).toHaveCSS('color', 'rgb(196, 24, 24)');
+    } else {
+      await expect(select.locator('button, selectedcontent, option *')).toHaveCount(0);
+      await expect(select.locator('option')).toHaveText(['Stable', 'Preview']);
+    }
 
-    await expect(host.locator('select option [part~="option-icon"]').first()).toHaveCSS(
-      'color',
-      'rgb(196, 24, 24)'
-    );
     await select.selectOption('preview');
-    await expect(host.locator('selectedcontent [part="option-label"]')).toHaveText('Preview');
-    await expect(host.locator('selectedcontent [data-picker-only]')).toBeHidden();
+    await expect(select).toHaveValue('preview');
+    await expect(host).toHaveJSProperty('value', 'preview');
+    expect(await page.locator('form').evaluate((form: HTMLFormElement) => new FormData(form).get('channel'))).toBe('preview');
+    expect(await host.evaluate((el) => el.querySelector('option[value="preview"] small')?.textContent))
+      .toBe('Early access');
+
+    if (enhanced) {
+      await expect(select.locator('selectedcontent [part="option-label"]')).toHaveText('Preview');
+      await expect(select.locator('selectedcontent [data-picker-only]:visible')).toHaveCount(0);
+    }
   });
 
   test('reflows without horizontal overflow in a narrow container', async ({ page }) => {

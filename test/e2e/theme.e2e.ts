@@ -45,34 +45,22 @@ test.describe('page color scheme', () => {
 
     const demoShell = page.locator('.demo-shell');
     const defaultButton = page.locator('lw-button').filter({ hasText: 'Basic button' });
-    const getComponentThemeState = () => demoShell.evaluate((shell) => {
-      const components = [...shell.querySelectorAll<HTMLElement>('*')]
-        .filter((element) => element.localName.startsWith('lw-'));
+    const category = page.locator('#component-category select');
+    const expectTheme = async (theme: 'light' | 'dark', surface: string) => {
+      await expect(demoShell).toHaveAttribute('data-theme', theme);
+      await expect(demoShell).toHaveCSS('color-scheme', theme);
+      // Closed popovers may retain their previous computed style until they render again.
+      // Check for local overrides everywhere, then verify the actual rendered surfaces.
+      await expect(demoShell.locator('[color-scheme]')).toHaveCount(0);
+      await expect(defaultButton).toHaveCSS('color-scheme', theme);
+      await expect(defaultButton).toHaveCSS('background-color', surface);
+      await expect(category).toBeVisible();
+      await expect(category).toHaveCSS('background-color', surface);
+    };
 
-      return components.map((component) => ({
-        attribute: component.getAttribute('color-scheme'),
-        computed: getComputedStyle(component).colorScheme
-      }));
-    });
-
-    await expect(demoShell).toHaveAttribute('data-theme', 'light');
-    expect(await getComponentThemeState()).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ attribute: null, computed: 'light' })
-      ])
-    );
-    expect((await getComponentThemeState()).every(({ attribute, computed }) =>
-      attribute === null && computed === 'light'
-    )).toBe(true);
-    await expect(defaultButton).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-
+    await expectTheme('light', 'rgb(255, 255, 255)');
     await page.getByRole('button', { name: 'Use dark mode' }).click();
-
-    await expect(demoShell).toHaveAttribute('data-theme', 'dark');
-    expect((await getComponentThemeState()).every(({ attribute, computed }) =>
-      attribute === null && computed === 'dark'
-    )).toBe(true);
-    await expect(defaultButton).toHaveCSS('background-color', 'rgb(15, 23, 42)');
+    await expectTheme('dark', 'rgb(15, 23, 42)');
 
     await demoShell.evaluate((shell) => {
       const button = document.createElement('lw-button');

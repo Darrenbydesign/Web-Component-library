@@ -81,7 +81,7 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 
 ### Release validation
 
-- [x] Run a clean dependency install, unit tests, browser tests, library build, documentation checks, and showcase build. Browser verification covers Chromium; Firefox and Safari certification remains open and is stated in the README.
+- [x] Run a clean dependency install, unit tests, browser tests, library build, documentation checks, and showcase build. The component suite covers Chromium, Firefox and WebKit. Verification on Safari and iOS remains open.
 - [x] Inspect the dry-run archive and create a `.tgz` through the real `prepack` lifecycle. `npm run check:package` checks every declared module entry point, referenced package file, and required icon asset.
 - [x] Install the `.tgz` in a fresh consumer fixture with `npm run test:package`. Verify all 51 typed module imports and a production build under a URL subpath. In Chromium, verify isolated component registration, full-library loading afterward, keyboard activation, a token override, and all three icon styles.
 

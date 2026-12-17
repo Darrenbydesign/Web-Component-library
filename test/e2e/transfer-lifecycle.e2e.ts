@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mountComponent } from './mount-component';
+import { tabsToNativeLinks } from './native-tab';
 
 test('promoting a collapsed side navigation list restores native keyboard access', async ({ page }) => {
   await mountComponent(page, `
@@ -21,9 +22,15 @@ test('promoting a collapsed side navigation list restores native keyboard access
 
   await page.locator('lw-side-nav').evaluate(nav => nav.append(nav.querySelector('lw-side-nav-list')!));
   await expect(link).toBeVisible();
+  const tabsToLinks = await tabsToNativeLinks(page);
+  await expect(link).not.toHaveAttribute('tabindex');
   await button.focus();
+  if (tabsToLinks) {
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+  }
   await page.keyboard.press('Tab');
-  await expect(link).toBeFocused();
+  await expect(page.locator('#after')).toBeFocused();
 
   await button.evaluate(control => document.querySelector('#after')!.after(control));
   await expect(button).toHaveAttribute('aria-expanded', 'true');

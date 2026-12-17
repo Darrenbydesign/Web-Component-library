@@ -106,12 +106,13 @@ When serving the installed ES modules without relocating them, the default sprit
 
 Use browsers with Custom Elements, Shadow DOM, adopted stylesheets, and the native APIs used by the chosen components. Menus and feedback surfaces use the Popover API; dialogs use native `<dialog>`; form controls use form-associated custom elements; layout uses modern CSS including container queries and anchor positioning where needed. The library does not install polyfills.
 
-The current automated browser suite targets Chromium. Firefox and Safari compatibility have not yet been certified. Confirm the required features in your supported browser matrix before adopting a component.
+The browser suite runs on Playwright’s Chromium, Firefox and WebKit builds. Test on the Safari and iOS versions you support as well. To run one engine, use `npm run test:e2e -- --project=firefox`.
 
 ## Development and release
 
 ```sh
 npm ci
+npx playwright install chromium firefox webkit
 npm test
 npm run test:e2e
 npm run build

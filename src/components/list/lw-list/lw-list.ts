@@ -37,7 +37,11 @@ export class LwList extends LitElement {
   }
 
   render() {
-    return html`<slot></slot>`;
+    return html`
+      <slot name="header"></slot>
+      <slot></slot>
+      <slot name="footer"></slot>
+    `;
   }
 }
 

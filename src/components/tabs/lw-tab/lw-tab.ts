@@ -1,3 +1,4 @@
+import { ManagedAttributes } from '../../../managed-attributes';
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
@@ -12,13 +13,25 @@ export class LwTab extends LitElement {
   private static nextId = 0;
   private readonly baseId = `lw-tab-${++LwTab.nextId}`;
 
+  private readonly relationships = new ManagedAttributes();
+  private nextTabId = 0;
+  private readonly observer = new MutationObserver(records => {
+    if (records.some(({ target }) => target === this || target.parentNode === this)) this.handleSlotChange();
+  });
+
   connectedCallback() {
     super.connectedCallback();
+    this.observer.observe(this, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'panel', 'name', 'id']
+    });
+    if (this.hasUpdated) this.handleSlotChange();
     this.addEventListener('click', this.handleClick);
     this.addEventListener('keydown', this.handleKeyDown);
   }
 
   disconnectedCallback() {
+    this.observer.disconnect();
+    this.relationships.clear();
     this.removeEventListener('click', this.handleClick);
     this.removeEventListener('keydown', this.handleKeyDown);
     super.disconnectedCallback();
@@ -42,6 +55,7 @@ export class LwTab extends LitElement {
   }
 
   private handleSlotChange = () => {
+    if (!this.isConnected) return;
     this.assignDefaultSlots();
     this.syncSelection();
   };
@@ -98,6 +112,7 @@ export class LwTab extends LitElement {
   }
 
   selectTab(tab: LwTabItem) {
+    if (tab.disabled || !this.tabs.includes(tab)) return;
     const panelName = tab.panel || tab.getAttribute('aria-controls') || '';
     this.syncRelationships();
 
@@ -120,33 +135,27 @@ export class LwTab extends LitElement {
 
   syncSelection() {
     const tabs = this.tabs;
-    this.syncRelationships();
-    const selectedTab = tabs.find((tab) => tab.selected) ?? tabs[0];
-
+    const selectedTab = tabs.find(tab => tab.selected && !tab.disabled) ?? tabs.find(tab => !tab.disabled);
     if (selectedTab) {
       this.selectTab(selectedTab);
+      return;
     }
+    this.syncRelationships();
+    for (const tab of tabs) tab.selected = false;
+    for (const panel of this.panels) panel.selected = false;
   }
 
   private syncRelationships() {
+    this.relationships.clear();
     const panels = this.panels;
-
-    this.tabs.forEach((tab, index) => {
-      const panel = panels.find((candidate) => candidate.name === tab.panel);
-      const tabId = tab.id || `${this.baseId}-tab-${index + 1}`;
-
-      tab.id = tabId;
-
-      if (panel) {
-        panel.id = panel.id || panel.name || `${this.baseId}-panel-${index + 1}`;
-        tab.setAttribute('aria-controls', panel.id);
-        panel.setAttribute('aria-labelledby', tabId);
-      } else if (tab.panel) {
-        tab.setAttribute('aria-controls', tab.panel);
-      } else {
-        tab.removeAttribute('aria-controls');
-      }
-    });
+    for (const tab of this.tabs) {
+      if (!tab.id) tab.id = this.baseId + '-tab-' + ++this.nextTabId;
+      const panel = panels.find(candidate => candidate.name === tab.panel);
+      if (!panel) continue;
+      if (!panel.id) panel.id = panel.name || this.baseId + '-panel-' + ++this.nextTabId;
+      this.relationships.set(tab, 'aria-controls', panel.id);
+      this.relationships.set(panel, 'aria-labelledby', tab.id);
+    }
   }
 
   render() {

@@ -54,7 +54,6 @@ export class LwSlider extends LitElement {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
     this.formController.setDisabled(disabled);
   }
 
@@ -113,7 +112,7 @@ export class LwSlider extends LitElement {
         aria-description=${ifDefined(this.fieldMessage || undefined)}
         aria-describedby=${ifDefined(this.message ? this.messageId : undefined)}
         aria-invalid=${ifDefined(this.invalid ? 'true' : undefined)}
-        ?disabled=${this.disabled}
+        ?disabled=${this.disabled || this.formController.disabled}
         ?required=${this.required}
         @input=${this.handleInput}
         @change=${this.handleChange}

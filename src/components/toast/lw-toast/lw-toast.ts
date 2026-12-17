@@ -31,11 +31,16 @@ export class LwToast extends LitElement {
   private pointerInside = false;
   private focusInside = false;
 
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.timerPaused) this.resumeTimer();
+  }
+
   disconnectedCallback() {
-    super.disconnectedCallback();
-    this.clearTimer();
+    this.pauseTimer();
     this.pointerInside = false;
     this.focusInside = false;
+    super.disconnectedCallback();
   }
 
   protected updated(changedProperties: PropertyValues<this>) {
@@ -96,7 +101,7 @@ export class LwToast extends LitElement {
     if (!this.open || this.timeout <= 0) return;
 
     this.remainingDuration = this.readingDuration;
-    if (this.pointerInside || this.focusInside) this.timerPaused = true;
+    if (!this.isConnected || this.pointerInside || this.focusInside) this.timerPaused = true;
     else this.scheduleTimer(this.remainingDuration);
   }
 
@@ -111,6 +116,7 @@ export class LwToast extends LitElement {
 
   private resumeTimer() {
     if (
+      !this.isConnected ||
       !this.timerPaused ||
       this.pointerInside ||
       this.focusInside ||

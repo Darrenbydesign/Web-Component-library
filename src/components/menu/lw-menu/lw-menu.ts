@@ -18,6 +18,8 @@ export class LwMenu extends LitElement {
   @property() label = 'Menu';
   @property({ reflect: true, attribute: 'menu-type' }) menuType: LwMenuType = 'menu';
 
+  private readonly itemObserver = new MutationObserver(() => this.syncItems());
+
   connectedCallback() {
     super.connectedCallback();
     if (!this.hasAttribute('role')) this.setAttribute('role', 'menu');
@@ -26,12 +28,17 @@ export class LwMenu extends LitElement {
       this.setAttribute('popover', 'auto');
     }
 
+    this.itemObserver.observe(this, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'slot']
+    });
+    if (this.hasUpdated) queueMicrotask(this.syncItems);
     this.addEventListener('beforetoggle', this.handleBeforeToggle as EventListener);
     this.addEventListener('keydown', this.handleKeydown);
     this.addEventListener('lw-menu-request-close', this.handleCloseRequest as EventListener);
   }
 
   disconnectedCallback() {
+    this.itemObserver.disconnect();
     this.removeEventListener('beforetoggle', this.handleBeforeToggle as EventListener);
     this.removeEventListener('keydown', this.handleKeydown);
     this.removeEventListener('lw-menu-request-close', this.handleCloseRequest as EventListener);
@@ -64,7 +71,12 @@ export class LwMenu extends LitElement {
   }
 
   private syncItems = () => {
-    this.items.forEach((item, index) => item.setTabbable(index === 0));
+    if (!this.isConnected) return;
+    const enabled = this.items;
+    const active = enabled.find(item => item.matches(':focus-within')) ?? enabled[0];
+    for (const item of this.children) {
+      if (item.localName === 'lw-menu-item') (item as MenuItem).setTabbable(item === active);
+    }
   };
 
   private handleBeforeToggle = (event: ToggleEvent) => {

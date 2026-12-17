@@ -96,7 +96,6 @@ export class LwTextarea extends LitElement {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
     this.formController.setDisabled(disabled);
   }
 
@@ -158,7 +157,7 @@ export class LwTextarea extends LitElement {
   };
 
   private syncFormValue() {
-    this.formController.setValue(this.disabled || !this.name ? null : this.value, this.value);
+    this.formController.setValue((this.disabled || this.formController.disabled) || !this.name ? null : this.value, this.value);
   }
 
   private syncValidity() {
@@ -193,7 +192,7 @@ export class LwTextarea extends LitElement {
         minlength=${ifDefined(this.minlength >= 0 ? this.minlength : undefined)}
         maxlength=${ifDefined(this.maxlength >= 0 ? this.maxlength : undefined)}
         wrap=${this.wrap}
-        ?disabled=${this.disabled}
+        ?disabled=${this.disabled || this.formController.disabled}
         ?required=${this.required}
         ?readonly=${this.readonly}
         @input=${this.handleInput}

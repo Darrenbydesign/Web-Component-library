@@ -37,7 +37,7 @@ See the complete [Tabs composition](./lw-tab.md#usage-example). Panel syntax: `<
 
 ## Accessibility
 
-The host receives `role="tabpanel"` and `tabindex="0"`; inactive panels are hidden. The parent sets `aria-labelledby` to the associated Tab Item's ID. Supply unique panel names and meaningful controlling labels. Custom IDs differing from names need verification against the item's `aria-controls` behavior.
+Panels use `role="tabpanel"` and default to `tabindex="0"`. Set `tabindex="-1"` when the panel should be skipped during sequential navigation. Inactive panels are hidden. The parent links each tab to the matching panel ID and the panel back to the tab ID.
 
 Lighthouse: no isolated Tab Panel score. The shared catalog scored 100/100 on 2026-10-07; this historical page result does not verify every panel state. [Report](../../output/lighthouse/component-catalog-fixed.report.html). Focused browser verification remains pending.
 

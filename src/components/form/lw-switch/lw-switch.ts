@@ -21,7 +21,7 @@ export class LwSwitch extends LwCheckbox {
           value=${this.value}
           .checked=${this.checked}
           aria-checked=${String(this.checked)}
-          ?disabled=${this.disabled}
+          ?disabled=${this.disabled || this.formController.disabled}
           ?required=${this.required}
           @change=${this.handleChange}
         />

@@ -1,6 +1,7 @@
 import { LitElement, html, type PropertyValues } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
+import { ManagedAttributes } from '../../../managed-attributes';
 import { makeStyles, sharedStyles, tokenStyles } from '../../../styles/style-utils';
 import cssText from './lw-pagination-item.css?raw';
 
@@ -8,10 +9,7 @@ import cssText from './lw-pagination-item.css?raw';
 export class LwPaginationItem extends LitElement {
   static styles = [tokenStyles, sharedStyles, makeStyles(cssText)];
 
-  private managedCurrentElement: HTMLElement | null = null;
-  private managedDisabledElement: HTMLElement | null = null;
-  private managedDisabledTabIndex: string | null = null;
-  private managedDisabledAriaValue: string | null = null;
+  private readonly managed = new ManagedAttributes();
 
   @property({ type: Boolean, reflect: true }) current = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
@@ -26,7 +24,7 @@ export class LwPaginationItem extends LitElement {
 
   disconnectedCallback() {
     this.removeEventListener('click', this.handleClick, true);
-    this.clearManagedState();
+    this.managed.clear();
     super.disconnectedCallback();
   }
 
@@ -40,37 +38,15 @@ export class LwPaginationItem extends LitElement {
     ) ?? null;
   }
 
-  private clearManagedState() {
-    this.managedCurrentElement?.removeAttribute('aria-current');
-    this.managedCurrentElement = null;
-
-    if (this.managedDisabledElement) {
-      if (this.managedDisabledAriaValue === null) this.managedDisabledElement.removeAttribute('aria-disabled');
-      else this.managedDisabledElement.setAttribute('aria-disabled', this.managedDisabledAriaValue);
-      if (this.managedDisabledTabIndex === null) this.managedDisabledElement.removeAttribute('tabindex');
-      else this.managedDisabledElement.setAttribute('tabindex', this.managedDisabledTabIndex);
-    }
-    this.managedDisabledElement = null;
-    this.managedDisabledTabIndex = null;
-    this.managedDisabledAriaValue = null;
-  }
-
   private syncActionState = () => {
-    this.clearManagedState();
+    this.managed.clear();
     const action = this.actionElement;
-    if (!action) return;
+    if (!this.isConnected || !action) return;
 
-    if (this.current && !action.hasAttribute('aria-current')) {
-      action.setAttribute('aria-current', 'page');
-      this.managedCurrentElement = action;
-    }
-
+    if (this.current) this.managed.setDefault(action, 'aria-current', 'page');
     if (this.disabled) {
-      this.managedDisabledAriaValue = action.getAttribute('aria-disabled');
-      this.managedDisabledTabIndex = action.getAttribute('tabindex');
-      action.setAttribute('aria-disabled', 'true');
-      action.setAttribute('tabindex', '-1');
-      this.managedDisabledElement = action;
+      this.managed.set(action, 'aria-disabled', 'true');
+      this.managed.set(action, 'tabindex', '-1');
     }
   };
 

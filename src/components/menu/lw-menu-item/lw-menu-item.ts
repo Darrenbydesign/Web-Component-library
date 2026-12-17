@@ -1,3 +1,4 @@
+import { ManagedAttributes } from '../../../managed-attributes';
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
@@ -10,13 +11,19 @@ export class LwMenuItem extends LitElement {
 
   @property({ type: Boolean, reflect: true }) disabled = false;
 
+  private readonly managed = new ManagedAttributes();
+  private tabbable = false;
+
   connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated) void this.syncComposition();
     this.addEventListener('click', this.handleClick);
     this.addEventListener('keydown', this.handleKeydown);
   }
 
   disconnectedCallback() {
+    this.managed.clear();
+    this.tabbable = false;
     this.removeEventListener('click', this.handleClick);
     this.removeEventListener('keydown', this.handleKeydown);
     super.disconnectedCallback();
@@ -32,7 +39,8 @@ export class LwMenuItem extends LitElement {
   }
 
   setTabbable(active: boolean) {
-    if (this.action) this.action.tabIndex = active ? 0 : -1;
+    this.tabbable = active;
+    this.managed.set(this.action, 'tabindex', active ? '0' : '-1');
   }
 
   isDisabled() {
@@ -69,15 +77,17 @@ export class LwMenuItem extends LitElement {
     const updateComplete = (controlHost as HTMLElement & { updateComplete?: Promise<unknown> } | undefined)?.updateComplete;
     if (updateComplete) await updateComplete;
 
+    if (!this.isConnected || controlHost !== this.controlHost) return;
+    this.managed.clear();
     const action = this.action;
     const isSimple = !controlHost && this.hasTextContent;
 
     this.toggleAttribute('data-simple', isSimple);
-    this.setAttribute('role', isSimple ? 'menuitem' : 'none');
+    this.managed.set(this, 'role', isSimple ? 'menuitem' : 'none');
 
-    if (controlHost && action !== controlHost) controlHost.setAttribute('role', 'none');
-    if (action !== this) action.setAttribute('role', 'menuitem');
-    action.tabIndex = -1;
+    if (controlHost && action !== controlHost) this.managed.set(controlHost, 'role', 'none');
+    if (action !== this) this.managed.set(action, 'role', 'menuitem');
+    this.setTabbable(this.tabbable && !this.isDisabled());
   };
 
   private handleClick = (event: Event) => {

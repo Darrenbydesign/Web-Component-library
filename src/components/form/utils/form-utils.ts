@@ -25,7 +25,9 @@ export const getElementInternals = (host: HTMLElement): ElementInternals => {
 export class FormAssociatedController {
   readonly internals: ElementInternals;
 
-  constructor(private host: HTMLElement) {
+  disabled = false;
+
+  constructor(private host: HTMLElement & { requestUpdate(): void }) {
     this.internals = getElementInternals(host);
   }
 
@@ -41,6 +43,7 @@ export class FormAssociatedController {
   }
 
   setDisabled(disabled: boolean) {
-    this.host.toggleAttribute('disabled', disabled);
+    this.disabled = disabled;
+    this.host.requestUpdate();
   }
 }

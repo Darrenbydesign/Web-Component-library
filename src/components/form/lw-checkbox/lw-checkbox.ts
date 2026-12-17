@@ -43,7 +43,6 @@ export class LwCheckbox extends LitElement {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
     this.formController.setDisabled(disabled);
   }
 
@@ -76,7 +75,7 @@ export class LwCheckbox extends LitElement {
           name=${ifDefined(this.name || undefined)}
           value=${this.value}
           .checked=${this.checked}
-          ?disabled=${this.disabled}
+          ?disabled=${this.disabled || this.formController.disabled}
           ?required=${this.required}
           @change=${this.handleChange}
         />

@@ -38,6 +38,9 @@ export class LwSiteNavMenu extends LitElement {
 
   disconnectedCallback() {
     this.cleanupAnchor();
+    this.popoverOpen = false;
+    this.restoreFocusOnClose = false;
+    this.invoker = null;
     this.removeEventListener('beforetoggle', this.handleBeforeToggle as EventListener);
     this.removeEventListener('toggle', this.handleToggle as EventListener);
     this.removeEventListener('keydown', this.handleKeydown);
@@ -59,7 +62,7 @@ export class LwSiteNavMenu extends LitElement {
     this.navAnchor = navAnchor;
     this.toggleAttribute('data-compact', compact);
     this.setAttribute('data-presentation', presentation);
-    this.toggleAttribute('expanded', false);
+    if (modeChanged) this.removeAttribute('expanded');
 
     if (compact) {
       this.removeAttribute('popover');

@@ -18,7 +18,7 @@ Exported class: `LwTabItem`.
 
 | Property / attribute | Type | Default | Behavior |
 | --- | --- | --- | --- |
-| `panel` | `string` | `''` | Matches a panel's `name`; written to `aria-controls`. |
+| `panel` | `string` | `''` | Matches a panel by name. The parent links to the actual panel ID. |
 | `selected` | `boolean` | `false` | Reflects selection and sets `aria-selected`. |
 | `disabled` | `boolean` | `false` | Sets `aria-disabled`; parent user interactions skip disabled items. |
 
@@ -40,7 +40,7 @@ See the complete [Tabs composition](./lw-tab.md#usage-example). Item syntax: `<l
 
 The host receives `role="tab"`, `aria-selected`, `aria-disabled`, and `tabindex="0"` only when selected and enabled, otherwise `-1`. The parent coordinates panel relationships, arrow-key selection, Home/End, and Enter/Space. Supply meaningful naming content.
 
-Source limitation: the item writes its `panel` value to `aria-controls`, potentially conflicting with a custom panel ID assigned by the parent. Focused browser verification remains pending.
+The parent removes generated relationships when a tab or panel leaves the group.
 
 Lighthouse: no isolated Tab Item score. The shared catalog scored 100/100 on 2026-10-07; this historical page result does not verify every item state. [Report](../../output/lighthouse/component-catalog-fixed.report.html).
 

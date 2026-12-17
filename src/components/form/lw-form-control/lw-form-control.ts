@@ -67,14 +67,24 @@ export class LwFormControl extends LitElement {
     this.formController = new FormAssociatedController(this);
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    if (this.hasUpdated) {
+      this.syncDataList();
+      this.requestUpdate();
+    }
+  }
+
   firstUpdated() {
     this.initialValue = this.value;
-    this.syncDataList();
     this.syncFormValue();
   }
 
-  updated(changedProperties: PropertyValues<this>) {
-    if (changedProperties.has("list")) this.syncDataList();
+  protected willUpdate(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has("list") && this.isConnected) this.syncDataList();
+  }
+
+  updated() {
     this.syncValidity();
     this.syncFormValue();
   }
@@ -90,7 +100,6 @@ export class LwFormControl extends LitElement {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.disabled = disabled;
     this.formController.setDisabled(disabled);
   }
 
@@ -153,7 +162,6 @@ export class LwFormControl extends LitElement {
       childList: true,
       subtree: true,
     });
-    this.requestUpdate();
   }
 
   private syncFormValue() {
@@ -207,7 +215,7 @@ export class LwFormControl extends LitElement {
         list=${ifDefined(this.sourceDataList ? this.internalListId : undefined)}
         accept=${ifDefined(this.accept || undefined)}
         capture=${ifDefined(this.capture || undefined)}
-        ?disabled=${this.disabled}
+        ?disabled=${this.disabled || this.formController.disabled}
         ?required=${this.required}
         ?multiple=${this.multiple}
         ?readonly=${this.readonly}

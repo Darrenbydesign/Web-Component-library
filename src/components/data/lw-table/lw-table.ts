@@ -1,3 +1,4 @@
+import { ManagedAttributes } from '../../../managed-attributes';
 import { ReactiveElement } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
@@ -66,6 +67,9 @@ export class LwTable extends ReactiveElement {
   @property({ reflect: true }) selection: LwTableSelection = 'none';
   @property({ reflect: true }) filter = '';
 
+  private static readonly owners = new WeakMap<Element, LwTable>();
+  private readonly ownedElements = new Set<Element>();
+  private readonly rowAttributes = new ManagedAttributes();
   private mutationObserver?: MutationObserver;
   private syncQueued = false;
   private readonly managedLabels = new WeakMap<HTMLTableCellElement, string>();
@@ -104,6 +108,7 @@ export class LwTable extends ReactiveElement {
     this.removeEventListener('input', this.handleInput);
     this.removeEventListener('change', this.handleChange);
     this.mutationObserver?.disconnect();
+    for (const element of this.ownedElements) this.releaseElement(element);
     super.disconnectedCallback();
   }
 
@@ -253,17 +258,34 @@ export class LwTable extends ReactiveElement {
   }
 
   private syncTable() {
-    this.syncResponsiveRoles();
+    if (!this.isConnected) return;
+    this.syncStructure();
     this.syncCellContext();
     this.syncStripes();
     this.syncSelectionState();
   }
 
-  private syncResponsiveRoles() {
-    const table = this.tableElement;
+  private releaseElement(element: Element) {
+    const role = this.managedRoles.get(element);
+    if (role && element.getAttribute('role') === role) element.removeAttribute('role');
+    this.managedRoles.delete(element);
+    if (element instanceof HTMLTableCellElement) this.releaseCellContext(element);
+    if (element instanceof HTMLTableRowElement) this.rowAttributes.release(element);
+    this.ownedElements.delete(element);
+    LwTable.owners.delete(element);
+  }
 
-    if (!this.responsive || !table) {
-      this.releaseManagedRoles();
+  private releaseCellContext(cell: HTMLTableCellElement) {
+    this.releaseManagedAttribute(cell, 'data-label', this.managedLabels);
+    this.releaseManagedAttribute(cell, 'data-type', this.managedTypes);
+    this.responsiveLabels.get(cell)?.remove();
+    this.responsiveLabels.delete(cell);
+  }
+
+  private syncStructure() {
+    const table = this.tableElement;
+    if (!table) {
+      for (const element of this.ownedElements) this.releaseElement(element);
       return;
     }
 
@@ -287,13 +309,20 @@ export class LwTable extends ReactiveElement {
       }
     }
 
-    for (const [element, role] of [...this.managedRoles]) {
-      if (roles.has(element)) continue;
-      if (element.getAttribute('role') === role) element.removeAttribute('role');
-      this.managedRoles.delete(element);
+    for (const element of this.ownedElements) {
+      if (!roles.has(element)) this.releaseElement(element);
     }
-
-    for (const [element, role] of roles) this.syncManagedRole(element, role);
+    if (!this.responsive) this.releaseManagedRoles();
+    for (const [element, role] of roles) {
+      // The destination can refresh before the source observes the removal.
+      const previous = LwTable.owners.get(element);
+      if (previous !== this) {
+        previous?.releaseElement(element);
+        LwTable.owners.set(element, this);
+        this.ownedElements.add(element);
+      }
+      if (this.responsive) this.syncManagedRole(element, role);
+    }
   }
 
   private syncManagedRole(element: Element, role: string) {
@@ -318,12 +347,24 @@ export class LwTable extends ReactiveElement {
   }
 
   private syncCellContext() {
+    const table = this.tableElement;
+    if (!table) return;
+    for (const section of [table.tHead, table.tFoot]) {
+      if (!section) continue;
+      for (const row of section.rows) {
+        this.rowAttributes.release(row);
+        for (const cell of row.cells) this.releaseCellContext(cell);
+      }
+    }
     const headers = this.columnHeaders;
 
     for (const row of this.bodyRows) {
       for (const [index, cell] of [...row.cells].entries()) {
         const header = headers[index];
-        if (!header) continue;
+        if (!header) {
+          this.releaseCellContext(cell);
+          continue;
+        }
 
         const label = normalizedText(
           header.dataset.label
@@ -331,8 +372,9 @@ export class LwTable extends ReactiveElement {
           ?? header.textContent
           ?? ''
         );
-        this.syncManagedAttribute(cell, 'data-label', label, this.managedLabels);
-        this.syncResponsiveLabel(cell, label);
+        if (label) this.syncManagedAttribute(cell, 'data-label', label, this.managedLabels);
+        else this.releaseManagedAttribute(cell, 'data-label', this.managedLabels);
+        this.syncResponsiveLabel(cell, cell.dataset.label ?? label);
 
         const dataType = header.dataset.type;
         if (dataType) this.syncManagedAttribute(cell, 'data-type', dataType, this.managedTypes);
@@ -355,7 +397,7 @@ export class LwTable extends ReactiveElement {
     responsiveLabel.setAttribute('data-lw-table-label', '');
     if (responsiveLabel.textContent !== label) responsiveLabel.textContent = label;
 
-    if (!existingLabel) {
+    if (responsiveLabel.parentElement !== cell) {
       cell.prepend(responsiveLabel);
       this.responsiveLabels.set(cell, responsiveLabel);
     }
@@ -395,12 +437,11 @@ export class LwTable extends ReactiveElement {
   }
 
   private syncStripes() {
-    for (const row of this.bodyRows) row.removeAttribute('data-lw-table-stripe');
-    if (!this.striped) return;
-
-    this.bodyRows
-      .filter((row) => !row.hidden)
-      .forEach((row, index) => row.setAttribute('data-lw-table-stripe', index % 2 ? 'even' : 'odd'));
+    let index = 0;
+    for (const row of this.bodyRows) {
+      const stripe = this.striped && !row.hidden ? (index++ % 2 ? 'even' : 'odd') : null;
+      this.rowAttributes.set(row, 'data-lw-table-stripe', stripe);
+    }
   }
 
   private syncTableSortControl(column: number, direction: LwTableSortDirection) {
@@ -422,7 +463,7 @@ export class LwTable extends ReactiveElement {
     const rows = this.bodyRows;
 
     if (this.selection !== 'multiple') {
-      for (const row of rows) row.removeAttribute('data-lw-table-selected');
+      for (const row of rows) this.rowAttributes.set(row, 'data-lw-table-selected', null);
       return;
     }
 
@@ -433,7 +474,7 @@ export class LwTable extends ReactiveElement {
 
     for (const row of rows) {
       const control = row.querySelector(selectRowSelector);
-      row.toggleAttribute('data-lw-table-selected', this.isSelectionControl(control) && control.checked);
+      this.rowAttributes.set(row, 'data-lw-table-selected', this.isSelectionControl(control) && control.checked ? '' : null);
     }
 
     const selectAll = this.querySelector(selectAllSelector);

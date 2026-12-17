@@ -787,7 +787,7 @@ describe('status and feedback components', () => {
     await table.updateComplete;
     await nextFrame();
 
-    const nativeTable = table.querySelector(':scope > table')!;
+    const nativeTable = table.querySelector<HTMLTableElement>(':scope > table')!;
     const firstRow = nativeTable.tBodies[0].rows[0];
 
     expect(table.shadowRoot).toBeNull();
@@ -953,7 +953,8 @@ describe('status and feedback components', () => {
     await nextFrame();
     const trigger = tooltip.querySelector('button') as HTMLButtonElement;
     const bubble = tooltip.shadowRoot?.querySelector('[role="tooltip"]') as HTMLElement;
-    expect(trigger.getAttribute('aria-describedby')).toBe(bubble.id);
+    const description = document.getElementById(trigger.getAttribute('aria-describedby')!);
+    expect(description?.textContent).toBe('Helpful detail');
     expect(bubble.getAttribute('popover')).toBe('manual');
     expect(bubble.style.getPropertyValue('position-anchor')).toContain('--lw-tooltip');
     trigger.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));

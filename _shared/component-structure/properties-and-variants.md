@@ -92,7 +92,7 @@ For example, `gap="small"` is a supported button-group layout choice; the exact 
 
 ## Demonstrating the public contract
 
-Demonstrate and test the public contract according to [Demonstration and verification](../CODING_STANDARDS.md#demonstration-and-verification). Use realistic combinations to explain how independent capabilities work together; exhaustive permutations are unnecessary.
+Demonstrate and test the public contract according to [Demonstration and verification](../verification.md). Use realistic combinations to explain how independent capabilities work together; exhaustive permutations are unnecessary.
 
 ## Naming
 

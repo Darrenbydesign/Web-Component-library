@@ -14,6 +14,6 @@ Consumers retain control of meaningful content and actions. Expressive visual de
 
 ## Project guidance
 
-- [Coding standards](CODING_STANDARDS.md): collaboration, component admission, implementation, demonstrations, and verification.
-- [Component structure](component-structure/INDEX.md): detailed authoring decisions and exceptions.
+- [Project guidance](AGENTS.md): collaboration, component admission, implementation, demonstrations, and verification.
+- [Component structure](_shared/component-structure/INDEX.md): detailed authoring decisions and exceptions.
 - [Component roadmap](COMPONENT_ROADMAP.md): coverage, priorities, and deliberate non-components.

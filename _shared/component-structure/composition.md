@@ -79,7 +79,7 @@ When native HTML already coordinates the interaction, keep it native. The groupe
 ## State and events
 
 - Put state on the element that conceptually owns it.
-- Follow the [keyboard and lifecycle rules](../CODING_STANDARDS.md#building-and-ux). Test both a child moving between parents and a parent returning with changed children.
+- Follow the [keyboard](../accessibility.md) and [lifecycle rules](../coding-standards.md). Test both a child moving between parents and a parent returning with changed children.
 - A parent may synchronize recognized direct children when the group contract requires one coordinated state, as tabs do.
 - Do not make a container own child state merely because it can query the children.
 - Reflect public state that consumers or CSS need to observe.

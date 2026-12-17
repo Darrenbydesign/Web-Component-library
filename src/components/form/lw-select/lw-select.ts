@@ -9,6 +9,7 @@ import type { LwFormFieldContext } from '../lw-form-group/lw-form-group';
 import cssText from './lw-select.css?raw';
 
 type OptionSource = HTMLOptionElement | HTMLOptGroupElement;
+const supportsCustomizableSelect = globalThis.CSS?.supports?.('appearance', 'base-select') ?? false;
 
 @customElement('lw-select')
 export class LwSelect extends LitElement {
@@ -97,7 +98,7 @@ export class LwSelect extends LitElement {
     this.addEventListener('invalid', this.handleInvalid);
     this.optionObserver.observe(this, {
       attributes: true,
-      attributeFilter: ['disabled', 'label', 'selected', 'value'],
+      attributeFilter: ['data-picker-only', 'disabled', 'label', 'selected', 'value'],
       characterData: true,
       childList: true,
       subtree: true
@@ -196,7 +197,7 @@ export class LwSelect extends LitElement {
   }
 
   private get isCustomizableDropdown() {
-    return this.customizable && !this.multiple && this.size <= 1;
+    return supportsCustomizableSelect && this.customizable && !this.multiple && this.size <= 1;
   }
 
   private handleInvalid = (event: Event) => {
@@ -284,6 +285,15 @@ export class LwSelect extends LitElement {
     return [...new Set([requiredPart, ...(consumerParts ?? '').split(/\s+/).filter(Boolean)])].join(' ');
   }
 
+  private optionText(option: HTMLOptionElement) {
+    if (!option.querySelector('[data-picker-only]')) return option.text;
+
+    // Keep the consumer's rich content intact when mirroring a text-only native option.
+    const copy = option.cloneNode(true) as HTMLOptionElement;
+    copy.querySelectorAll('[data-picker-only]').forEach((part) => part.remove());
+    return copy.text;
+  }
+
   private renderOption(option: HTMLOptionElement) {
     return html`
       <option
@@ -295,14 +305,14 @@ export class LwSelect extends LitElement {
         part=${this.mergeParts('option', option.getAttribute('part'))}
         ?disabled=${option.disabled}
         .selected=${option.selected}
-      >${unsafeHTML(option.innerHTML)}</option>
+      >${this.isCustomizableDropdown ? unsafeHTML(option.innerHTML) : this.optionText(option)}</option>
     `;
   }
 
   private renderOptionSource(source: OptionSource) {
     if (source instanceof HTMLOptionElement) return this.renderOption(source);
 
-    const legend = Array.from(source.children).find((element) => element.localName === 'legend');
+    const legend = this.isCustomizableDropdown && Array.from(source.children).find((element) => element.localName === 'legend');
 
     return html`
       <optgroup

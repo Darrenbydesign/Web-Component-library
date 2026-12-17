@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mountComponent } from './mount-component';
+import { tabsToNativeLinks } from './native-tab';
 
 test.describe('pagination', () => {
   test('exposes native links with current and disabled page state', async ({ page }) => {
@@ -86,9 +87,13 @@ for (const move of ['reorder', 'reinsert']) {
     await expect(current).toHaveAttribute('aria-current', 'page');
     await expect(disabled).toHaveAttribute('aria-disabled', 'true');
     await expect(disabled).toHaveAttribute('tabindex', '-1');
+    const tabsToLinks = await tabsToNativeLinks(page);
+    await expect(current).not.toHaveAttribute('tabindex');
     await page.getByRole('button', { name: 'Before pagination' }).focus();
-    await page.keyboard.press('Tab');
-    await expect(current).toBeFocused();
+    if (tabsToLinks) {
+      await page.keyboard.press('Tab');
+      await expect(current).toBeFocused();
+    }
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'After pagination' })).toBeFocused();
     expect(await disabled.evaluate(link => link.dispatchEvent(

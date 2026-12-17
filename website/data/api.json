@@ -1466,7 +1466,13 @@
       "methods": [],
       "slots": [
         {
+          "name": "header"
+        },
+        {
           "name": "(default)"
+        },
+        {
+          "name": "footer"
         }
       ],
       "events": [],
@@ -1476,6 +1482,12 @@
         },
         {
           "name": "--lw-comp-list-container-border-color"
+        },
+        {
+          "name": "--lw-comp-list-item-container-padding"
+        },
+        {
+          "name": "--lw-comp-list-item-divider-color"
         }
       ],
       "parts": []

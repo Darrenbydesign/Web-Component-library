@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { mountComponent } from './mount-component';
+import { tabsToNativeLinks } from './native-tab';
 
 const extendedMarkup = `
   <lw-site-nav label="Documentation" variant="extended">
@@ -73,7 +74,8 @@ test.describe('lw-site-nav', () => {
     expect(layout.position).toBe('sticky');
     expect(layout.panelTop).toBeGreaterThanOrEqual(layout.barBottom - 1);
 
-    await trigger.click();
+    const tabsToLinks = await tabsToNativeLinks(page);
+    await trigger.press('Enter');
     await expect(submenu).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     expect(await submenu.evaluate((element) => element.matches(':popover-open'))).toBe(true);
@@ -84,8 +86,11 @@ test.describe('lw-site-nav', () => {
     expect(submenuBox).not.toBeNull();
     expect(submenuBox!.y).toBeGreaterThanOrEqual(triggerBox!.y + triggerBox!.height);
 
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('link', { name: 'Buttons' })).toBeFocused();
+    const buttons = page.getByRole('link', { name: 'Buttons' });
+    await expect(buttons).not.toHaveAttribute('tabindex');
+    if (tabsToLinks) await page.keyboard.press('Tab');
+    else await buttons.focus();
+    await expect(buttons).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(submenu).toBeHidden();
     await expect(trigger).toBeFocused();

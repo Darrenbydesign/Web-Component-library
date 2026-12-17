@@ -30,7 +30,8 @@ test.describe('demo component catalog', () => {
     const navigation = page.getByRole('navigation', { name: 'Component categories' });
     await expect(navigation).toBeVisible();
 
-    await expect(page.getByRole('heading', { level: 2 }).allTextContents()).resolves.toEqual([
+    const headings = page.locator('.demo-category > .demo-category-header').getByRole('heading', { level: 2 });
+    await expect(headings).toHaveText([
       'Action components',
       'Notification and feedback components',
       'Selection components',
@@ -44,6 +45,8 @@ test.describe('demo component catalog', () => {
     for (const category of categories) {
       const link = navigation.getByRole('link', { name: category.name, exact: true });
       const section = page.locator(`#${category.id}`);
+      await expect(section).toHaveRole('region');
+      await expect(section).toHaveAttribute('aria-labelledby', `${category.id}-heading`);
 
       await expect(link).toHaveAttribute('href', `#${category.id}`);
       await expect(section).toBeVisible();

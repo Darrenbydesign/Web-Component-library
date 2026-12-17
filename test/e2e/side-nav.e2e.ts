@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { mountComponent } from './mount-component';
+import { tabsToNativeLinks } from './native-tab';
 
 const sideNavMarkup = `
   <lw-side-nav label="Account settings" footer-variant="divided" sublist-variant="grouped">
@@ -54,8 +55,12 @@ test.describe('lw-side-nav', () => {
     const profileLink = page.getByRole('link', { name: 'Profile' });
     const securityLink = page.getByRole('link', { name: 'Security' });
 
-    await page.keyboard.press('Tab');
-    await expect(overviewLink).toBeFocused();
+    const tabsToLinks = await tabsToNativeLinks(page);
+    await expect(overviewLink).not.toHaveAttribute('tabindex');
+    if (tabsToLinks) {
+      await page.keyboard.press('Tab');
+      await expect(overviewLink).toBeFocused();
+    }
 
     await page.keyboard.press('Tab');
     await expect(accountDisclosure).toBeFocused();
@@ -67,10 +72,15 @@ test.describe('lw-side-nav', () => {
     await page.keyboard.press('Enter');
     await expect(accountDisclosure).toHaveAttribute('aria-expanded', 'true');
 
-    await page.keyboard.press('Tab');
-    await expect(profileLink).toBeFocused();
-
-    await page.keyboard.press('Tab');
+    await expect(profileLink).toBeVisible();
+    await expect(securityLink).not.toHaveAttribute('tabindex');
+    if (tabsToLinks) {
+      await page.keyboard.press('Tab');
+      await expect(profileLink).toBeFocused();
+      await page.keyboard.press('Tab');
+    } else {
+      await securityLink.focus();
+    }
     await expect(securityLink).toBeFocused();
 
     await page.keyboard.press('Enter');
@@ -82,7 +92,7 @@ test.describe('lw-side-nav', () => {
     const notificationsLink = page.getByRole('link', { name: 'Notifications' });
     const securityLink = page.getByRole('link', { name: 'Security' });
 
-    await page.keyboard.press('Tab');
+    if (await tabsToNativeLinks(page)) await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await expect(accountDisclosure).toBeFocused();
 
@@ -246,11 +256,15 @@ test.describe('lw-side-nav', () => {
 
     await expect(page.getByText('Components')).toBeVisible();
 
+    const tabsToLinks = await tabsToNativeLinks(page);
+    await expect(primaryLink).not.toHaveAttribute('tabindex');
     await page.keyboard.press('Tab');
     await expect(favoriteAction).toBeFocused();
 
-    await page.keyboard.press('Tab');
-    await expect(primaryLink).toBeFocused();
+    if (tabsToLinks) {
+      await page.keyboard.press('Tab');
+      await expect(primaryLink).toBeFocused();
+    }
 
     await page.keyboard.press('Tab');
     await expect(trailingAction).toBeFocused();

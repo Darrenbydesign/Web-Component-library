@@ -1,5 +1,7 @@
 :host {
   align-items: center;
+  anchor-name: --lw-submenu-parent;
+  anchor-scope: --lw-submenu-parent;
   display: grid;
   gap: var(--lw-menu-item-gap, 0.625rem);
   grid-template-areas: "leading action supporting trailing";
@@ -27,6 +29,10 @@
 :host([disabled]) {
   cursor: not-allowed;
   opacity: var(--lw-comp-control-state-opacity-disabled);
+}
+
+::slotted(lw-menu[menu-type="submenu"]) {
+  position-anchor: --lw-submenu-parent;
 }
 
 ::slotted([slot="action"]) {

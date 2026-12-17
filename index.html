@@ -19,7 +19,7 @@
         </div>
       </header>
 
-      <nav class="demo-category-nav" aria-label="Component categories">
+      <nav id="component-categories" class="demo-category-nav" aria-label="Component categories">
         <ul>
           <li><a href="#actions">Actions</a></li>
           <li><a href="#feedback">Notification and feedback</a></li>
@@ -1233,7 +1233,11 @@
 
         <article class="component-demo" id="lists">
           <h3>Application lists</h3>
-          <lw-list>
+          <lw-list label="Active projects">
+            <lw-list-header>
+              <h4>Active projects</h4>
+              <span slot="subtitle">Design and development</span>
+            </lw-list-header>
             <lw-list-item>
               <lw-list-media>
                 <span aria-hidden="true">JS</span>
@@ -1280,6 +1284,10 @@
               </lw-list-footer>
               <lw-checkbox slot="actions" label="Done" checked></lw-checkbox>
             </lw-list-item>
+            <lw-list-footer>
+              <span>3 projects</span>
+              <a slot="actions" href="#component-categories">Back to categories</a>
+            </lw-list-footer>
           </lw-list>
         </article>
       </section>

@@ -7,3 +7,13 @@
   overflow: hidden;
   container: list-container / inline-size;
 }
+
+::slotted([slot="header"]),
+::slotted([slot="footer"]) {
+  padding: var(--lw-comp-list-item-container-padding);
+}
+
+::slotted([slot="header"]) {
+  border-block-end: var(--lw-sys-border-width-subtle) solid
+    var(--lw-comp-list-item-divider-color);
+}

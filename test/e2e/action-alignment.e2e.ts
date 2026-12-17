@@ -16,6 +16,7 @@ test.describe('action-region alignment', () => {
           </lw-card-footer>
         </lw-card>
         <lw-list style="inline-size: 20rem">
+          <lw-list-header><h3>Projects</h3></lw-list-header>
           <lw-list-item>
             <p>List content</p>
             <button slot="actions">Open item</button>
@@ -33,6 +34,14 @@ test.describe('action-region alignment', () => {
         </lw-toast-region>
       </div>
     `, 'lw-inline-alert[data-alignment]');
+
+    await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();
+    const open = page.getByRole('button', { name: 'Open item' });
+    const manage = page.getByRole('button', { name: 'Manage list' });
+    await expect(manage).toBeVisible();
+    await open.focus();
+    await page.keyboard.press('Tab');
+    await expect(manage).toBeFocused();
 
     const alignments = await page.locator('[data-component-fixture]').evaluate((fixture) => {
       const queries: Array<[string, string]> = [

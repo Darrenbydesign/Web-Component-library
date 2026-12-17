@@ -12,6 +12,8 @@ const entries = Object.fromEntries(
 );
 
 export default defineConfig({
+  // Trace snapshots contain HTML that would otherwise reload active test pages.
+  server: { watch: { ignored: ['**/output/playwright/**'] } },
   build: {
     copyPublicDir: false,
     minify: false,

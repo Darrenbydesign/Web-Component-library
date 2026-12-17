@@ -39,7 +39,7 @@ The component listens for bubbling `lw-menu-request-close` events from items. It
 | Default | Consumer-owned menu content. Keyboard coordination manages enabled direct-child `lw-menu-item` elements. |
 | `menu-title` | Consumer-owned title content. This slot does not automatically supply the accessible name. |
 
-A submenu is composed inside its parent Menu Item. The item delegates interaction to its action control; the menu supplies opening focus and keyboard movement. See implementation sources below.
+Place a submenu directly inside the Menu Item that opens it. The item anchors the submenu to its outside edge, even when the action occupies only part of the row. Moving a submenu to another item changes its anchor automatically.
 
 ## Variants and intended scenarios
 
@@ -64,7 +64,7 @@ The host defaults to `role="menu"` when no role is supplied and receives a defau
 
 On popover opening, the component establishes a tab stop and focuses the first enabled direct-child item. Arrow Up/Down wrap between enabled items; Home/End move to the first/last. Menu Items assign menuitem semantics to their simple host or slotted native action. Native popover behavior handles its own platform dismissal rules; submenu behavior additionally depends on Menu Item and trigger composition.
 
-Source-review limits: exact focus return, dynamic disabled-state changes, nested keyboard behavior, and screen-reader output need focused browser checks. The actionable-options boundary is consistent with the implemented menu-item interaction model; read-only content is outside the intended use.
+When a keyboard user opens a menu from a focused native trigger, Escape closes the menu and returns focus to that trigger. Pointer activation follows the browser’s native focus behavior. Dynamic disabled-state changes and screen-reader output still need verification. The actionable-options boundary is consistent with the implemented menu-item interaction model; read-only content is outside the intended use.
 
 Lighthouse: no isolated Menu score. The shared initial-state catalog scored 100/100 on 2026-10-07, Lighthouse 13.5.0 / Chrome 154. Hidden and expanded menu states are not independently verified by that historical result. [Report](../../output/lighthouse/component-catalog-fixed.report.html).
 

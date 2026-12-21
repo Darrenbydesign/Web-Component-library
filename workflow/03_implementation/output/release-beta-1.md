@@ -19,7 +19,7 @@ See the release automation and versioned notes in this change.
 
 ## Deviations and open issues
 
-No stable promotion is planned.
+[The first release run](https://github.com/Darrenbydesign/Web-Component-library/actions/runs/50732204932) stopped before upload. Firefox on Linux measured an 8 px gap as 8.000030517578125 px. Compare all four DOMRect differences to three decimal places in `test/e2e/button-group.e2e.ts` and repeat the browser checks. Component styles are unchanged.
 
 ## Next action
 

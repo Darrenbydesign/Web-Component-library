@@ -99,10 +99,11 @@ test.describe('button group', () => {
       })
     );
 
-    expect(gaps[0]).toBe(-1);
-    expect(gaps[1]).toBe(4);
-    expect(gaps[2]).toBe(8);
-    expect(gaps[3]).toBe(12);
+    // Subtracting fractional DOMRect coordinates can leave a tiny rounding error in Firefox.
+    expect(gaps[0]).toBeCloseTo(-1, 3);
+    expect(gaps[1]).toBeCloseTo(4, 3);
+    expect(gaps[2]).toBeCloseTo(8, 3);
+    expect(gaps[3]).toBeCloseTo(12, 3);
   });
 
   test('keeps only the outside corners rounded for pill-shaped segments', async ({ page }) => {

@@ -48,14 +48,19 @@ async function run(mode) {
   const notes = (await readFile(file, 'utf8')).replaceAll('\r\n', '\n');
   const channel = checkVersion(pkg, process.env.VERSION, notes);
   if (mode === 'check') return;
+  // npm parses an unprefixed directory/file pair as a GitHub repository.
+  const archive = `./release/${pkg.name}-${pkg.version}.tgz`;
+  const args = ['publish', archive, '--access=public', '--tag', channel, '--registry=https://registry.npmjs.org/'];
+  if (mode === 'dry-run') {
+    execFileSync(process.execPath, [process.env.npm_execpath, ...args, '--dry-run'], { stdio: 'inherit' });
+    return;
+  }
   assert.equal(mode, 'publish');
   assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch');
   assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
-  const archive = `release/${pkg.name}-${pkg.version}.tgz`;
   const integrity = 'sha512-' + createHash('sha512').update(await readFile(archive)).digest('base64');
   if (!verifyArchive(await registry(pkg), integrity)) {
-    execFileSync('npm', ['publish', archive, '--access=public', '--tag', channel,
-      '--registry=https://registry.npmjs.org/', '--provenance'], { stdio: 'inherit' });
+    execFileSync('npm', [...args, '--provenance'], { stdio: 'inherit' });
     for (let attempt = 0; attempt < 30; attempt++) {
       await wait(10000);
       if (verifyArchive(await registry(pkg), integrity)) break;

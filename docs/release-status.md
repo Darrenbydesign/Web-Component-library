@@ -2,7 +2,7 @@
 
 ## 0.1.0-beta.1
 
-The [second beta](releases/v0.1.0-beta.1.md) shipped on 2026-12-20 under `next`. It fixes keyboard access and state after DOM changes and improves list, menu and select behavior. See the [verification record](../workflow/04_verification/output/release-beta-1.md) for the workflow, archive integrity and browser checks.
+The [second beta](releases/v0.1.0-beta.1.md) shipped on 2026-12-20 under `next`. It fixes keyboard access and state after DOM changes and improves list, menu and select behavior. See the [verification record](../stages/04_verification/output/release-beta-1.md) for the workflow, archive integrity and browser checks.
 
 ## 0.1.0-beta.0
 

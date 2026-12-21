@@ -42,7 +42,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: npm run test:e2e -- --workers=3
-      - run: npm run site:check && npm run site:build
+      - run: npm run site:api && git diff --exit-code -- website/data/api.json && npm run site:check
       - name: Pack and install the release archive
         run: |
           mkdir release
@@ -107,3 +107,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA"
           fi
           GITHUB_REF_NAME="v$VERSION" node scripts/github-release-notes.mjs
+      - name: Show the next documentation step
+        run: |
+          echo "### Update the LightWave website" >> "$GITHUB_STEP_SUMMARY"
+          echo "Open the [documentation workflow](https://github.com/Darrenbydesign/lightwave-website/actions/workflows/docs.yml), choose **Run workflow** on **main**, and enter **$VERSION**. Review the resulting draft PR before merging." >> "$GITHUB_STEP_SUMMARY"

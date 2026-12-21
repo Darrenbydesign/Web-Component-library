@@ -3,23 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { familyExample } from '../website/examples.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const api=JSON.parse(fs.readFileSync(path.join(root,'website/data/api.json'),'utf8'));
 const find=tag=>api.components.find(c=>c.tag===tag);
-test('all registered exports have exactly one API entry and a composition example',()=>{
+test('all registered exports have exactly one API entry',()=>{
  const entry=fs.readFileSync(path.join(root,'src/index.ts'),'utf8');
  const exported=[...entry.matchAll(/export \* from ["']([^"']+)["']/g)].flatMap(([,file])=>{
   const source=fs.readFileSync(path.resolve(root,'src',file+'.ts'),'utf8');
   return [...source.matchAll(/@customElement\(["']([^"']+)["']\)/g)].map(m=>m[1]);
  });
  assert.deepEqual(api.components.map(c=>c.tag).sort(), exported.sort());
- for(const c of api.components) {
-  const example=familyExample(c.tag);
-  assert.ok(example,'Missing composition example: '+c.tag);
-  assert.ok(example.markup.includes('<'+c.tag),'Example must actually include '+c.tag);
- }
 });
 test('reference preserves native types, defaults, attribute aliases, and slots',()=>{
  const button=find('lw-button');

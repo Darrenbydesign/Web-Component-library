@@ -238,6 +238,7 @@
     "check:package": "node scripts/check-package.mjs",
     "prepublishOnly": "npm run test:all && npm run site:check",
     "test:package": "node scripts/check-package-consumer.mjs",
+    "release:dry-run": "node scripts/release.mjs dry-run",
     "release:notes": "node scripts/release.mjs notes",
     "publish:check": "npm whoami --registry=https://registry.npmjs.org/ --userconfig=./scripts/npm-publish.npmrc && npm publish --dry-run --userconfig=./scripts/npm-publish.npmrc --access public --tag next",
     "publish:preview": "npm whoami --registry=https://registry.npmjs.org/ --userconfig=./scripts/npm-publish.npmrc && npm publish --userconfig=./scripts/npm-publish.npmrc --access public --tag next"

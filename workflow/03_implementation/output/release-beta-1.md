@@ -21,6 +21,8 @@ See the release automation and versioned notes in this change.
 
 [The first release run](https://github.com/Darrenbydesign/Web-Component-library/actions/runs/50732204932) stopped before upload. Firefox on Linux measured an 8 px gap as 8.000030517578125 px. Compare all four DOMRect differences to three decimal places in `test/e2e/button-group.e2e.ts` and repeat the browser checks. Component styles are unchanged.
 
+[The second run](https://github.com/Darrenbydesign/Web-Component-library/actions/runs/50732968644) passed all 273 browser tests. npm parsed the unprefixed archive path as a GitHub repository and stopped before uploading. Use an explicit local path and dry-run the same publish arguments in validation. The local dry run passed with npm 11.21.3.
+
 ## Next action
 
 Continue in [verification](../../04_verification/output/release-beta-1.md).

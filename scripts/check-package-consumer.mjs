@@ -21,6 +21,8 @@ const published = process.argv.includes('--published');
 let packageSource;
 if (published) {
   packageSource = `${pkg.name}@${pkg.version}`;
+} else if (process.argv.includes('--archive')) {
+  packageSource = path.join(root, 'release', `${pkg.name}-${pkg.version}.tgz`);
 } else {
   const [archive] = JSON.parse(npm(['pack', '--json', '--foreground-scripts=false', '--pack-destination', consumer]));
   packageSource = path.join(consumer, archive.filename);
@@ -86,8 +88,37 @@ for (const style of ['solid', 'regular', 'brands']) {
 }
 console.log(`${published ? 'Published registry version' : 'Installed archive'} verified: ${moduleExports.length} typed imports, production build, and three icon sprites at /package-check/.`);
 console.log(`Consumer fixture: ${consumer}`);
-if (process.argv.includes('--serve')) {
+const smoke = process.argv.includes('--smoke');
+if (smoke || process.argv.includes('--serve')) {
   const server = await preview({ root: consumer, configFile: false, base: '/package-check/',
     preview: { host: '127.0.0.1', port: 4399, strictPort: true } });
   server.printUrls();
+  if (smoke) {
+    try {
+      const { chromium, expect } = await import('@playwright/test');
+      const browser = await chromium.launch();
+      try {
+        const page = await browser.newPage();
+        await page.goto(server.resolvedUrls.local[0]);
+        await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
+        assert.equal(await page.evaluate(() => !!customElements.get('lw-dialog')), false);
+        await expect(page.locator('lw-button')).toHaveCSS('background-color', 'rgb(36, 86, 62)');
+        await page.waitForFunction(() => {
+          const icons = [...document.querySelectorAll('lw-icon')];
+          return icons.length === 3 && icons.every(icon => icon.shadowRoot?.querySelector('use')?.getBBox().width > 0);
+        });
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Enter');
+        await expect(page.getByRole('status')).toHaveText('Saved');
+        await page.getByRole('button', { name: 'Load all components' }).click();
+        await page.waitForFunction(() => document.documentElement.dataset.allLoaded === 'true');
+        assert.ok(await page.evaluate(() => !!customElements.get('lw-dialog') && !!customElements.get('lw-table')));
+        console.log('Chromium consumer checks passed.');
+      } finally {
+        await browser.close();
+      }
+    } finally {
+      await server.close();
+    }
+  }
 }

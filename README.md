@@ -2,7 +2,7 @@
 
 A Lit and TypeScript component library with the `lw-` prefix. Consumers own their content and application logic; components provide reusable styling, layout, and interaction.
 
-This is the first preview release of `lightwave-web-components`. Install the `next` distribution tag to try the components; public APIs may change before a stable release.
+This is a preview release of `lightwave-web-components`. Install the `next` distribution tag to try the components; public APIs may change before a stable release.
 
 ## Install and use
 

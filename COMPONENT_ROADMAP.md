@@ -66,7 +66,7 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 
 ## npm package release
 
-[Lightwave Web Components 0.1.0-beta.0](https://www.npmjs.com/package/lightwave-web-components/v/0.1.0-beta.0) is public on npm. Both `next` and `latest` pointed to this beta at verification. See the [release notes](docs/release-status.md), [release guide](docs/releasing.md), and [consumer setup](README.md).
+See the [current npm package](https://www.npmjs.com/package/lightwave-web-components), [beta.1 release notes](docs/releases/v0.1.0-beta.1.md), [release guide](docs/releasing.md) and [consumer setup](README.md).
 
 ### Package cleanup
 
@@ -93,10 +93,11 @@ Add `lw-table` as a light-DOM coordinator around one consumer-authored direct-ch
 - [x] Install the published preview in a fresh app, repeat the consumer checks in Chromium, and record the release notes.
 - [x] Commit the release changes and tag [v0.1.0-beta.0](https://github.com/Darrenbydesign/Web-Component-library/releases/tag/v0.1.0-beta.0) in Git.
 - [x] Automate GitHub release notes for version tags and published releases with blank descriptions. The [beta workflow run](https://github.com/Darrenbydesign/Web-Component-library/actions/runs/49788353656) published the checked-in notes as a prerelease. See the [release guide](docs/releasing.md#github-release-notes).
+- [x] Add [manual publishing from main](.github/workflows/publish.yml) with version validation, npm trusted publishing, automatic tagging and [templated release notes](.github/RELEASE_TEMPLATE.md).
 - [ ] Validate and publish a stable release under `latest`.
 - [x] Document the ongoing release process in `docs/releasing.md`: choose a new version for each publication, run the checks, record changes, and verify the published package.
 
-### Preview verification
+### Initial preview verification
 
 | Check | Result |
 | --- | --- |

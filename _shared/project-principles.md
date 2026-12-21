@@ -11,9 +11,3 @@ The library serves different products and content without taking ownership of ap
 Components feel like dependable extensions of the web platform: understandable through familiar HTML, flexible to compose and theme, and usable with keyboards and assistive technology.
 
 Consumers retain control of meaningful content and actions. Expressive visual design and accessibility have equal weight.
-
-## Project guidance
-
-- [Project guidance](AGENTS.md): collaboration, component admission, implementation, demonstrations, and verification.
-- [Component structure](_shared/component-structure/INDEX.md): detailed authoring decisions and exceptions.
-- [Component roadmap](COMPONENT_ROADMAP.md): coverage, priorities, and deliberate non-components.

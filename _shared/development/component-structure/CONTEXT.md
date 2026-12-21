@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use this index to select detailed guidance for the current component decision. Shared implementation and verification requirements live in [coding standards](../coding-standards.md) and [verification](../verification.md).
+Use this map to select detailed guidance for the current component decision. Shared implementation and verification requirements live in [coding standards](../coding-standards.md) and [verification](../../verification.md).
 
 ## Route by decision
 
@@ -17,6 +17,6 @@ Use this index to select detailed guidance for the current component decision. S
 
 ## Relationship to other project context
 
-- [`../../context.md`](../../context.md) defines the project purpose and success criteria.
-- [`../../COMPONENT_ROADMAP.md`](../../COMPONENT_ROADMAP.md) records coverage, priorities, and deliberate non-components.
-- [`../references.md`](../references.md) lists sources of inspiration; those sources do not override the decisions in this folder.
+- [`../../project-principles.md`](../../project-principles.md) defines the project purpose and success criteria.
+- [`../../component-roadmap.md`](../../component-roadmap.md) records coverage, priorities, and deliberate non-components.
+- [`../../references/CONTEXT.md`](../../references/CONTEXT.md) lists sources of inspiration; those sources do not override the decisions in this folder.

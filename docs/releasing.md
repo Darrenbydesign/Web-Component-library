@@ -8,7 +8,7 @@ Use [Publish Lightwave](https://github.com/Darrenbydesign/Web-Component-library/
 2. Run `npm version <version> --no-git-tag-version`, `npm run site:api` and `npm run release:notes`. The last command creates `docs/releases/v<version>.md` from the [template](../.github/RELEASE_TEMPLATE.md) and refuses to overwrite an existing file.
 3. Finish the [GitHub release notes](#github-release-notes). Update the roadmap, commit with a semantic message, and merge the reviewed release PR into `main`. Include the lockfile and generated site metadata.
 4. Open **Actions → Publish Lightwave → Run workflow**. Select `main` and enter the exact package version without a leading `v`. For example, use `0.1.0-beta.1`. The workflow checks the branch, version, release notes and any existing tag before uploading.
-5. Check the workflow summary, [npm package](https://www.npmjs.com/package/lightwave-web-components) and [GitHub release](https://github.com/Darrenbydesign/Web-Component-library/releases). Record the links, commit and integrity in the [verification report](../workflow/04_verification/CONTEXT.md).
+5. Check the workflow summary, [npm package](https://www.npmjs.com/package/lightwave-web-components) and [GitHub release](https://github.com/Darrenbydesign/Web-Component-library/releases). Record the links, commit and integrity in the [verification report](../stages/04_verification/CONTEXT.md).
 6. Follow the link in the publish summary to the [website documentation workflow](https://github.com/Darrenbydesign/lightwave-website/actions/workflows/docs.yml). Choose **Run workflow** on `main` and enter the exact version without `v`. Review the draft PR and preview before merging. The website imports the API JSON and notes from this release tag.
 
 ## GitHub release notes

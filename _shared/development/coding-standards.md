@@ -7,4 +7,4 @@
 - Support DOM reordering, removal and reinsertion as normal operations. Reconcile current content and restart observers and listeners on connection. Test the next interaction after a move.
 - When a change establishes a shared rule, inspect related components; apply relevant fixes within scope and identify broader follow-up work.
 
-Use [component-structure/INDEX.md](component-structure/INDEX.md) for detailed rules and exceptions. Update the guide, affected examples, and verification together when a lasting decision changes.
+Use [component-structure/CONTEXT.md](component-structure/CONTEXT.md) for detailed rules and exceptions. Update the guide, affected examples, and verification together when a lasting decision changes.

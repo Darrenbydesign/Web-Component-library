@@ -42,7 +42,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: npm run test:e2e -- --workers=3
-      - run: npm run site:check && npm run site:build
+      - run: npm run site:api && git diff --exit-code -- website/data/api.json && npm run site:check
       - name: Pack and install the release archive
         run: |
           mkdir release

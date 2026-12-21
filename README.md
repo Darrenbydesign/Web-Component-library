@@ -49,7 +49,7 @@ Write meaningful content in light DOM. Set attributes for configuration; use Jav
 
 Listen for native events where documented. Coordinating components may emit custom events; for example, `lw-button-group-change` exposes the selected values through `event.detail.values`.
 
-See the [component guides](https://github.com/Darrenbydesign/Web-Component-library/tree/HEAD/docs/components) for attributes, properties, slots, events, and consumer responsibilities. The repository's showcase supplies generated API tables and interactive examples; run `npm run site:dev` from a source checkout. Documentation and browser coverage are still being completed before release.
+See the [component guides](https://github.com/Darrenbydesign/Web-Component-library/tree/HEAD/docs/components) for attributes, properties, slots, events, and consumer responsibilities. Browse the [LightWave Components website](https://lightwavecomponents.com/components/) for interactive examples and API tables. Run `npm run dev` for the local component demo. The library generates `website/data/api.json` for each release tag. Documentation and browser coverage are still being completed before release.
 
 ## Styling and themes
 
